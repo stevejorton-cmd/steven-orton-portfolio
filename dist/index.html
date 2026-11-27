@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153e2e">
+  <meta name="description" content="Steven Orton is a history and robotics/coding educator of 16 years in Lincoln, Nebraska, building practical apps and learning experiences with AI. Explore his work and OpenWorks application portfolio.">
+  <meta property="og:title" content="Steven Orton — Making possibility useful">
+  <meta property="og:description" content="16 years teaching. A growing body of AI-assisted work. Practical tools for classrooms, small businesses, and the people behind them.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://steven-orton.familiarpetunia2.chatgpt.site">
+  <meta property="og:image" content="https://steven-orton.familiarpetunia2.chatgpt.site/assets/field-crew-opening-poster.webp">
+  <title>Steven Orton — Educator, Builder &amp; Community Problem-Solver</title>
+  <link rel="icon" href="assets/lightbulb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="identity" href="#home" aria-label="Steven Orton home">
+        <span class="monogram" aria-hidden="true">
+          <img src="assets/lightbulb.svg" alt="" width="64" height="64">
+        </span>
+        <span class="identity-meta">
+          <span>Steven Orton</span>
+          <small>Educator &amp; Builder · Lincoln, NE</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="#about">My story</a>
+        <a href="#classroom">Classroom</a>
+        <a href="#openworks">OpenWorks</a>
+        <a href="#collection">The collection</a>
+        <a class="nav-cta" href="#connect">Connect</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#work">Selected work <span aria-hidden="true">→</span></a>
+    <a href="#about">My story <span aria-hidden="true">→</span></a>
+    <a href="#classroom">From my classroom <span aria-hidden="true">→</span></a>
+    <a href="#openworks">Why OpenWorks <span aria-hidden="true">→</span></a>
+    <a href="#collection">The collection (16) <span aria-hidden="true">→</span></a>
+    <a href="#connect">Connect on GitHub <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- ================================================================
+         HERO — Editorial Spread + Interactive Project Showcase Stage
+         ================================================================ -->
+    <section id="home" class="hero wrap">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span class="hero-kicker-mark" aria-hidden="true">✳</span>
+          Educator · Builder · Possibility finder
+        </p>
+        <h1>
+          I help people turn possibility into
+          <em>
+            something useful.
+            <svg class="hero-underline" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 10.5C78 3.2 214 1.8 317 8.4" />
+            </svg>
+          </em>
+        </h1>
+        <p class="hero-intro">
+          I’m Steven Orton—a history and robotics/coding teacher of 16 years. I build practical tools with AI for the people and communities around me.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work" id="hero-explore-btn">
+            Explore my work
+            <svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="text-link" href="#about" id="hero-meet-btn">
+            Meet Steven
+            <span class="link-circle" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="hero-location">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16 8c0 4-6 9-6 9S4 12 4 8a6 6 0 1 1 12 0Z"/>
+            <circle cx="10" cy="8" r="2"/>
+          </svg>
+          <span>Rooted in Lincoln, Nebraska. Built with AI, shaped by real people.</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Interactive showcase of Steven’s selected projects">
+        <div class="stage-shell" id="hero-stage-shell">
+          <div class="stage-bar">
+            <div class="stage-bar-left">
+              <span class="stage-wordmark">THE WORK, IN ACTION</span>
+              <span class="stage-counter" id="stage-counter">01 / 05</span>
+            </div>
+            <div class="stage-nav-arrows">
+              <button class="stage-arrow" id="stage-prev" type="button" aria-label="Previous featured project">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+              </button>
+              <button class="stage-arrow" id="stage-next" type="button" aria-label="Next featured project">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="stage-viewport" id="stage-viewport" type="button" data-project="field-crew" data-crop="center" aria-label="Open Detasseling App / Dashboard case study">
+            <img id="stage-img" src="assets/field-crew-opening-poster.webp" alt="Detasseling app overview showing one app for the whole season" width="1440" height="810" fetchpriority="high">
+          </button>
+
+          <div class="stage-footer">
+            <div class="stage-info">
+              <div class="stage-info-top">
+                <strong id="stage-title">Detasseling App / Dashboard</strong>
+                <span class="stage-status-chip" id="stage-status">Live application</span>
+              </div>
+              <p id="stage-summary">Field assignments, attendance, pay, and communication for crews and the office.</p>
+            </div>
+            <button class="stage-action-btn" id="stage-open-btn" type="button" data-project="field-crew">
+              <svg class="play-tri" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>
+              <span id="stage-btn-label">Watch 26s video</span>
+            </button>
+          </div>
+
+          <div class="stage-tabs" role="tablist" aria-label="Preview featured projects">
+            <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-stage-index="0">
+              <span class="stage-tab-num">01</span>
+              <span class="stage-tab-name">Detasseling</span>
+            </button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-index="1">
+              <span class="stage-tab-num">02</span>
+              <span class="stage-tab-name">HustleBuilder</span>
+            </button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-index="2">
+              <span class="stage-tab-num">03</span>
+              <span class="stage-tab-name">Primary Sources</span>
+            </button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-index="3">
+              <span class="stage-tab-num">04</span>
+              <span class="stage-tab-name">Adventure Golf</span>
+            </button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-index="4">
+              <span class="stage-tab-num">05</span>
+              <span class="stage-tab-name">Piano Studio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-footnote">
+          <span class="stage-footnote-quote">From “could we?” to “we did.”</span>
+          <span>Click any project to inspect the build or watch the demo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROOF RIBBON
+         ================================================================ -->
+    <div class="proof-strip">
+      <div class="wrap proof-inner">
+        <div class="proof-item">
+          <strong>16 years teaching</strong>
+          <span>History, robotics &amp; coding—helping things click</span>
+        </div>
+        <div class="proof-item">
+          <strong>Classroom to community</strong>
+          <span>16 working builds across operations, families &amp; schools</span>
+        </div>
+        <div class="proof-item">
+          <strong>Always building</strong>
+          <span>One new interactive classroom experience each week</span>
+        </div>
+        <a class="proof-cta" href="#openworks">
+          A portfolio for OpenWorks
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SELECTED WORK — Flagship Cinema Build + Curated 2×2 Exhibition
+         ================================================================ -->
+    <section id="work" class="work-section wrap section-space">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Selected work</p>
+          <h2>Different projects.<br>The same <em>human starting point.</em></h2>
+        </div>
+        <p>Something should be easier, clearer, or more engaging. That’s where every build begins.</p>
+      </div>
+
+      <!-- 01 Flagship: Detasseling App / Dashboard with inline playable video -->
+      <article class="feature-case" data-reveal>
+        <div class="feature-visual">
+          <div class="feature-screen-bar">
+            <span class="feature-screen-tag">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>
+              SLOUGH THORELL · OPENING OVERVIEW
+            </span>
+            <span class="feature-screen-duration">0:26 · Captioned</span>
+          </div>
+
+          <div class="feature-player-wrap" id="feature-player-wrap">
+            <button class="feature-poster-btn" id="inline-play-field-crew" type="button" aria-label="Play 26-second detasseling app opening overview video">
+              <img src="assets/field-crew-opening-poster.webp" width="1440" height="810" alt="Opening overview of the Sloup Thorell detasseling app and dashboard">
+              <span class="feature-center-play" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="feature-screen-caption">
+            <span>26-second opening overview · Sample data, not real pay or tracking.</span>
+            <button type="button" data-project="field-crew">Open full case study</button>
+          </div>
+        </div>
+
+        <div class="feature-copy">
+          <div class="card-meta-row">
+            <span class="category-label"><span class="index-num">01</span> · Operations · Agriculture · Mobile workflows</span>
+            <span class="status-pill">Live application</span>
+          </div>
+          <h3>Detasseling <span>App / Dashboard</span></h3>
+          <p class="project-lead">Bring the field book, the crew, and the day’s work together.</p>
+          <p>I built a desktop- and phone-friendly app that addresses the needs of crews and the office: field assignments, attendance, pay workflows, and communication, all in one place.</p>
+          <div class="change-block">
+            <span>What people can do</span>
+            <p>Record work in the field and connect it to the information the office needs.</p>
+          </div>
+          <div class="feature-actions">
+            <button class="button primary" type="button" data-project="field-crew" id="feature-case-btn">
+              Explore the case study
+              <svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
+            <a class="card-ext-link" href="https://sloup-thorell-app.vercel.app/login" target="_blank" rel="noopener">
+              Open live app
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+            </a>
+          </div>
+          <span class="credit-line">My role: concept, product direction, AI-assisted development &amp; testing.</span>
+        </div>
+      </article>
+
+      <!-- 02–05 Curated 2×2 Exhibition -->
+      <div class="project-grid">
+        <!-- 02 HustleBuilder -->
+        <article class="project-card" data-reveal>
+          <button class="project-media-trigger hustle-stage" type="button" data-project="hustlebuilder" aria-label="View HustleBuilder case study">
+            <img src="assets/hustle-prep.webp" alt="Original HustleBuilder photograph of lawn care tools and canvas bag prepared for neighborhood work" width="1280" height="720">
+            <div class="hustle-scrim">
+              <span class="hustle-wordmark">HUSTLE<span class="brand-accent">BUILDER</span></span>
+              <strong>A big first step for a small business.</strong>
+            </div>
+          </button>
+          <div class="project-card-body">
+            <div class="card-meta-row">
+              <span class="category-label"><span class="index-num">02</span> · Entrepreneurship · Family workflows</span>
+              <span class="status-pill">Live website</span>
+            </div>
+            <div class="project-card-heading">
+              <h3>HustleBuilder</h3>
+            </div>
+            <p>HustleBuilder helps kids turn an idea into a first business, with models, templates, inspiration, and billing setup—plus websites, flyers, and parent-managed bookings.</p>
+            <div class="project-card-footer">
+              <button class="card-action-link" type="button" data-project="hustlebuilder">
+                Explore case study
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </button>
+              <a class="card-ext-link" href="https://hustlebuilder.org" target="_blank" rel="noopener">
+                hustlebuilder.org
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 FreePrimarySources -->
+        <article class="project-card" data-reveal>
+          <button class="project-media-trigger browser-stage warm-canvas fps-preview" type="button" data-project="freeprimarysources" aria-label="View FreePrimarySources case study">
+            <span class="browser-preview">
+              <span class="browser-chrome">
+                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">freeprimarysources.com</span>
+              </span>
+              <span class="browser-page">
+                <img src="assets/freeprimarysources-homepage.png" width="1724" height="1344" alt="FreePrimarySources homepage showing the teaching library, source collections, lesson previews, and classroom materials">
+              </span>
+            </span>
+          </button>
+          <div class="project-card-body">
+            <div class="card-meta-row">
+              <span class="category-label"><span class="index-num">03</span> · Education · Research · Interactive learning</span>
+              <span class="status-pill">Live teaching resource</span>
+            </div>
+            <div class="project-card-heading">
+              <h3>FreePrimarySources</h3>
+            </div>
+            <p>A free teaching library that connects original sources, classroom-ready material, and experiences students can play.</p>
+            <div class="project-card-footer">
+              <button class="card-action-link" type="button" data-project="freeprimarysources">
+                Explore case study
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </button>
+              <a class="card-ext-link" href="https://freeprimarysources.com" target="_blank" rel="noopener">
+                freeprimarysources.com
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Adventure Golf -->
+        <article class="project-card" data-reveal>
+          <button class="project-media-trigger browser-stage green-canvas" type="button" data-project="adventure-golf" aria-label="View Adventure Golf showcase">
+            <span class="browser-preview">
+              <span class="browser-chrome">
+                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">adventure-golf · guest site &amp; scorecard</span>
+              </span>
+              <span class="browser-page">
+                <img src="assets/adventure-golf-center-owner-review.png" width="1200" height="750" alt="Adventure Golf’s guest website featuring mini golf courses and booking navigation">
+              </span>
+            </span>
+          </button>
+          <div class="project-card-body">
+            <div class="card-meta-row">
+              <span class="category-label"><span class="index-num">04</span> · Small business · Guest experience</span>
+              <span class="status-pill demo-pill">Demonstration build</span>
+            </div>
+            <div class="project-card-heading">
+              <h3>Adventure Golf</h3>
+            </div>
+            <p>A connected guest website, phone scorecard, and owner review dashboard for a local small business.</p>
+            <div class="project-card-footer">
+              <button class="card-action-link" type="button" data-project="adventure-golf">
+                Explore case study
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </button>
+              <a class="card-ext-link" href="https://adventure-golf-center-owner-review.familiarpetunia2.chatgpt.site/" target="_blank" rel="noopener">
+                Open demo
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 Piano Studio -->
+        <article class="project-card" data-reveal>
+          <button class="project-media-trigger browser-stage slate-canvas" type="button" data-project="piano-studio" aria-label="View Piano Studio showcase">
+            <span class="browser-preview">
+              <span class="browser-chrome">
+                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">piano-studio · private teacher hub</span>
+              </span>
+              <span class="browser-page">
+                <img src="assets/piano-studio-private-hub.png" width="1200" height="750" alt="Piano Studio prototype showing the teacher overview, scheduling requests and practice tools">
+              </span>
+            </span>
+          </button>
+          <div class="project-card-body">
+            <div class="card-meta-row">
+              <span class="category-label"><span class="index-num">05</span> · Scheduling · Teaching · Family experience</span>
+              <span class="status-pill demo-pill">Working prototype</span>
+            </div>
+            <div class="project-card-heading">
+              <h3>Piano Studio</h3>
+            </div>
+            <p>Piano Studio tackles the scheduling headache with an AI-developed framework for rearranging lessons, organizing music, commenting on technique videos, and generating recital handouts.</p>
+            <div class="project-card-footer">
+              <button class="card-action-link" type="button" data-project="piano-studio">
+                Explore case study
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </button>
+              <a class="card-ext-link" href="https://piano-studio-private-hub.familiarpetunia2.chatgpt.site/" target="_blank" rel="noopener">
+                Open prototype
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABOUT — The Person Behind the Projects
+         ================================================================ -->
+    <section id="about" class="about-section">
+      <div class="wrap about-layout">
+        <div class="about-sidebar" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> The person behind the projects</p>
+          <div class="about-monogram-card">
+            <div class="about-monogram" aria-hidden="true">so<span>✳</span></div>
+            <dl class="about-ledger">
+              <div class="about-ledger-row">
+                <dt>Location</dt>
+                <dd>Lincoln, Nebraska</dd>
+              </div>
+              <div class="about-ledger-row">
+                <dt>Classroom Experience</dt>
+                <dd>16 years teaching History, Robotics &amp; Coding</dd>
+              </div>
+              <div class="about-ledger-row">
+                <dt>Weekly Craft</dt>
+                <dd>New interactive learning experiences built alongside real lessons</dd>
+              </div>
+              <div class="about-ledger-row">
+                <dt>How I Build</dt>
+                <dd>Human direction &amp; testing, paired openly with AI tools</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="about-copy" data-reveal>
+          <h2>A teacher’s eye.<br>A builder’s <em>mindset.</em></h2>
+          <p class="large-copy">
+            For 16 years, I’ve helped students make sense of history, robotics, and coding. The best moments happen when something clicks—and a person realizes what they can do.
+          </p>
+          <p>
+            AI has opened another door. I can take a problem I see in a classroom, a local business, or everyday life and turn it into something people can try, question, and improve.
+          </p>
+          <p>
+            I bring the idea, the user’s perspective, and a willingness to keep working on the details. AI tools help me build the code and creative assets. The direction, testing, and decisions stay grounded in the people using the result.
+          </p>
+          <blockquote class="belief">
+            <p class="belief-quote">“It’s like we discovered magic.”</p>
+            <span>The best part is helping someone else discover it, too.</span>
+          </blockquote>
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <strong>Educator</strong>
+              <span>History · Robotics · Coding</span>
+            </div>
+            <div class="about-pillar">
+              <strong>AI-assisted builder</strong>
+              <span>Apps · Websites · Learning experiences</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FROM MY CLASSROOM — Six Linked Image-Led Showcases
+         ================================================================ -->
+    <section id="classroom" class="play-section wrap section-space">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> From my classroom</p>
+          <h2>Curiosity is a<br><em>powerful interface.</em></h2>
+        </div>
+        <p>I build new interactive learning experiences every week. My students don’t just read about a decision. They get to make one.</p>
+      </div>
+
+      <div class="play-grid">
+        <article class="play-card equilibrium-art" data-reveal>
+          <a class="play-art" href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener" aria-label="Try Equilibrium interactive experience">
+            <img src="assets/equilibrium-thumb.webp" alt="Original Equilibrium title artwork">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">Government &amp; civics</span>
+            <h3><a href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener">Equilibrium</a></h3>
+            <p>Students learn to keep the nation in balance and explore the brilliance of the Founders’ system of checks and balances.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener">
+                Try the experience
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="equilibrium">Case study</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="play-card atlas-art" data-reveal>
+          <a class="play-art" href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener" aria-label="Try Atlas Quest interactive geography challenge">
+            <img src="assets/atlas-quest-thumb.webp" alt="Atlas Quest world map interface">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">Geography &amp; discovery</span>
+            <h3><a href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener">Atlas Quest</a></h3>
+            <p>Students challenge themselves to learn the countries of the world in an approachable, easy-to-use format.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener">
+                Try the experience
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="atlas-quest">Case study</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="play-card expedition-art" data-reveal>
+          <a class="play-art" href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener" aria-label="Try Lewis and Clark Corps of Discovery">
+            <img src="assets/lewis-and-clark-thumb.webp" alt="Corps of Discovery Lewis and Clark title screen">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">History &amp; exploration</span>
+            <h3><a href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener">Lewis &amp; Clark</a></h3>
+            <p>A mix of tall-tale fun and real history on the trail with Lewis and Clark.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener">
+                Try the experience
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="lewis-clark">Case study</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="play-card hall-pass-card" data-reveal>
+          <a class="play-art" href="https://freeprimarysources.com/interactives/hall-pass/" target="_blank" rel="noopener" aria-label="Play Hall Pass classroom review game">
+            <img src="assets/hall-pass-thumb.png" alt="Hall Pass original game title and school setting">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">Classroom review &amp; adventure</span>
+            <h3><a href="https://freeprimarysources.com/interactives/hall-pass/" target="_blank" rel="noopener">Hall Pass</a></h3>
+            <p>A student’s mission: escape the school by shouting brainrot at the teachers—with classroom review questions built in.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://freeprimarysources.com/interactives/hall-pass/" target="_blank" rel="noopener">
+                Play Hall Pass
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="hall-pass">Case study</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="play-card brackeroo-card" data-reveal>
+          <a class="play-art" href="https://brackeroo.vercel.app/" target="_blank" rel="noopener" aria-label="Try Brackeroo tournament bracket builder">
+            <img src="assets/brackeroo-poster.jpg" alt="Brackeroo tournament bracket interface from the teacher walkthrough">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">Classroom tournaments</span>
+            <h3><a href="https://brackeroo.vercel.app/" target="_blank" rel="noopener">Brackeroo</a></h3>
+            <p>Build clear tournament brackets for classes, clubs, and leagues, then follow the action together.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://brackeroo.vercel.app/" target="_blank" rel="noopener">
+                Try Brackeroo
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="brackeroo">Case study</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="play-card jamestown-card" data-reveal>
+          <a class="play-art" href="https://freeprimarysources.com/interactives/survive-jamestown/" target="_blank" rel="noopener" aria-label="Play Survive Jamestown history experience">
+            <img src="assets/survive-jamestown-thumb.webp" alt="Survive Jamestown original title artwork">
+          </a>
+          <div class="play-card-copy">
+            <span class="play-card-kicker">History &amp; survival</span>
+            <h3><a href="https://freeprimarysources.com/interactives/survive-jamestown/" target="_blank" rel="noopener">Survive Jamestown</a></h3>
+            <p>Make the choices that could keep a struggling colony alive in this interactive history survival experience.</p>
+            <div class="play-card-actions">
+              <a class="play-launch" href="https://freeprimarysources.com/interactives/survive-jamestown/" target="_blank" rel="noopener">
+                Play Survive Jamestown
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </a>
+              <button class="play-story-btn" type="button" data-project="survive-jamestown">Case study</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="section-footnote">Original project artwork and interfaces. Each link opens the live classroom experience, or select “Case study” to read how it came together.</p>
+    </section>
+
+    <!-- ================================================================
+         WHY OPENWORKS — Deep Botanical Pine Manifesto
+         ================================================================ -->
+    <section id="openworks" class="openworks-section">
+      <div class="wrap">
+        <div class="openworks-top" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Why OpenWorks</p>
+            <h2>AI is exciting.<br>Helping someone use it?<br><em>That’s what really matters.</em></h2>
+          </div>
+          <div class="openworks-intro">
+            <p>I want to help local business owners see what’s possible, build something that matters to them, and gain the confidence to keep using it.</p>
+            <p>A teaching background and a collection of working projects give me two ways to help: I can build alongside people, and I can help them understand what we’re building.</p>
+            <a class="text-link" href="https://openai.com/openworks/" target="_blank" rel="noopener">
+              About the OpenWorks program
+              <span class="link-circle" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-card" data-reveal>
+            <div class="approach-head">
+              <span class="approach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v11H11l-5 4v-4H4Z"/><path d="M9 10h6M9 14h4"/></svg>
+              </span>
+              <span class="approach-num">01</span>
+            </div>
+            <h3>Listen first.</h3>
+            <p>Start with the task that already matters to the person. Understand their workflow before suggesting a tool.</p>
+          </div>
+
+          <div class="approach-card" data-reveal>
+            <div class="approach-head">
+              <span class="approach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>
+              </span>
+              <span class="approach-num">02</span>
+            </div>
+            <h3>Build together.</h3>
+            <p>Make a small working version, try it in context, and use what happens to decide what comes next.</p>
+          </div>
+
+          <div class="approach-card" data-reveal>
+            <div class="approach-head">
+              <span class="approach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v6c3.5 2.5 8.5 2.5 12 0v-6M22 9v8"/></svg>
+              </span>
+              <span class="approach-num">03</span>
+            </div>
+            <h3>Leave people capable.</h3>
+            <p>Explain the decisions and practice the workflow together. A useful tool is better when its owner feels confident using it.</p>
+          </div>
+        </div>
+
+        <div class="workshop-note" data-reveal>
+          <span class="workshop-badge" aria-hidden="true">✳</span>
+          <div>
+            <span class="category-label">A first community workshop I’d love to lead</span>
+            <h3>Bring one task. Leave with a useful first build.</h3>
+            <p>Start with a local service business: map one recurring task, build a simple solution alongside the owner, and practice how to use and update it.</p>
+          </div>
+        </div>
+
+        <p class="affiliation-note">Independent portfolio prepared for an OpenWorks Partner application. No affiliation with or endorsement by OpenAI is claimed.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         THE WIDER COLLECTION — All 16 Projects (Gallery + Index Toggle)
+         ================================================================ -->
+    <section id="collection" class="collection-section wrap section-space">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> The wider collection</p>
+          <h2>One idea tends to<br><em>lead to another.</em></h2>
+        </div>
+        <p>Business tools, teaching resources, interactive worlds, and experiments. Every build in one searchable record.</p>
+      </div>
+
+      <div class="collection-controls" data-reveal>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">
+            All work <span class="filter-count" data-count-for="all">16</span>
+          </button>
+          <button class="filter" type="button" data-filter="business" aria-pressed="false">
+            Business &amp; everyday <span class="filter-count" data-count-for="business">4</span>
+          </button>
+          <button class="filter" type="button" data-filter="learning" aria-pressed="false">
+            Learning <span class="filter-count" data-count-for="learning">11</span>
+          </button>
+          <button class="filter" type="button" data-filter="worlds" aria-pressed="false">
+            Interactive worlds <span class="filter-count" data-count-for="worlds">1</span>
+          </button>
+        </div>
+
+        <div class="collection-right-tools">
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5"/>
+              <path d="m12.5 12.5 4.5 4.5"/>
+            </svg>
+            <input id="project-search" type="search" placeholder="Find a project" aria-label="Search projects">
+            <button class="search-clear" id="clear-search-input" type="button" aria-label="Clear search" hidden>×</button>
+          </label>
+
+          <div class="view-toggle" role="group" aria-label="Collection display view">
+            <button class="view-btn active" id="view-gallery" type="button" data-view="gallery" aria-pressed="true">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" rx="1"/>
+                <rect x="11" y="3" width="6" height="6" rx="1"/>
+                <rect x="3" y="11" width="6" height="6" rx="1"/>
+                <rect x="11" y="11" width="6" height="6" rx="1"/>
+              </svg>
+              Gallery
+            </button>
+            <button class="view-btn" id="view-index" type="button" data-view="index" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 6h14M3 10h14M3 14h14"/>
+              </svg>
+              Index
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-meta-bar">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="archive view-gallery" id="archive"></div>
+
+      <div id="empty-state" hidden>
+        <p>No projects match that search.</p>
+        <button class="button secondary" id="reset-search" type="button">Clear search and filters</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CLOSING CONNECT BAND
+         ================================================================ -->
+    <section id="connect" class="connect-section">
+      <div class="wrap connect-layout" data-reveal>
+        <div class="connect-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Still curious. Still building.</p>
+          <h2>Let’s help more people<br>discover what’s <em>possible.</em></h2>
+          <p>Educator. AI-assisted builder. A neighbor who sees possibilities and gets to work.</p>
+          <div class="connect-actions">
+            <a class="button lime" id="github-connect-btn" href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">
+              Find me on GitHub
+              <svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+            </a>
+            <button class="button ghost-light" id="copy-portfolio" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="7" y="7" width="9" height="9" rx="2"/>
+                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+              </svg>
+              Copy portfolio link
+            </button>
+          </div>
+          <span id="copy-status" class="copy-status" role="status"></span>
+        </div>
+        <div class="connect-mark" aria-hidden="true">so<span>✳</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="identity" href="#home">
+      <span class="monogram" aria-hidden="true">
+        <img src="assets/lightbulb.svg" alt="" width="64" height="64">
+      </span>
+      <span>Steven Orton</span>
+    </a>
+    <span>Lincoln, Nebraska · Made with curiosity and AI.</span>
+    <a class="footer-top" href="#home">
+      Back to top
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5"/></svg>
+    </a>
+  </footer>
+
+  <!-- ================================================================
+       CASE-STUDY DOSSIER MODAL
+       ================================================================ -->
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-toolbar">
+      <div class="dialog-toolbar-left">
+        <span>Inside the project</span>
+        <span class="dialog-position" id="dialog-position">01 / 16</span>
+      </div>
+      <div class="dialog-toolbar-actions">
+        <button class="dialog-nav-btn" id="dialog-prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+          <span>Prev</span>
+        </button>
+        <button class="dialog-nav-btn" id="dialog-next" type="button" aria-label="Next project">
+          <span>Next</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+        </button>
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close project details">
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

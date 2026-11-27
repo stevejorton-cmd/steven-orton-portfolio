@@ -1,0 +1,275 @@
+{
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".openai/hosting.json",
+      "size_bytes": 106,
+      "sha256": "dc34748562a7cbdc53dede0d191658dfdcccd38ee970a627a4a5977d07dfbab0"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 11213,
+      "sha256": "327741d5cd8f4e7631f62d83ec520aede96ca1fa9c8679837321976e0b1dda0e"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4164,
+      "sha256": "e8a5598dbbbf0d1f377c0d827242d86d7711859d6395e04696d4dbc02191880b"
+    },
+    {
+      "path": "SOURCE_INFO.json",
+      "size_bytes": 480,
+      "sha256": "57a3a790ce0c5a29ee009a4970225d1436586234c7beab468b8160c4e4afcd7a"
+    },
+    {
+      "path": "START_HERE.md",
+      "size_bytes": 552,
+      "sha256": "86013f44a04243d172d6537b1cd7b9e718dd4fd0994595958c427008c682976d"
+    },
+    {
+      "path": "dist/app.js",
+      "size_bytes": 43437,
+      "sha256": "b575a93afe3e83e5bd6a69f9248e52a18873d52b2cdc2303cdfe2a2798ccdff6"
+    },
+    {
+      "path": "dist/assets/adventure-golf-center-owner-review.png",
+      "size_bytes": 139962,
+      "sha256": "03f0ba4d7faf6040bfdb2d7b4aa62639063bf88db1fdf579481ace7a4c7019c9"
+    },
+    {
+      "path": "dist/assets/atlas-quest-thumb.webp",
+      "size_bytes": 42046,
+      "sha256": "6086506648c2cd737a180268b7d187c080ec019f07d95483703839dfee7a5938"
+    },
+    {
+      "path": "dist/assets/brackeroo-poster.jpg",
+      "size_bytes": 102164,
+      "sha256": "79118a09ecd74c9b923edbd06635ffe6a85336708a879c2ff79fa42d00f11452"
+    },
+    {
+      "path": "dist/assets/canal-town-new-crossings.png",
+      "size_bytes": 202187,
+      "sha256": "8954a63b5b9f2e84738c33de458dbab460d08298d210adf7dbfc1ac6d99e7d29"
+    },
+    {
+      "path": "dist/assets/clip-options/office-attendance.mp4",
+      "size_bytes": 2480237,
+      "sha256": "64fade8d7dbdb411cfbe8e486bc4213f6a1fb38d8bb0661ec2a274daab2ebaca"
+    },
+    {
+      "path": "dist/assets/clip-options/office-attendance.webp",
+      "size_bytes": 96182,
+      "sha256": "fb80bff4cd145fdc778c58daf22facc3b3d4fcc7734dfa1ff10788bade98c6fc"
+    },
+    {
+      "path": "dist/assets/clip-options/six-languages.mp4",
+      "size_bytes": 1609340,
+      "sha256": "ed9a37e91a4089cf13d8943101b9edeb88470289a18353f6983b7ad0ecf57edc"
+    },
+    {
+      "path": "dist/assets/clip-options/six-languages.webp",
+      "size_bytes": 40300,
+      "sha256": "a5de4b0b48f587bf60833697a8fc2111d34c1a6b8d58142577c7094a210b608b"
+    },
+    {
+      "path": "dist/assets/clip-options/weather-safety.mp4",
+      "size_bytes": 1683467,
+      "sha256": "729eca7aa499b4bb6eabb82b44b4371e623cf6018d40440e7786cb2c13024c8f"
+    },
+    {
+      "path": "dist/assets/clip-options/weather-safety.webp",
+      "size_bytes": 34714,
+      "sha256": "3a394715be5945a6888b5769df7a87ce47a78c04e7698292cc723117b373544c"
+    },
+    {
+      "path": "dist/assets/county-on-the-brink.png",
+      "size_bytes": 95780,
+      "sha256": "5fa3da6720cd8c8524081ea63538aea9c59f195604a67f5d677ec89b84b0f74f"
+    },
+    {
+      "path": "dist/assets/dm-sans-400.ttf",
+      "size_bytes": 48280,
+      "sha256": "b0ae3e89a7d3ef2b1838bb4b1ceb0b17cc3435af061eee809d76aa623ff116e9"
+    },
+    {
+      "path": "dist/assets/dm-sans-500.ttf",
+      "size_bytes": 48308,
+      "sha256": "376427b5322148d8de1e03f263bcca4935a2d60ba71d9f94f4947ab664c711ae"
+    },
+    {
+      "path": "dist/assets/dm-sans-600.ttf",
+      "size_bytes": 48280,
+      "sha256": "b79a2ea7a38f33fd96a282fadb9ce97626bb0724a44d21075859f0e50239993a"
+    },
+    {
+      "path": "dist/assets/dm-sans-700.ttf",
+      "size_bytes": 48200,
+      "sha256": "2a8e7f713ee79fbccdef3cef5c787aff47580299f7da60144961e7db2ec08211"
+    },
+    {
+      "path": "dist/assets/dm-sans-OFL.txt",
+      "size_bytes": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+    },
+    {
+      "path": "dist/assets/equilibrium-thumb.webp",
+      "size_bytes": 48308,
+      "sha256": "dbf424b863e6135918f4e94c8a1b4c493dcf5249f6e65fb37f965f321ffdba5e"
+    },
+    {
+      "path": "dist/assets/favicon.svg",
+      "size_bytes": 689,
+      "sha256": "716420343d5427b192fe693377bcdf9789490f99d6b720bd6134e767e8186ece"
+    },
+    {
+      "path": "dist/assets/field-crew-captions.vtt",
+      "size_bytes": 456,
+      "sha256": "b3f3c15e718bb852af7b905554ac785076abeab7eb60caf69a13a2e1ff03fa0a"
+    },
+    {
+      "path": "dist/assets/field-crew-demo.mp4",
+      "size_bytes": 1215311,
+      "sha256": "e0270751e7f00c87c6e5fbdc1d9798fc607ccdf28256e4c239c843b0bcc6930c"
+    },
+    {
+      "path": "dist/assets/field-crew-opening-poster.webp",
+      "size_bytes": 39588,
+      "sha256": "9c882e39cf6e44f5a36d236d0d17684dfb1cbd300d9f7341cd32311de7b5d815"
+    },
+    {
+      "path": "dist/assets/field-crew-opening.mp4",
+      "size_bytes": 656532,
+      "sha256": "d4bf559fcb91305aadf8f9cd0d5a187b3ea217c8bbb7126c4a369f57273ba047"
+    },
+    {
+      "path": "dist/assets/field-crew-opening.vtt",
+      "size_bytes": 591,
+      "sha256": "6e011a572e1c987e00fb0741c983fb7357573c995bb5442d62c53c29833a8c70"
+    },
+    {
+      "path": "dist/assets/field-crew-poster.webp",
+      "size_bytes": 27072,
+      "sha256": "0de1b9e47c56dd281074dee0bf3988d2da9bdfdfea50d4248984521bdca41ee0"
+    },
+    {
+      "path": "dist/assets/fraunces-OFL.txt",
+      "size_bytes": 4391,
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "path": "dist/assets/fraunces-italic.woff2",
+      "size_bytes": 81520,
+      "sha256": "066710ce7ed235a339d3d6cdcc8b55c0bea5632232662d83aacea25852108271"
+    },
+    {
+      "path": "dist/assets/fraunces-roman.woff2",
+      "size_bytes": 67304,
+      "sha256": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783"
+    },
+    {
+      "path": "dist/assets/freeprimarysources-homepage.png",
+      "size_bytes": 466491,
+      "sha256": "8b75ef1f2c2aff73ae8f4e15112aca16b89084e731beb4fe0d0cca0fbe664920"
+    },
+    {
+      "path": "dist/assets/frontier-crossroads-town-lab.png",
+      "size_bytes": 61785,
+      "sha256": "ac5ef8fbf43b6e2bfe3dbdd558fa31f17064df6a40481be6b096f1c0580008ea"
+    },
+    {
+      "path": "dist/assets/guardians-canyon.webp",
+      "size_bytes": 89980,
+      "sha256": "575cf9ddefa46b43f29584c821a9ccdd6af58b37c772a18ea7f2dc7018dc98ea"
+    },
+    {
+      "path": "dist/assets/guardians-gylfie.webp",
+      "size_bytes": 22082,
+      "sha256": "5839b5c8cc66a878749c3170e268d4a50eb41661ee0e7ba3969aaa05aeed15d0"
+    },
+    {
+      "path": "dist/assets/guardians-map.webp",
+      "size_bytes": 190538,
+      "sha256": "63cf694134f37279ed63cb78530d19780a4b6264ce1b8b7ebcd5ae02d46d464b"
+    },
+    {
+      "path": "dist/assets/guardians-soren.webp",
+      "size_bytes": 31344,
+      "sha256": "bd7309caa759050f77364995a68fccacba344f37ffa4ccbd55dd9d5d123ca211"
+    },
+    {
+      "path": "dist/assets/hall-pass-thumb.png",
+      "size_bytes": 278882,
+      "sha256": "01e12e6e34e97663c340b86cc45b046022a2474707d09479a43a1a4414c52c7b"
+    },
+    {
+      "path": "dist/assets/hustle-prep.webp",
+      "size_bytes": 204164,
+      "sha256": "55550770fc65710ae94bb1ceccdea3a4401d4a2d02c8609e680221250ad5ceca"
+    },
+    {
+      "path": "dist/assets/lewis-and-clark-thumb.webp",
+      "size_bytes": 41104,
+      "sha256": "ba095b20e4b80dfd9ae8ebe53c13e67b89623c2885e4d02812aea341fc066492"
+    },
+    {
+      "path": "dist/assets/lightbulb.svg",
+      "size_bytes": 689,
+      "sha256": "716420343d5427b192fe693377bcdf9789490f99d6b720bd6134e767e8186ece"
+    },
+    {
+      "path": "dist/assets/manrope-600.ttf",
+      "size_bytes": 96348,
+      "sha256": "68ed4be49ec7d32f07b42f9232dc01ca1df7a77be1d9b0731aac74db58235f34"
+    },
+    {
+      "path": "dist/assets/manrope-700.ttf",
+      "size_bytes": 96188,
+      "sha256": "ea1f264039fed13fd36e6d6f49fcae4fe7007def02cf2972b5c7f6d6f1349d06"
+    },
+    {
+      "path": "dist/assets/manrope-800.ttf",
+      "size_bytes": 96816,
+      "sha256": "a8291b05b2732801abdbbb6d06866c57431c3b990638462423e692151b5e0895"
+    },
+    {
+      "path": "dist/assets/manrope-OFL.txt",
+      "size_bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "dist/assets/piano-studio-private-hub.png",
+      "size_bytes": 69550,
+      "sha256": "547723c61c28620634d9f7d48fa9390043a7b601836f18819dc17e1b76937924"
+    },
+    {
+      "path": "dist/assets/stevens-inventors-workshop.png",
+      "size_bytes": 131461,
+      "sha256": "22996872a920de1d4ea60c7b4d9fc1053f903b99dc6a5a7af75bf39b060d639f"
+    },
+    {
+      "path": "dist/assets/survive-jamestown-thumb.webp",
+      "size_bytes": 104594,
+      "sha256": "a9eb78fcd326e7329a23f3909c3c6a9895501342f3bca659c3aa9b0f378adf7a"
+    },
+    {
+      "path": "dist/assets/us-history-student-hub.png",
+      "size_bytes": 113827,
+      "sha256": "cea1a592c7d41df8ca28b8958224fb4b0805a2b9fd6122e124a2557ee9a38673"
+    },
+    {
+      "path": "dist/choose-field-crew.html",
+      "size_bytes": 7633,
+      "sha256": "fb05935507bca27f1b90e0a33b64cb7d3e641f522366ac0cf964488f29bf7dda"
+    },
+    {
+      "path": "dist/index.html",
+      "size_bytes": 42696,
+      "sha256": "2f00ed8715dc7ec6022a6ccabddb6521292c6e1522127640f97d008160915b40"
+    },
+    {
+      "path": "dist/styles.css",
+      "size_bytes": 69151,
+      "sha256": "0f074b34b3f4b411982600ad587dcae770c3e6549c7ce6efc538393dcb3554a0"
+    }
+  ]
+}
