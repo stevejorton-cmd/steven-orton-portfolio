@@ -1,0 +1,37 @@
+# Agent Instructions — Steven Orton Portfolio
+
+This folder contains the complete, working, production-ready codebase and assets for Steven Orton's portfolio website.
+
+## Quick Facts
+- **Site Type:** Buildless, static HTML / CSS / JavaScript (vanilla, no npm build or bundler required).
+- **Public GitHub Repo:** https://github.com/stevejorton-cmd/steven-orton-portfolio
+- **Branch:** `main`
+- **Live Sites URL:** https://steven-orton.familiarpetunia2.chatgpt.site/
+- **Google Drive Working Code Folder:** `Steven-Orton-Portfolio-Working-Code` (ID: `1rPwsBOI4YQy7yvkyA6yO58YGVuuvk8M0`)
+
+## How to Run & Verify
+1. **Serve locally:**
+   ```bash
+   python3 -m http.server 8000 --directory dist
+   ```
+   Open `http://localhost:8000` in your browser.
+2. **Verify JavaScript syntax:**
+   ```bash
+   node --check dist/app.js
+   ```
+3. **Verify in browser (e.g. Playwright / Puppeteer):**
+   - Check desktop (1440×900) and mobile (390×844).
+   - Ensure 0 JS console errors and 0px horizontal overflow.
+
+## Key Features & Structure
+- **Design System:** Editorial Warm Archival Ivory (`#fbf8f1`) and Botanical Pine (`#153e2e` / `#234937`), Fraunces serif headings, Manrope body typography.
+- **Interactive Hero Stage:** 5-project showcase switcher with deep-linking (`#stage-prev-btn`, `#stage-next-btn`).
+- **Featured Video Player:** 23-second captioned detasseling operations opening overview (`assets/field-crew-opening.mp4`), fully sanitized to remove legacy client names.
+- **Classroom Lab Showcase:** 6 visual cards (Equilibrium, Atlas Quest, Lewis & Clark, Hall Pass, Brackeroo, Survive Jamestown).
+- **Project Index:** 16 searchable/filterable projects with case-study modals (`dist/app.js`).
+
+## Included in this Google Drive Folder
+1. `Steven-Orton-Portfolio-Complete-Working-Code.zip` — The full standalone zip archive including all assets, fonts, videos, and source.
+2. `AGENT_INSTRUCTIONS.md` — This quick-reference guide.
+3. `HANDOFF.md` — Full technical and provenance handoff.
+4. `index.html`, `app.js`, `styles.css`, `FILE_MANIFEST.json`, `SOURCE_INFO.json` — Unbundled source files for immediate inspection.

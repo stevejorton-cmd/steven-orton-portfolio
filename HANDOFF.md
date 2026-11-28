@@ -7,10 +7,11 @@ Prepared November 27, 2026 for Steven Orton and the next developer or AI assista
 This is the complete source and media package for Steven’s portfolio website. It is a buildless, static HTML/CSS/JavaScript site: no installation, bundler, API, database, or server-side account is needed to run it.
 
 Live website: https://steven-orton.familiarpetunia2.chatgpt.site/
+GitHub repository: https://github.com/stevejorton-cmd/steven-orton-portfolio (public, branch: main)
 
 Sites project: `appgprj_6b075a11299081919d59b9fa0c5ebfe6`
 
-Published version at export: **3**
+Published version: **4** (Sanitized, generic white-label assets & editorial styling)
 
 Source commit: `c68fe916ce843d0bcb73731de03cf955c3cd7b8b`
 
@@ -95,15 +96,14 @@ The searchable collection contains 16 records, ordered as follows:
 
 ## Main detasseling video
 
-The current main clip is `assets/field-crew-opening.mp4`, approximately **25.57 seconds** long, displayed as a 26-second opening overview.
-
-It comes from the original `SloupThorellApp.mp4` at **00:01.800–00:24.800**, after the named greeting. Picture and audio were slowed to **90% speed**, with the voice pitch preserved. The opening introduces the whole app rather than the dense Field Book interface. It ends cleanly after “or chases it down.”
+The current main clip is `assets/field-crew-opening.mp4`, approximately **22.8 seconds** long, displayed as a 23-second opening overview.
+All legacy client names (Sloup Thorell, Bill Sloup, Shane Thorell, Shelly Smetter) have been removed. The opening audio starts directly with *"One app built just for your detasseling season..."*, and the slide graphics have been sanitized to *"DETASSELING CREW APP"*.
 
 Keep these files together:
 
-- `field-crew-opening.mp4`
-- `field-crew-opening-poster.webp`
-- `field-crew-opening.vtt`
+- `field-crew-opening.mp4` (22.8s sanitized MP4)
+- `field-crew-opening-poster.webp` (sanitized poster with generic phone preview)
+- `field-crew-opening.vtt` (synchronized WebVTT captions)
 
 The poster is referenced in the hero, featured case, social metadata, collection, and case-study video. If replacing the main clip, update its poster, captions, duration badge, descriptions, and social image consistently. Captions must match the new cut and timing.
 
