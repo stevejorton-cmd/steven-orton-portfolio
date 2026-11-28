@@ -8,8 +8,8 @@
     },
     {
       "path": "HANDOFF.md",
-      "size_bytes": 11213,
-      "sha256": "327741d5cd8f4e7631f62d83ec520aede96ca1fa9c8679837321976e0b1dda0e"
+      "size_bytes": 11415,
+      "sha256": "b34a351a40fd089277e5f20d64661881530d964a12b134a091399f8c3e8b18ff"
     },
     {
       "path": "README.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "dist/app.js",
-      "size_bytes": 43437,
-      "sha256": "b575a93afe3e83e5bd6a69f9248e52a18873d52b2cdc2303cdfe2a2798ccdff6"
+      "size_bytes": 43428,
+      "sha256": "3aa895150a5d9b38d5c8ee17d7dd07f50849fc2a7a8be698fc0d3512bbecd69c"
     },
     {
       "path": "dist/assets/adventure-golf-center-owner-review.png",
@@ -133,18 +133,18 @@
     },
     {
       "path": "dist/assets/field-crew-opening-poster.webp",
-      "size_bytes": 39588,
-      "sha256": "9c882e39cf6e44f5a36d236d0d17684dfb1cbd300d9f7341cd32311de7b5d815"
+      "size_bytes": 62474,
+      "sha256": "a844605016460d844ebf0716571f43c5940c52701355405f9fc58c24395e8574"
     },
     {
       "path": "dist/assets/field-crew-opening.mp4",
-      "size_bytes": 656532,
-      "sha256": "d4bf559fcb91305aadf8f9cd0d5a187b3ea217c8bbb7126c4a369f57273ba047"
+      "size_bytes": 571248,
+      "sha256": "457e34d1f001c95791a3da652fb4f2fc9d9f7c268fc8cbf3f7ec1900c2cd49fe"
     },
     {
       "path": "dist/assets/field-crew-opening.vtt",
-      "size_bytes": 591,
-      "sha256": "6e011a572e1c987e00fb0741c983fb7357573c995bb5442d62c53c29833a8c70"
+      "size_bytes": 523,
+      "sha256": "9cfc185845b002574eb87a6e175d371795bb203926ffabf9fd6415a48ad593c0"
     },
     {
       "path": "dist/assets/field-crew-poster.webp",
@@ -258,13 +258,13 @@
     },
     {
       "path": "dist/choose-field-crew.html",
-      "size_bytes": 7633,
-      "sha256": "fb05935507bca27f1b90e0a33b64cb7d3e641f522366ac0cf964488f29bf7dda"
+      "size_bytes": 7635,
+      "sha256": "a7a3f3f1f5bf3b703ba39398ee85cfbce9685e54b186a1b62868cc29bb09f4ee"
     },
     {
       "path": "dist/index.html",
-      "size_bytes": 42696,
-      "sha256": "2f00ed8715dc7ec6022a6ccabddb6521292c6e1522127640f97d008160915b40"
+      "size_bytes": 42676,
+      "sha256": "47465f00970db80f51a918004bfda4ee1b50cbad602ec1be98de62333ca2ea95"
     },
     {
       "path": "dist/styles.css",
