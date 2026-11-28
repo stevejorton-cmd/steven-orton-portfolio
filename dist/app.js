@@ -16,7 +16,7 @@ const projects = [
     build: 'I built a desktop- and phone-friendly app around the needs of crew leaders and office staff: field assignments, attendance, pay workflows, and communication, all in one place.',
     result: 'Crews can record work and coordinate from a phone, while office staff can manage the same connected information on a desktop. The opening video introduces the app and the everyday problems it brings together.',
     role: 'Concept, product direction, AI-assisted development, testing, and iteration, informed by my own crew-leading experience.',
-    url: 'https://sloup-thorell-app.vercel.app/login',
+    url: 'https://sloup-thorell-app.vercel.app/about',
     linkLabel: 'Open the detasseling app',
     note: 'The application has sign-in and role-based access. This portfolio shows a sample-data demonstration; no private crew records are included.'
   },
@@ -857,7 +857,7 @@ document.querySelector('#reset-search').addEventListener('click', () => {
 });
 
 document.querySelector('#copy-portfolio').addEventListener('click', () => {
-  copyText('https://steven-orton.familiarpetunia2.chatgpt.site', document.querySelector('#copy-status'));
+  copyText('https://steven-orton-portfolio.vercel.app', document.querySelector('#copy-status'));
 });
 
 /* Mobile Navigation */
