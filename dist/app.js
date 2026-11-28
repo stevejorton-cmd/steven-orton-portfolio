@@ -397,7 +397,7 @@ function setHeroStage(index, userTriggered = false) {
     stageStatus.textContent = project.status;
     stageSummary.textContent = project.summary;
     stageOpenBtn.dataset.project = project.id;
-    stageBtnLabel.textContent = project.video ? 'Watch 26s video' : 'Explore build';
+    stageBtnLabel.textContent = project.video ? 'Watch 23s video' : 'Explore build';
 
     const iconSvg = stageOpenBtn.querySelector('svg');
     if (iconSvg) {
