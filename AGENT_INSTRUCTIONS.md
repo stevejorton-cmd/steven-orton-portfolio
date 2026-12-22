@@ -28,7 +28,7 @@ This folder contains the complete, working, production-ready codebase and assets
 - **Interactive Hero Stage:** 5-project showcase switcher with deep-linking (`#stage-prev-btn`, `#stage-next-btn`).
 - **Featured Video Player:** 23-second captioned detasseling operations opening overview (`assets/field-crew-opening.mp4`), fully sanitized to remove legacy client names.
 - **Classroom Lab Showcase:** 6 visual cards (Equilibrium, Atlas Quest, Lewis & Clark, Hall Pass, Brackeroo, Survive Jamestown).
-- **Project Index:** 16 searchable/filterable projects with case-study modals (`dist/app.js`).
+- **Project Index:** 18 searchable/filterable projects with case-study modals (`dist/app.js`), including NeBAA.org Refresh Preview, Stacksmiths: One Night in the Library, and Guardians of the Great Tree (Chrono Trigger Edition ATB 2.0).
 
 ## Included in this Google Drive Folder
 1. `Steven-Orton-Portfolio-Complete-Working-Code.zip` — The full standalone zip archive including all assets, fonts, videos, and source.

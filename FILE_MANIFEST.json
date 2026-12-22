@@ -7,9 +7,15 @@
       "sha256": "dc34748562a7cbdc53dede0d191658dfdcccd38ee970a627a4a5977d07dfbab0"
     },
     {
+      "path": "AGENT_INSTRUCTIONS.md",
+      "bytes": 2270,
+      "sha256": "81b084d21268e6cb57532fcef84e1fcf0fe009a8af0ac0d42c86de954de487f2"
+    },
+    {
       "path": "HANDOFF.md",
-      "size_bytes": 11415,
-      "sha256": "b34a351a40fd089277e5f20d64661881530d964a12b134a091399f8c3e8b18ff"
+      "size_bytes": 11213,
+      "sha256": "b34a351a40fd089277e5f20d64661881530d964a12b134a091399f8c3e8b18ff",
+      "bytes": 11415
     },
     {
       "path": "README.md",
@@ -28,8 +34,9 @@
     },
     {
       "path": "dist/app.js",
-      "size_bytes": 43428,
-      "sha256": "3aa895150a5d9b38d5c8ee17d7dd07f50849fc2a7a8be698fc0d3512bbecd69c"
+      "size_bytes": 43437,
+      "sha256": "e019a464d43192d94cabf5d281292cc3452cd4133c5b5bce7d513cd16f706176",
+      "bytes": 47982
     },
     {
       "path": "dist/assets/adventure-golf-center-owner-review.png",
@@ -133,18 +140,18 @@
     },
     {
       "path": "dist/assets/field-crew-opening-poster.webp",
-      "size_bytes": 62474,
-      "sha256": "a844605016460d844ebf0716571f43c5940c52701355405f9fc58c24395e8574"
+      "size_bytes": 39588,
+      "sha256": "9c882e39cf6e44f5a36d236d0d17684dfb1cbd300d9f7341cd32311de7b5d815"
     },
     {
       "path": "dist/assets/field-crew-opening.mp4",
-      "size_bytes": 571248,
-      "sha256": "457e34d1f001c95791a3da652fb4f2fc9d9f7c268fc8cbf3f7ec1900c2cd49fe"
+      "size_bytes": 656532,
+      "sha256": "d4bf559fcb91305aadf8f9cd0d5a187b3ea217c8bbb7126c4a369f57273ba047"
     },
     {
       "path": "dist/assets/field-crew-opening.vtt",
-      "size_bytes": 523,
-      "sha256": "9cfc185845b002574eb87a6e175d371795bb203926ffabf9fd6415a48ad593c0"
+      "size_bytes": 591,
+      "sha256": "6e011a572e1c987e00fb0741c983fb7357573c995bb5442d62c53c29833a8c70"
     },
     {
       "path": "dist/assets/field-crew-poster.webp",
@@ -237,9 +244,24 @@
       "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
     },
     {
+      "path": "dist/assets/nebaa-ultra-preview.webp",
+      "bytes": 84340,
+      "sha256": "f54af2423a7948dfef88ee07bccb68ead25ee45b04bc0c2e8ac912fb44721b7e"
+    },
+    {
       "path": "dist/assets/piano-studio-private-hub.png",
       "size_bytes": 69550,
       "sha256": "547723c61c28620634d9f7d48fa9390043a7b601836f18819dc17e1b76937924"
+    },
+    {
+      "path": "dist/assets/stacksmiths-bench.webp",
+      "bytes": 101806,
+      "sha256": "05c86f47fd3c55c05838062af6e82660fcc4288d326e114059b36f60c26f34e6"
+    },
+    {
+      "path": "dist/assets/stacksmiths-bot.webp",
+      "bytes": 45508,
+      "sha256": "c71cc4b66f5b32fe54957019ebf740898900359a3a2d7664cca82571336792a3"
     },
     {
       "path": "dist/assets/stevens-inventors-workshop.png",
@@ -258,13 +280,14 @@
     },
     {
       "path": "dist/choose-field-crew.html",
-      "size_bytes": 7635,
-      "sha256": "a7a3f3f1f5bf3b703ba39398ee85cfbce9685e54b186a1b62868cc29bb09f4ee"
+      "size_bytes": 7633,
+      "sha256": "fb05935507bca27f1b90e0a33b64cb7d3e641f522366ac0cf964488f29bf7dda"
     },
     {
       "path": "dist/index.html",
-      "size_bytes": 42676,
-      "sha256": "47465f00970db80f51a918004bfda4ee1b50cbad602ec1be98de62333ca2ea95"
+      "size_bytes": 42696,
+      "sha256": "7b53079b06cc6980e0c0d42e3f07eaabca913b0c980b4031955047d0e737cbc9",
+      "bytes": 42706
     },
     {
       "path": "dist/styles.css",
