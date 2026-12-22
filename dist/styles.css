@@ -2552,8 +2552,8 @@ button:focus:not(:focus-visible) {
 
 .archive-row {
   display: grid;
-  grid-template-columns: 34px 80px minmax(0, 1.1fr) minmax(0, 1.55fr) 150px 32px;
-  gap: 20px;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 18px;
   align-items: center;
   width: 100%;
   text-align: left;
@@ -2565,6 +2565,103 @@ button:focus:not(:focus-visible) {
 
 .archive-row:hover {
   background: var(--paper-elevated);
+}
+
+.archive-row-main {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1.1fr) minmax(0, 1.55fr) 140px;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.archive-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.archive-live-link,
+.gallery-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.archive-live-link:hover,
+.gallery-live-link:hover {
+  background: var(--forest, #153e2e);
+  transform: translateY(-1px);
+}
+
+button.gallery-thumb {
+  display: block;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+}
+
+.gallery-title-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gallery-title-btn:hover strong {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gallery-study-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.gallery-study-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .archive-row-main {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .archive-row-main .archive-desc,
+  .archive-row-main .archive-type {
+    display: none;
+  }
 }
 
 .archive-idx {
@@ -3244,7 +3341,7 @@ body.dialog-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .archive-row {
-    grid-template-columns: 30px 68px minmax(0, 1.15fr) minmax(0, 1.3fr) 130px 28px;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
     gap: 14px;
   }
 }

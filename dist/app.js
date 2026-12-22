@@ -257,14 +257,16 @@ const projects = [
     build: 'I developed a workshop concept around the telegraph, wagon bridge, train, balloon, and ironclad, using engineering interactions and a continuing story.',
     result: 'The project gives students an active way to investigate inventions and their historical setting.',
     role: 'Learning concept, engineering-interaction and story direction, AI-assisted development, and playtesting.',
-    note: 'An evolving development project; the showcase image documents the workshop introduction.'
+    url: 'https://freeprimarysources.com/interactives/inventors-workshop/',
+    linkLabel: 'Open The Inventor’s Workshop',
+    note: 'An evolving interactive experience; the showcase image documents the workshop introduction.'
   },
   {
     id: 'county-brink',
     name: 'County on the Brink',
     category: 'learning',
     type: 'History simulation',
-    status: 'Development project',
+    status: 'Live interactive',
     audience: 'History students',
     summary: 'Manage a community through the Great Depression.',
     intro: 'A town-management simulation that turns historical conditions into choices with consequences.',
@@ -273,14 +275,16 @@ const projects = [
     problem: 'Economic history can feel distant until students have to consider what a decision means for a community.',
     build: 'I created a Depression-era town-management concept with difficulty choices, guided help, and a continuing community story.',
     result: 'Students can weigh decisions and explore how a town responds to changing conditions.',
-    role: 'Learning design, simulation and story direction, AI-assisted development, and playtesting.'
+    role: 'Learning design, simulation and story direction, AI-assisted development, and playtesting.',
+    url: 'https://freeprimarysources.com/interactives/county-on-the-brink/',
+    linkLabel: 'Open County on the Brink'
   },
   {
     id: 'frontier-town',
     name: 'Frontier Town Lab',
     category: 'learning',
     type: 'Town-building simulation',
-    status: 'Development project',
+    status: 'Live interactive',
     audience: 'History students',
     summary: 'Build a frontier community and watch its needs grow.',
     intro: 'A town-building experience connecting development, resources, and change over time.',
@@ -289,7 +293,9 @@ const projects = [
     problem: 'A growing town is a system of connected needs, not just a set of buildings.',
     build: 'I developed town-building mechanics around unlocks, production chains, changing needs, and disruptions.',
     result: 'A classroom topic becomes a system students can investigate through choices and replay.',
-    role: 'Learning concept, systems and visual direction, AI-assisted development, and iteration.'
+    role: 'Learning concept, systems and visual direction, AI-assisted development, and iteration.',
+    url: 'https://freeprimarysources.com/interactives/frontier-town-lab/',
+    linkLabel: 'Open Frontier Town Lab'
   },
   {
     id: 'guardians',
@@ -577,24 +583,31 @@ function renderArchive() {
           .slice(0, 2)
           .join('');
         const thumb = p.image
-          ? `<div class="gallery-thumb${p.cropCenter ? ' crop-center' : ''}"><img src="assets/${p.image}" alt="" loading="lazy"></div>`
-          : `<div class="gallery-thumb"><span class="gallery-thumb-fallback" aria-hidden="true">${esc(initials)}</span></div>`;
+          ? `<button class="gallery-thumb${p.cropCenter ? ' crop-center' : ''}" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study"><img src="assets/${p.image}" alt="" loading="lazy"></button>`
+          : `<button class="gallery-thumb" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study"><span class="gallery-thumb-fallback" aria-hidden="true">${esc(initials)}</span></button>`;
+        const isGitHub = p.url && p.url.includes('github.com/');
+        const extLabel = isGitHub ? 'GitHub' : 'Open site';
+        const liveLink = p.url
+          ? `<a class="gallery-live-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} for ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
+          : '';
         return `
-          <button class="gallery-card${isFeature ? ' gallery-feature' : ''}" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} details">
+          <article class="gallery-card${isFeature ? ' gallery-feature' : ''}">
             ${thumb}
             <div class="gallery-body">
               <div class="gallery-meta">
                 <span class="gallery-type">${esc(p.type)}</span>
                 <span class="gallery-status">${esc(p.status)}</span>
               </div>
-              <strong>${esc(p.name)}</strong>
+              <button class="gallery-title-btn" type="button" data-project="${p.id}">
+                <strong>${esc(p.name)}</strong>
+              </button>
               <p>${esc(isFeature ? p.intro : p.summary)}</p>
               <div class="gallery-foot">
-                <span>Read case study</span>
-                <span aria-hidden="true">+</span>
+                <button class="gallery-study-btn" type="button" data-project="${p.id}">Case study <span aria-hidden="true">+</span></button>
+                ${liveLink}
               </div>
             </div>
-          </button>`;
+          </article>`;
       })
       .join('');
   } else {
@@ -609,18 +622,28 @@ function renderArchive() {
         const thumb = p.image
           ? `<img class="archive-thumb" src="assets/${p.image}" alt="" loading="lazy">`
           : `<span class="archive-thumb" aria-hidden="true">${esc(initials)}</span>`;
+        const isGitHub = p.url && p.url.includes('github.com/');
+        const extLabel = isGitHub ? 'GitHub' : 'Open';
+        const liveLink = p.url
+          ? `<a class="archive-live-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
+          : '';
         return `
-          <button class="archive-row" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} details">
+          <article class="archive-row">
             <span class="archive-idx" aria-hidden="true">${pad2(globalIdx)}</span>
-            ${thumb}
-            <span class="archive-name">
-              <strong>${esc(p.name)}</strong>
-              <small>${esc(p.type)}</small>
+            <button class="archive-row-main" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study">
+              ${thumb}
+              <span class="archive-name">
+                <strong>${esc(p.name)}</strong>
+                <small>${esc(p.type)}</small>
+              </span>
+              <span class="archive-desc">${esc(p.summary)}</span>
+              <span class="archive-type">${esc(p.status)}</span>
+            </button>
+            <span class="archive-actions">
+              ${liveLink}
+              <button class="archive-plus" type="button" data-project="${p.id}" aria-label="Read ${esc(p.name)} case study">+</button>
             </span>
-            <span class="archive-desc">${esc(p.summary)}</span>
-            <span class="archive-type">${esc(p.status)}</span>
-            <span class="archive-plus" aria-hidden="true">+</span>
-          </button>`;
+          </article>`;
       })
       .join('');
   }
