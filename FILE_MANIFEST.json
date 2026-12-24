@@ -8,8 +8,8 @@
     },
     {
       "path": "AGENT_INSTRUCTIONS.md",
-      "bytes": 2270,
-      "sha256": "81b084d21268e6cb57532fcef84e1fcf0fe009a8af0ac0d42c86de954de487f2"
+      "bytes": 2441,
+      "sha256": "de0a2457f4950e4c2940761064bdafe7a883c15de96e38f04a7e6caa89de7849"
     },
     {
       "path": "HANDOFF.md",
@@ -126,7 +126,8 @@
     {
       "path": "dist/assets/favicon.svg",
       "size_bytes": 689,
-      "sha256": "716420343d5427b192fe693377bcdf9789490f99d6b720bd6134e767e8186ece"
+      "sha256": "99fd21c36d093e4285f55c6fb11996dba0624460edd6c105ab826a07c6a13e4c",
+      "bytes": 766
     },
     {
       "path": "dist/assets/field-crew-captions.vtt",
@@ -221,7 +222,8 @@
     {
       "path": "dist/assets/lightbulb.svg",
       "size_bytes": 689,
-      "sha256": "716420343d5427b192fe693377bcdf9789490f99d6b720bd6134e767e8186ece"
+      "sha256": "99fd21c36d093e4285f55c6fb11996dba0624460edd6c105ab826a07c6a13e4c",
+      "bytes": 766
     },
     {
       "path": "dist/assets/manrope-600.ttf",
@@ -286,14 +288,14 @@
     {
       "path": "dist/index.html",
       "size_bytes": 42696,
-      "sha256": "a6eb31c5153ea4be1ae026f9452a8daa2be0dfa3d0815c220f645332e19b1967",
-      "bytes": 48558
+      "sha256": "6e002f30dd43e3b8d116a6ab72917b986a858b835b10143cf8af18d6dc4b42fe",
+      "bytes": 48553
     },
     {
       "path": "dist/styles.css",
       "size_bytes": 69151,
-      "sha256": "cfd1479ab47a376bb948c6d6c96903c02bf70cc9f54a797ea995e61a1b2cc01b",
-      "bytes": 64439
+      "sha256": "44d5e3355f7d27176fc36e1ce1ff646be83463d4213474acc1f2e4cf736b8f8b",
+      "bytes": 65082
     }
   ]
 }

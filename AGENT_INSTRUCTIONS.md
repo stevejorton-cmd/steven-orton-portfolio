@@ -24,7 +24,7 @@ This folder contains the complete, working, production-ready codebase and assets
    - Ensure 0 JS console errors and 0px horizontal overflow.
 
 ## Key Features & Structure
-- **Design System:** Editorial Warm Archival Ivory (`#fbf8f1`) and Botanical Pine (`#153e2e` / `#234937`), Fraunces serif headings, Manrope body typography.
+- **Design System:** Obsidian Cinema & Warm Platinum (`#08090b` carbon canvas, `#12151b` smoked graphite, `#f5f2eb` warm platinum, `#f2b84b` signal amber accents, `#f4f1ea` warm alabaster magazine interlude), Fraunces serif display headings, DM Sans/Manrope body typography, machined obsidian & signal amber lightbulb identity.
 - **Interactive Hero Stage:** 5-project showcase switcher with deep-linking (`#stage-prev-btn`, `#stage-next-btn`).
 - **Featured Video Player:** 23-second captioned detasseling operations opening overview (`assets/field-crew-opening.mp4`), fully sanitized to remove legacy client names.
 - **Classroom Lab Showcase:** 6 visual cards (Equilibrium, Atlas Quest, Lewis & Clark, Hall Pass, Brackeroo, Survive Jamestown).
