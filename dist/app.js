@@ -2,6 +2,7 @@ const projects = [
   {
     id: 'field-crew',
     name: 'Detasseling App / Dashboard',
+    shortName: 'Detasseling',
     category: 'business',
     type: 'App & dashboard',
     status: 'Live application',
@@ -11,7 +12,7 @@ const projects = [
     image: 'field-crew-opening-poster.webp',
     cropCenter: true,
     video: 'field-crew-opening.mp4',
-    caption: 'Opening overview from the original walkthrough, gently slowed for clarity. Sample data, not real pay or tracking.',
+    caption: 'Opening overview from the walkthrough, gently slowed for clarity. Sample data, not real pay or tracking.',
     problem: 'A detasseling crew has work happening across fields, phones, and the office. As a crew leader myself, I understood how much depends on getting the details recorded clearly.',
     build: 'I built a desktop- and phone-friendly app around the needs of crew leaders and office staff: field assignments, attendance, pay workflows, and communication, all in one place.',
     result: 'Crews can record work and coordinate from a phone, while office staff can manage the same connected information on a desktop. The opening video introduces the app and the everyday problems it brings together.',
@@ -23,6 +24,7 @@ const projects = [
   {
     id: 'hustlebuilder',
     name: 'HustleBuilder',
+    shortName: 'HustleBuilder',
     category: 'business',
     type: 'Family business tool',
     status: 'Live website',
@@ -43,6 +45,7 @@ const projects = [
   {
     id: 'freeprimarysources',
     name: 'FreePrimarySources',
+    shortName: 'Primary Sources',
     category: 'learning',
     type: 'Teaching library',
     status: 'Live teaching resource',
@@ -70,6 +73,7 @@ const projects = [
   {
     id: 'adventure-golf',
     name: 'Adventure Golf',
+    shortName: 'Adventure Golf',
     category: 'business',
     type: 'Website & app demo',
     status: 'Demonstration build',
@@ -92,6 +96,7 @@ const projects = [
   {
     id: 'piano-studio',
     name: 'Piano Studio',
+    shortName: 'Piano Studio',
     category: 'business',
     type: 'Studio hub prototype',
     status: 'Working prototype',
@@ -111,6 +116,7 @@ const projects = [
   {
     id: 'equilibrium',
     name: 'Equilibrium',
+    shortName: 'Equilibrium',
     category: 'learning',
     type: 'Civics interactive',
     status: 'Classroom experience',
@@ -122,7 +128,7 @@ const projects = [
     caption: 'Original Equilibrium project artwork.',
     problem: 'The relationship between branches of government can feel like a diagram students memorize instead of a system they understand.',
     build: 'I created an interactive experience to make the balance of power something students can explore as part of a civics lesson.',
-    result: 'Students have a playable way to work with classroom material rather than only reading about it.',
+    result: 'Students have a hands-on way to work with classroom material rather than only reading about it.',
     role: 'Learning design, concept, AI-assisted development, and classroom use.',
     url: 'https://freeprimarysources.com/interactives/equilibrium/',
     linkLabel: 'Try Equilibrium'
@@ -130,6 +136,7 @@ const projects = [
   {
     id: 'atlas-quest',
     name: 'Atlas Quest',
+    shortName: 'Atlas Quest',
     category: 'learning',
     type: 'Geography interactive',
     status: 'Classroom experience',
@@ -148,6 +155,7 @@ const projects = [
   {
     id: 'lewis-clark',
     name: 'Lewis & Clark: Corps of Discovery',
+    shortName: 'Lewis & Clark',
     category: 'learning',
     type: 'History adventure',
     status: 'Classroom experience',
@@ -159,7 +167,7 @@ const projects = [
     caption: 'Original Corps of Discovery title screen.',
     problem: 'Students can know the name of an expedition without feeling the choices and uncertainty involved in traveling through unfamiliar territory.',
     build: 'I developed an exploration adventure around the journey, refining movement, progression, and the experience of discovering the next place.',
-    result: 'A historical topic becomes something students can explore through play.',
+    result: 'A historical topic becomes something students can explore through interactive discovery.',
     role: 'Learning concept, story and visual direction, AI-assisted development, and playtesting.',
     url: 'https://freeprimarysources.com/interactives/lewis-and-clark/',
     linkLabel: 'Try Lewis & Clark'
@@ -167,6 +175,7 @@ const projects = [
   {
     id: 'hall-pass',
     name: 'Hall Pass',
+    shortName: 'Hall Pass',
     category: 'learning',
     type: 'Classroom escape adventure',
     status: 'Interactive project',
@@ -190,6 +199,7 @@ const projects = [
   {
     id: 'brackeroo',
     name: 'Brackeroo',
+    shortName: 'Brackeroo',
     category: 'learning',
     type: 'Classroom tournament tool',
     status: 'Live website',
@@ -208,6 +218,7 @@ const projects = [
   {
     id: 'survive-jamestown',
     name: 'Survive Jamestown',
+    shortName: 'Jamestown',
     category: 'learning',
     type: 'History survival',
     status: 'Classroom project',
@@ -227,6 +238,7 @@ const projects = [
   {
     id: 'canal-town',
     name: 'Canal Town: New Crossings',
+    shortName: 'Canal Town',
     category: 'learning',
     type: 'History strategy',
     status: 'Interactive project',
@@ -245,9 +257,10 @@ const projects = [
   {
     id: 'inventors-workshop',
     name: 'The Inventor’s Workshop',
+    shortName: 'Inventor’s Lab',
     category: 'learning',
     type: 'Engineering & history',
-    status: 'Development project',
+    status: 'Live interactive',
     audience: 'History students',
     summary: 'Explore Civil War-era inventions by building and testing.',
     intro: 'A story-led workshop experience connecting engineering choices with Civil War history.',
@@ -256,7 +269,7 @@ const projects = [
     problem: 'A list of inventions does not explain how a technology works or why its design matters.',
     build: 'I developed a workshop concept around the telegraph, wagon bridge, train, balloon, and ironclad, using engineering interactions and a continuing story.',
     result: 'The project gives students an active way to investigate inventions and their historical setting.',
-    role: 'Learning concept, engineering-interaction and story direction, AI-assisted development, and playtesting.',
+    role: 'Learning concept, engineering-interaction and story direction, AI-assisted development, and classroom testing.',
     url: 'https://freeprimarysources.com/interactives/inventors-workshop/',
     linkLabel: 'Open The Inventor’s Workshop',
     note: 'An evolving interactive experience; the showcase image documents the workshop introduction.'
@@ -264,6 +277,7 @@ const projects = [
   {
     id: 'county-brink',
     name: 'County on the Brink',
+    shortName: 'County Brink',
     category: 'learning',
     type: 'History simulation',
     status: 'Live interactive',
@@ -282,6 +296,7 @@ const projects = [
   {
     id: 'frontier-town',
     name: 'Frontier Town Lab',
+    shortName: 'Frontier Lab',
     category: 'learning',
     type: 'Town-building simulation',
     status: 'Live interactive',
@@ -300,6 +315,7 @@ const projects = [
   {
     id: 'guardians',
     name: 'Guardians of the Great Tree',
+    shortName: 'Guardians',
     category: 'worlds',
     type: 'Narrative RPG · ATB 2.0',
     status: 'Playable build',
@@ -322,6 +338,7 @@ const projects = [
   {
     id: 'nebaa-refresh',
     name: 'NeBAA.org Refresh Preview',
+    shortName: 'NeBAA Concept',
     category: 'business',
     type: 'Association website redesign',
     status: 'Interactive prototype',
@@ -329,7 +346,7 @@ const projects = [
     summary: 'A 15-page visual and copy refresh preview—plus an aerospace Concept Edition—for NeBAA.org.',
     intro: 'An interactive multi-page redesign preview for the Nebraska Business Aviation Association, offering both a standard Wild Apricot-friendly refresh and a luxury aerospace Concept Edition.',
     image: 'nebaa-ultra-preview.webp',
-    cropCenter: true,
+    cropCenter: false,
     caption: 'Live Concept Edition (/ultra/) hero preview for NeBAA.org.',
     problem: 'Member associations often need to modernize clarity, event discovery, and visual polish across a dozen pages without losing familiar navigation or membership workflows.',
     build: 'I built a 15-page static refresh preview covering Home, About, Board, Committees, Events, Golf Tournament, Scholarships, Partners, Join, Donations, News, and more—plus the /ultra/ Concept Edition featuring a full-screen drop-screen menu, palette and copy switches, 8° diagonal transitions, and slide-over Director Dossiers.',
@@ -346,6 +363,7 @@ const projects = [
   {
     id: 'stacksmiths',
     name: 'Stacksmiths: One Night in the Library',
+    shortName: 'Stacksmiths',
     category: 'learning',
     type: 'Library-skills browser game',
     status: 'Local prototype',
@@ -354,6 +372,7 @@ const projects = [
     intro: 'A no-login, offline library-skills adventure for grades 5–8. Students sort, shelve, and look up books by call number—and every correct placement flies onto a workbench to build a book automaton that defends the stacks before sunrise.',
     image: 'stacksmiths-bot.webp',
     cropCenter: true,
+    fitContain: true,
     caption: 'Original Stacksmith book-automaton illustration from the v2 build.',
     secondaryImage: 'stacksmiths-bench.webp',
     secondaryCaption: 'The late-night library workbench where shelved books assemble the automaton.',
@@ -367,10 +386,35 @@ const projects = [
   }
 ];
 
+const byId = Object.fromEntries(projects.map(p => [p.id, p]));
+
 const categoryLabels = {
   business: 'Business & everyday',
   learning: 'Learning',
   worlds: 'Interactive worlds'
+};
+
+const audienceLenses = {
+  all: {
+    label: 'CURATED REEL',
+    note: 'Five builds that span operations, small business, aviation, and the classroom—each built around real workflows.',
+    ids: ['field-crew', 'hustlebuilder', 'nebaa-refresh', 'freeprimarysources', 'stacksmiths']
+  },
+  openworks: {
+    label: 'OPENWORKS & HIRING',
+    note: 'Proof of both sides of the work: building software with AI for real operational needs and helping people understand it.',
+    ids: ['field-crew', 'hustlebuilder', 'freeprimarysources', 'nebaa-refresh', 'piano-studio']
+  },
+  business: {
+    label: 'LOCAL BUSINESSES',
+    note: 'Practical apps, redesigns, and prototypes built for crews, associations, neighborhood services, and studio owners.',
+    ids: ['field-crew', 'nebaa-refresh', 'adventure-golf', 'piano-studio', 'hustlebuilder']
+  },
+  schools: {
+    label: 'SCHOOLS & FAMILIES',
+    note: 'Weekly classroom interactives, primary-source libraries, and kid-friendly tools built from 16 years of teaching.',
+    ids: ['freeprimarysources', 'hall-pass', 'stacksmiths', 'equilibrium', 'lewis-clark']
+  }
 };
 
 const esc = value =>
@@ -384,6 +428,7 @@ const esc = value =>
 
 const pad2 = n => String(n).padStart(2, '0');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ==========================================================================
    DOM References & State
@@ -411,11 +456,13 @@ let returnFocus = null;
 let priorHash = '#work';
 
 /* ==========================================================================
-   Hero Interactive Showcase Stage (Top 5 Featured Projects)
+   Audience Lens + Hero Living Exhibition Reel
    ========================================================================== */
 
-const stageProjects = projects.slice(0, 5);
-const stageShell = document.querySelector('#hero-stage-shell');
+const heroReel = document.querySelector('#hero-reel');
+const reelLensLabel = document.querySelector('#reel-lens-label');
+const lensNote = document.querySelector('#lens-note');
+const lensBtns = [...document.querySelectorAll('.lens-btn')];
 const stageViewport = document.querySelector('#stage-viewport');
 const stageImg = document.querySelector('#stage-img');
 const stageCounter = document.querySelector('#stage-counter');
@@ -424,13 +471,38 @@ const stageStatus = document.querySelector('#stage-status');
 const stageSummary = document.querySelector('#stage-summary');
 const stageOpenBtn = document.querySelector('#stage-open-btn');
 const stageBtnLabel = document.querySelector('#stage-btn-label');
-const stageTabs = [...document.querySelectorAll('.stage-tab')];
+const stageLiveLink = document.querySelector('#stage-live-link');
+const stageLiveLabel = document.querySelector('#stage-live-label');
 const stagePrev = document.querySelector('#stage-prev');
 const stageNext = document.querySelector('#stage-next');
+const reelTabsWrap = document.querySelector('#reel-tabs');
+const progressFill = document.querySelector('#reel-progress-fill');
 
+const REEL_DURATION_MS = 7500;
+let activeLensKey = 'all';
+let stageProjects = audienceLenses.all.ids.map(id => byId[id]).filter(Boolean);
 let stageIndex = 0;
-let stageAutoPaused = false;
-let stageTimer = null;
+let reelPausedByUser = false;
+let reelHovered = false;
+let reelStartTime = performance.now();
+let reelRafId = null;
+
+function renderReelTabs() {
+  if (!reelTabsWrap) return;
+  reelTabsWrap.innerHTML = stageProjects
+    .map(
+      (p, idx) => `
+      <button class="reel-tab${idx === stageIndex ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === stageIndex}" data-stage-index="${idx}">
+        <span class="reel-tab-num">${pad2(idx + 1)}</span>
+        <span class="reel-tab-name">${esc(p.shortName || p.name)}</span>
+      </button>`
+    )
+    .join('');
+
+  reelTabsWrap.querySelectorAll('.reel-tab').forEach(tab => {
+    tab.addEventListener('click', () => setHeroStage(Number(tab.dataset.stageIndex), true));
+  });
+}
 
 function setHeroStage(index, userTriggered = false) {
   const nextIndex = (index + stageProjects.length) % stageProjects.length;
@@ -438,9 +510,11 @@ function setHeroStage(index, userTriggered = false) {
   if (!project) return;
 
   stageIndex = nextIndex;
+  reelStartTime = performance.now();
+  if (progressFill) progressFill.style.transform = 'scaleX(0)';
+
   if (userTriggered) {
-    stageAutoPaused = true;
-    clearInterval(stageTimer);
+    reelPausedByUser = true;
   }
 
   stageViewport.classList.add('is-transitioning');
@@ -449,31 +523,35 @@ function setHeroStage(index, userTriggered = false) {
     stageImg.alt = project.caption || `${project.name} preview`;
     stageViewport.dataset.project = project.id;
     stageViewport.dataset.crop = project.cropCenter ? 'center' : 'top';
+    stageViewport.dataset.fit = project.fitContain ? 'contain' : 'cover';
     stageViewport.setAttribute('aria-label', `Open ${project.name} case study`);
     stageCounter.textContent = `${pad2(nextIndex + 1)} / ${pad2(stageProjects.length)}`;
     stageTitle.textContent = project.name;
     stageStatus.textContent = project.status;
     stageSummary.textContent = project.summary;
     stageOpenBtn.dataset.project = project.id;
-    stageBtnLabel.textContent = project.video ? 'Watch 23s video' : 'Explore build';
+    stageBtnLabel.textContent = project.video ? 'Watch 23s overview' : 'Explore build';
 
-    const iconSvg = stageOpenBtn.querySelector('svg');
-    if (iconSvg) {
-      if (project.video) {
-        stageOpenBtn.classList.remove('icon-right');
-        iconSvg.classList.add('play-tri');
-        iconSvg.innerHTML = '<path d="m7 4 9 6-9 6Z"/>';
-      } else {
-        stageOpenBtn.classList.add('icon-right');
-        iconSvg.classList.remove('play-tri');
-        iconSvg.innerHTML = '<path d="M4 10h12M11 5l5 5-5 5"/>';
-      }
+    const openIcon = stageOpenBtn.querySelector('svg');
+    if (openIcon) {
+      openIcon.innerHTML = project.video
+        ? '<path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/>'
+        : '<path d="M4 10h12M11 5l5 5-5 5"/>';
     }
 
-    stageTabs.forEach((tab, idx) => {
-      const isActive = idx === nextIndex;
-      tab.classList.toggle('active', isActive);
-      tab.setAttribute('aria-selected', String(isActive));
+    if (stageLiveLink && project.url) {
+      stageLiveLink.href = project.url;
+      stageLiveLink.hidden = false;
+      const isGh = project.url.includes('github.com/');
+      if (stageLiveLabel) stageLiveLabel.textContent = isGh ? 'View on GitHub' : 'Open live site';
+    } else if (stageLiveLink) {
+      stageLiveLink.hidden = true;
+    }
+
+    reelTabsWrap?.querySelectorAll('.reel-tab').forEach((tab, idx) => {
+      const active = idx === nextIndex;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
     });
 
     requestAnimationFrame(() => stageViewport.classList.remove('is-transitioning'));
@@ -482,32 +560,71 @@ function setHeroStage(index, userTriggered = false) {
   if (prefersReducedMotion.matches) {
     apply();
   } else {
-    window.setTimeout(apply, 140);
+    window.setTimeout(apply, 130);
   }
 }
 
-stageTabs.forEach(tab => {
-  tab.addEventListener('click', () => setHeroStage(Number(tab.dataset.stageIndex), true));
+function setAudienceLens(lensKey) {
+  const lens = audienceLenses[lensKey];
+  if (!lens) return;
+  activeLensKey = lensKey;
+  stageProjects = lens.ids.map(id => byId[id]).filter(Boolean);
+  stageIndex = 0;
+  reelPausedByUser = false;
+  reelStartTime = performance.now();
+
+  if (reelLensLabel) reelLensLabel.textContent = lens.label;
+  if (lensNote) lensNote.textContent = lens.note;
+
+  lensBtns.forEach(btn => {
+    const active = btn.dataset.lens === lensKey;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  renderReelTabs();
+  setHeroStage(0, false);
+}
+
+lensBtns.forEach(btn => {
+  btn.addEventListener('click', () => setAudienceLens(btn.dataset.lens));
 });
+
 stagePrev?.addEventListener('click', () => setHeroStage(stageIndex - 1, true));
 stageNext?.addEventListener('click', () => setHeroStage(stageIndex + 1, true));
 
-if (stageShell && !prefersReducedMotion.matches) {
-  let stageHovered = false;
-  stageShell.addEventListener('mouseenter', () => { stageHovered = true; });
-  stageShell.addEventListener('mouseleave', () => { stageHovered = false; });
-  stageShell.addEventListener('focusin', () => { stageHovered = true; });
-  stageShell.addEventListener('focusout', () => { stageHovered = false; });
+if (heroReel && !prefersReducedMotion.matches) {
+  heroReel.addEventListener('mouseenter', () => { reelHovered = true; });
+  heroReel.addEventListener('mouseleave', () => {
+    reelHovered = false;
+    reelStartTime = performance.now();
+  });
+  heroReel.addEventListener('focusin', () => { reelHovered = true; });
+  heroReel.addEventListener('focusout', () => {
+    reelHovered = false;
+    reelStartTime = performance.now();
+  });
 
-  stageTimer = window.setInterval(() => {
-    if (!stageAutoPaused && !stageHovered && !dialog.open && !document.hidden) {
-      setHeroStage(stageIndex + 1, false);
+  const tickReel = now => {
+    if (!reelPausedByUser && !reelHovered && !dialog.open && !document.hidden) {
+      const elapsed = now - reelStartTime;
+      const ratio = Math.min(1, elapsed / REEL_DURATION_MS);
+      if (progressFill) progressFill.style.transform = `scaleX(${ratio})`;
+      if (elapsed >= REEL_DURATION_MS) {
+        setHeroStage(stageIndex + 1, false);
+      }
+    } else if (reelPausedByUser && progressFill) {
+      progressFill.style.transform = 'scaleX(1)';
     }
-  }, 9000);
+    reelRafId = requestAnimationFrame(tickReel);
+  };
+  reelRafId = requestAnimationFrame(tickReel);
 }
 
+renderReelTabs();
+
 /* ==========================================================================
-   Inline Video Player for Flagship Detasseling Feature
+   Inline Video Player for Flagship Detasseling Spread
    ========================================================================== */
 
 const inlinePlayBtn = document.querySelector('#inline-play-field-crew');
@@ -521,7 +638,7 @@ function pauseInlineVideo() {
 inlinePlayBtn?.addEventListener('click', () => {
   if (!featurePlayerWrap) return;
   featurePlayerWrap.innerHTML = `
-    <video class="feature-inline-video" controls autoplay playsinline preload="metadata" poster="assets/field-crew-opening-poster.webp" aria-label="Detasseling app narrated opening overview">
+    <video class="cinema-inline-video" controls autoplay playsinline preload="metadata" poster="assets/field-crew-opening-poster.webp" aria-label="Detasseling app narrated opening overview">
       <source src="assets/field-crew-opening.mp4" type="video/mp4">
       <track kind="captions" src="assets/field-crew-opening.vtt" srclang="en" label="English" default>
       Your browser does not support this video. <a href="assets/field-crew-opening.mp4">Download the demonstration</a>.
@@ -532,8 +649,16 @@ inlinePlayBtn?.addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   Collection Counts, Filter, Search & Gallery/Index Renderer
+   Complete 18-Project Directory (Gallery + Editorial Index + Hover Preview)
    ========================================================================== */
+
+const hoverPreview = document.querySelector('#index-hover-preview');
+const hoverPreviewImg = document.querySelector('#index-preview-img');
+const hoverPreviewCap = document.querySelector('#index-preview-cap');
+
+function hideHoverPreview() {
+  hoverPreview?.classList.remove('visible');
+}
 
 function updateFilterCounts() {
   const totals = {
@@ -549,6 +674,7 @@ function updateFilterCounts() {
 }
 
 function renderArchive() {
+  hideHoverPreview();
   const rawQuery = search.value.trim();
   const query = rawQuery.toLowerCase();
   if (clearSearchBtn) clearSearchBtn.hidden = rawQuery.length === 0;
@@ -573,37 +699,38 @@ function renderArchive() {
   archive.className = `archive view-${currentView}`;
 
   if (currentView === 'gallery') {
-    const hasTrailingFeature = selected.length > 3 && selected.length % 3 === 1;
     archive.innerHTML = selected
-      .map((p, i) => {
-        const isFeature = hasTrailingFeature && i === selected.length - 1;
-        const initials = p.name
-          .split(' ')
-          .map(w => w[0])
-          .slice(0, 2)
-          .join('');
-        const thumb = p.image
-          ? `<button class="gallery-thumb${p.cropCenter ? ' crop-center' : ''}" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study"><img src="assets/${p.image}" alt="" loading="lazy"></button>`
-          : `<button class="gallery-thumb" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study"><span class="gallery-thumb-fallback" aria-hidden="true">${esc(initials)}</span></button>`;
+      .map(p => {
+        const globalIdx = projects.findIndex(item => item.id === p.id) + 1;
+        const thumbClasses = [
+          'gallery-thumb',
+          p.cropCenter ? 'crop-center' : '',
+          p.fitContain ? 'fit-contain' : ''
+        ]
+          .filter(Boolean)
+          .join(' ');
         const isGitHub = p.url && p.url.includes('github.com/');
         const extLabel = isGitHub ? 'GitHub' : 'Open site';
         const liveLink = p.url
-          ? `<a class="gallery-live-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} for ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
+          ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} for ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
           : '';
         return `
-          <article class="gallery-card${isFeature ? ' gallery-feature' : ''}">
-            ${thumb}
+          <article class="gallery-card">
+            <button class="${thumbClasses}" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study">
+              <img src="assets/${p.image}" alt="" loading="lazy">
+              <span class="gallery-num" aria-hidden="true">${pad2(globalIdx)}</span>
+            </button>
             <div class="gallery-body">
               <div class="gallery-meta">
-                <span class="gallery-type">${esc(p.type)}</span>
+                <span>${esc(p.type)}</span>
                 <span class="gallery-status">${esc(p.status)}</span>
               </div>
               <button class="gallery-title-btn" type="button" data-project="${p.id}">
                 <strong>${esc(p.name)}</strong>
               </button>
-              <p>${esc(isFeature ? p.intro : p.summary)}</p>
+              <p>${esc(p.summary)}</p>
               <div class="gallery-foot">
-                <button class="gallery-study-btn" type="button" data-project="${p.id}">Case study <span aria-hidden="true">+</span></button>
+                <button class="gallery-study-btn" type="button" data-project="${p.id}">Case study +</button>
                 ${liveLink}
               </div>
             </div>
@@ -614,24 +741,17 @@ function renderArchive() {
     archive.innerHTML = selected
       .map(p => {
         const globalIdx = projects.findIndex(item => item.id === p.id) + 1;
-        const initials = p.name
-          .split(' ')
-          .map(w => w[0])
-          .slice(0, 2)
-          .join('');
-        const thumb = p.image
-          ? `<img class="archive-thumb" src="assets/${p.image}" alt="" loading="lazy">`
-          : `<span class="archive-thumb" aria-hidden="true">${esc(initials)}</span>`;
+        const thumbClass = p.fitContain ? 'archive-thumb fit-contain' : 'archive-thumb';
         const isGitHub = p.url && p.url.includes('github.com/');
         const extLabel = isGitHub ? 'GitHub' : 'Open';
         const liveLink = p.url
-          ? `<a class="archive-live-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
+          ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
           : '';
         return `
-          <article class="archive-row">
+          <article class="archive-row" data-preview-id="${p.id}">
             <span class="archive-idx" aria-hidden="true">${pad2(globalIdx)}</span>
             <button class="archive-row-main" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study">
-              ${thumb}
+              <img class="${thumbClass}" src="assets/${p.image}" alt="" loading="lazy">
               <span class="archive-name">
                 <strong>${esc(p.name)}</strong>
                 <small>${esc(p.type)}</small>
@@ -648,8 +768,44 @@ function renderArchive() {
       .join('');
   }
 
-  countEl.textContent = `${selected.length} of ${projects.length} projects${rawQuery ? ` matching “${rawQuery}”` : ''}`;
+  countEl.textContent = `${selected.length} of ${projects.length} builds${rawQuery ? ` matching “${rawQuery}”` : ''}`;
   emptyState.hidden = selected.length > 0;
+}
+
+/* Desktop Floating Preview on Index Row Hover */
+if (hoverPreview && isFinePointer.matches && !prefersReducedMotion.matches) {
+  archive.addEventListener('pointermove', event => {
+    if (currentView !== 'index') {
+      hideHoverPreview();
+      return;
+    }
+    const row = event.target.closest('.archive-row[data-preview-id]');
+    if (!row) {
+      hideHoverPreview();
+      return;
+    }
+    const project = byId[row.dataset.previewId];
+    if (!project || !project.image) return;
+
+    const src = `assets/${project.image}`;
+    if (!hoverPreviewImg.src.endsWith(src)) {
+      hoverPreviewImg.src = src;
+    }
+    hoverPreviewCap.textContent = `${project.name} · ${project.status}`;
+    hoverPreview.classList.toggle('fit-contain', Boolean(project.fitContain));
+
+    const pad = 22;
+    const previewW = 280;
+    const previewH = 220;
+    const x = Math.min(window.innerWidth - previewW - pad, event.clientX + 26);
+    const y = Math.min(window.innerHeight - previewH - pad, Math.max(84, event.clientY - 90));
+    hoverPreview.style.left = `${x}px`;
+    hoverPreview.style.top = `${y}px`;
+    hoverPreview.classList.add('visible');
+  });
+
+  archive.addEventListener('pointerleave', hideHoverPreview);
+  window.addEventListener('scroll', hideHoverPreview, { passive: true });
 }
 
 /* ==========================================================================
@@ -669,8 +825,9 @@ function projectMarkup(p) {
         <figcaption><span>${esc(p.caption)}</span></figcaption>
       </figure>`;
   } else if (p.image) {
+    const mediaClasses = ['dialog-media', p.fitContain ? 'fit-contain' : ''].filter(Boolean).join(' ');
     media = `
-      <figure class="dialog-media${p.fullImage ? ' screenshot-media' : ''}">
+      <figure class="${mediaClasses}">
         <img src="assets/${p.image}" alt="${esc(p.caption || `${p.name} project visual`)}" width="1200" height="750">
         <figcaption>
           <span>${esc(p.caption || 'Project visual')}</span>
@@ -683,14 +840,14 @@ function projectMarkup(p) {
     ? `
       <figure class="dialog-secondary-plate">
         <img src="assets/${p.secondaryImage}" alt="${esc(p.secondaryCaption || p.name)}" loading="lazy">
-        <figcaption>${esc(p.secondaryCaption || '')}</figcaption>
+        <figcaption><span>${esc(p.secondaryCaption || '')}</span></figcaption>
       </figure>`
     : '';
 
   const exampleLinks = p.examples
     ? `
       <div class="case-example-links">
-        <span class="case-example-label">Also try:</span>
+        <span class="case-example-label">Also explore:</span>
         ${p.examples
           .map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`)
           .join('')}
@@ -701,7 +858,7 @@ function projectMarkup(p) {
     <div class="dialog-main">
       <div class="dialog-heading">
         <div>
-          <p class="category-label">${esc(categoryLabels[p.category])} · ${esc(p.type)}</p>
+          <p class="folio-label">${esc(categoryLabels[p.category])} · ${esc(p.type)}</p>
           <h2 id="dialog-title">${esc(p.name)}</h2>
         </div>
         <span class="project-status">${esc(p.status)}</span>
@@ -744,7 +901,7 @@ function projectMarkup(p) {
       </div>
 
       <p class="case-role">
-        <strong>My contribution</strong>
+        <strong>My contribution:</strong>
         ${esc(p.role)}
       </p>
 
@@ -753,10 +910,10 @@ function projectMarkup(p) {
       <div class="case-actions">
         ${
           p.url
-            ? `<a class="button primary" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open project')} <svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg></a>`
+            ? `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open project')} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg></a>`
             : ''
         }
-        <button type="button" class="button secondary" data-copy-project="${p.id}">Copy case-study link</button>
+        <button type="button" class="btn btn-outline" data-copy-project="${p.id}">Copy case-study link</button>
       </div>
 
       ${p.note ? `<p class="case-note">${esc(p.note)}</p>` : ''}
@@ -769,6 +926,7 @@ function openProject(id, trigger, fromHash = false, replaceHistory = false) {
   if (idx === -1) return;
   const p = projects[idx];
 
+  hideHoverPreview();
   pauseInlineVideo();
   const oldVideo = dialog.querySelector('video');
   if (oldVideo) oldVideo.pause();
@@ -960,7 +1118,7 @@ document.addEventListener('keydown', event => {
 });
 
 /* ==========================================================================
-   Scroll Progress, Sticky Header Elevation, Active Nav & Staggered Reveals
+   Scroll Progress, Sticky Header Elevation, Active Nav & Reveals
    ========================================================================== */
 
 const headerEl = document.querySelector('#site-header');
@@ -988,7 +1146,7 @@ window.addEventListener(
   { passive: true }
 );
 
-/* Active section highlighting in navigation */
+/* Active section highlighting */
 const navLinks = [...document.querySelectorAll('.site-nav a:not(.nav-cta)')];
 const trackedSections = navLinks
   .map(link => document.querySelector(link.getAttribute('href')))
@@ -1010,7 +1168,7 @@ if ('IntersectionObserver' in window && trackedSections.length) {
   trackedSections.forEach(sec => navObserver.observe(sec));
 }
 
-/* Progressive scroll reveals (graceful & guaranteed visible fallback) */
+/* Progressive scroll reveals */
 const revealEls = [...document.querySelectorAll('[data-reveal]')];
 if ('IntersectionObserver' in window && !prefersReducedMotion.matches && revealEls.length) {
   document.documentElement.classList.add('reveal-ready');
@@ -1023,12 +1181,12 @@ if ('IntersectionObserver' in window && !prefersReducedMotion.matches && revealE
         }
       });
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.04 }
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.03 }
   );
 
   revealEls.forEach(el => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
+    if (rect.top < window.innerHeight * 0.96) {
       el.setAttribute('data-reveal', 'in');
     } else {
       revealObserver.observe(el);

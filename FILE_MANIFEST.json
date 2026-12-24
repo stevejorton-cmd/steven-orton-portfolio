@@ -35,8 +35,8 @@
     {
       "path": "dist/app.js",
       "size_bytes": 43437,
-      "sha256": "95151ad4548888d4c8b45e133a79f2396cf4fdd19c865b4aa66cffc3350a7d6d",
-      "bytes": 49585
+      "sha256": "c1417d4158527e73d445faa69b3e6d3c78bc2e4363ea711905bb13d478d7f17e",
+      "bytes": 55108
     },
     {
       "path": "dist/assets/adventure-golf-center-owner-review.png",
@@ -286,14 +286,14 @@
     {
       "path": "dist/index.html",
       "size_bytes": 42696,
-      "sha256": "7b53079b06cc6980e0c0d42e3f07eaabca913b0c980b4031955047d0e737cbc9",
-      "bytes": 42706
+      "sha256": "a6eb31c5153ea4be1ae026f9452a8daa2be0dfa3d0815c220f645332e19b1967",
+      "bytes": 48558
     },
     {
       "path": "dist/styles.css",
       "size_bytes": 69151,
-      "sha256": "c1eee4b34a65df38f7d09bcfd561492a35b470559143104a7150470d82f7a231",
-      "bytes": 70847
+      "sha256": "cfd1479ab47a376bb948c6d6c96903c02bf70cc9f54a797ea995e61a1b2cc01b",
+      "bytes": 64439
     }
   ]
 }
