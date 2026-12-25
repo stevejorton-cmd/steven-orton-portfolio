@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090b">
-  <meta name="description" content="Steven Orton is a history and robotics/coding educator of 16 years in Lincoln, Nebraska, building practical apps, websites, and learning experiences with AI. Explore 18 working builds and his OpenWorks portfolio.">
+  <meta name="description" content="Steven Orton is a history and robotics/coding educator of 16 years in Lincoln, Nebraska, building practical apps, websites, and learning experiences with AI. Explore 18 working builds in a 5-room interactive exhibition.">
   <meta property="og:title" content="Steven Orton — Turn possibility into something useful">
-  <meta property="og:description" content="16 years teaching. 18 working AI-assisted builds. Practical tools for classrooms, local businesses, and the people behind them.">
+  <meta property="og:description" content="16 years teaching. 18 working AI-assisted builds. Explore five interactive exhibition rooms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://steven-orton-portfolio.vercel.app">
   <meta property="og:image" content="https://steven-orton-portfolio.vercel.app/assets/field-crew-opening-poster.webp">
@@ -20,7 +20,7 @@
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="identity" href="#home" aria-label="Steven Orton home">
+      <button class="identity" type="button" data-go-room="cover" aria-label="Steven Orton Cover Room">
         <span class="monogram" aria-hidden="true">
           <img src="assets/lightbulb.svg" alt="" width="64" height="64">
         </span>
@@ -28,436 +28,286 @@
           <span>Steven Orton</span>
           <small>Educator &amp; Builder · Lincoln, NE</small>
         </span>
-      </a>
+      </button>
 
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work"><em>01</em> Work</a>
-        <a href="#classroom"><em>02</em> Classroom &amp; Worlds</a>
-        <a href="#about"><em>03</em> Story</a>
-        <a href="#openworks"><em>04</em> OpenWorks</a>
-        <a href="#collection"><em>05</em> All 18</a>
-        <a class="nav-cta" href="#connect">Connect</a>
+      <nav class="site-nav" aria-label="Exhibition rooms">
+        <button class="nav-room-btn active" type="button" data-go-room="cover" aria-current="page"><em>00</em> Cover</button>
+        <button class="nav-room-btn" type="button" data-go-room="work"><em>I</em> Flagship</button>
+        <button class="nav-room-btn" type="button" data-go-room="classroom"><em>II</em> Classroom &amp; Worlds</button>
+        <button class="nav-room-btn" type="button" data-go-room="all"><em>III</em> All 18 Links</button>
+        <button class="nav-room-btn" type="button" data-go-room="story"><em>IV</em> Story &amp; OpenWorks</button>
       </nav>
 
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
-        Menu
-        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
+      <div class="header-actions">
+        <a class="nav-gh" href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          Rooms
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
     </div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile room navigation" hidden>
     <div class="mobile-nav-links">
-      <a href="#work">Selected work <span>01</span></a>
-      <a href="#classroom">Classroom &amp; worlds <span>02</span></a>
-      <a href="#about">My story <span>03</span></a>
-      <a href="#openworks">Why OpenWorks <span>04</span></a>
-      <a href="#collection">All 18 builds <span>05</span></a>
-      <a href="#connect">Connect on GitHub <span>↗</span></a>
+      <button type="button" class="active" data-go-room="cover">Cover <span>00</span></button>
+      <button type="button" data-go-room="work">Flagship Stage <span>ACT I</span></button>
+      <button type="button" data-go-room="classroom">Classroom &amp; Worlds <span>ACT II</span></button>
+      <button type="button" data-go-room="all">All 18 Links <span>ACT III</span></button>
+      <button type="button" data-go-room="story">Story &amp; OpenWorks <span>ACT IV</span></button>
+      <a href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">GitHub Profile <span>↗</span></a>
     </div>
     <div class="mobile-nav-foot">Lincoln, Nebraska · 16 years teaching · 18 working builds</div>
   </nav>
 
   <main id="main">
     <!-- ================================================================
-         COVER HERO — Architectural Masthead, Audience Lens & Living Reel
+         ROOM 00 · COVER STAGE (Fits cleanly in 1 single screen!)
          ================================================================ -->
-    <section id="home" class="hero wrap">
-      <div class="masthead-bar" aria-label="Portfolio metadata">
-        <span><strong>Lincoln, Nebraska</strong> · 40.81° N</span>
-        <span>16 years in the classroom · <strong>18 working builds</strong></span>
-        <span>Living portfolio &amp; résumé</span>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            Turn possibility into <em>something useful.</em>
-          </h1>
-
-          <p class="hero-deck">
-            I’m Steven Orton—a history and robotics/coding teacher of 16 years. I build practical software, websites, and classroom experiences with AI for the people and communities around me.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work" id="hero-explore-btn">
-              Explore selected work
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-            </a>
-            <a class="btn btn-outline" href="#collection" id="hero-all-btn">
-              Browse all 18 links
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-            </a>
-          </div>
-
-          <div class="lens-block" aria-label="Tailor the showcase reel to your perspective">
-            <div class="lens-header">
-              <span class="lens-prompt">Start from your perspective</span>
-            </div>
-            <div class="lens-tabs" role="group" aria-label="Audience showcase lens">
-              <button class="lens-btn active" type="button" data-lens="all" aria-pressed="true">All highlights</button>
-              <button class="lens-btn" type="button" data-lens="openworks" aria-pressed="false">OpenWorks &amp; hiring</button>
-              <button class="lens-btn" type="button" data-lens="business" aria-pressed="false">Local businesses</button>
-              <button class="lens-btn" type="button" data-lens="schools" aria-pressed="false">Schools &amp; families</button>
-            </div>
-            <p class="lens-note" id="lens-note" aria-live="polite">
-              Five builds that span operations, small business, aviation, and the classroom—each built around real workflows.
-            </p>
-          </div>
-        </div>
-
-        <div class="hero-reel" id="hero-reel" aria-label="Interactive reel of Steven’s featured builds">
-          <div class="reel-chrome">
-            <div class="reel-meta">
-              <span id="reel-lens-label">CURATED REEL</span>
-              <span class="reel-counter" id="stage-counter">01 / 05</span>
-            </div>
-            <div class="reel-arrows">
-              <button class="reel-arrow" id="stage-prev" type="button" aria-label="Previous featured project">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
-              </button>
-              <button class="reel-arrow" id="stage-next" type="button" aria-label="Next featured project">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="reel-stage-wrap">
-            <button class="reel-viewport" id="stage-viewport" type="button" data-project="field-crew" data-crop="center" data-fit="cover" aria-label="Open Detasseling App / Dashboard case study">
-              <img id="stage-img" src="assets/field-crew-opening-poster.webp" alt="Detasseling app overview showing one app for the whole season" width="1440" height="810" fetchpriority="high">
-            </button>
-            <div class="reel-progress-track" aria-hidden="true">
-              <div class="reel-progress-fill" id="reel-progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="reel-body">
-            <div class="reel-head">
-              <h2 id="stage-title">Detasseling App / Dashboard</h2>
-              <span class="reel-status" id="stage-status">Live application</span>
-            </div>
-            <p class="reel-summary" id="stage-summary">Field assignments, attendance, pay, and communication for crews and the office.</p>
-            <div class="reel-actions">
-              <button class="btn btn-lime" id="stage-open-btn" type="button" data-project="field-crew">
-                <span id="stage-btn-label">Watch 23s overview</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/></svg>
-              </button>
-              <a class="btn btn-outline-light" id="stage-live-link" href="https://sloup-thorell-app.vercel.app/about" target="_blank" rel="noopener">
-                <span id="stage-live-label">Open live app</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="reel-tabs" id="reel-tabs" role="tablist" aria-label="Select featured build">
-            <button class="reel-tab active" type="button" role="tab" aria-selected="true" data-stage-index="0">
-              <span class="reel-tab-num">01</span>
-              <span class="reel-tab-name">Detasseling</span>
-            </button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false" data-stage-index="1">
-              <span class="reel-tab-num">02</span>
-              <span class="reel-tab-name">HustleBuilder</span>
-            </button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false" data-stage-index="2">
-              <span class="reel-tab-num">03</span>
-              <span class="reel-tab-name">NeBAA Concept</span>
-            </button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false" data-stage-index="3">
-              <span class="reel-tab-num">04</span>
-              <span class="reel-tab-name">Primary Sources</span>
-            </button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false" data-stage-index="4">
-              <span class="reel-tab-num">05</span>
-              <span class="reel-tab-name">Stacksmiths</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         KINETIC CATALOG TICKER (Interactive — Click Any Build to Inspect)
-         ================================================================ -->
-    <div class="ticker-band" aria-label="Quick index of Steven’s builds">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <button class="ticker-item" type="button" data-project="field-crew">Detasseling Crew App</button>
-          <button class="ticker-item" type="button" data-project="hustlebuilder">HustleBuilder</button>
-          <button class="ticker-item" type="button" data-project="nebaa-refresh">NeBAA Concept Edition</button>
-          <button class="ticker-item" type="button" data-project="freeprimarysources">FreePrimarySources</button>
-          <button class="ticker-item" type="button" data-project="stacksmiths">Stacksmiths</button>
-          <button class="ticker-item" type="button" data-project="guardians">Guardians ATB 2.0</button>
-          <button class="ticker-item" type="button" data-project="hall-pass">Hall Pass</button>
-          <button class="ticker-item" type="button" data-project="piano-studio">Piano Studio</button>
-          <button class="ticker-item" type="button" data-project="adventure-golf">Adventure Golf</button>
-          <button class="ticker-item" type="button" data-project="brackeroo">Brackeroo</button>
-        </div>
-        <div class="ticker-group" aria-hidden="true">
-          <button class="ticker-item" type="button" tabindex="-1" data-project="field-crew">Detasseling Crew App</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="hustlebuilder">HustleBuilder</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="nebaa-refresh">NeBAA Concept Edition</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="freeprimarysources">FreePrimarySources</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="stacksmiths">Stacksmiths</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="guardians">Guardians ATB 2.0</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="hall-pass">Hall Pass</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="piano-studio">Piano Studio</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="adventure-golf">Adventure Golf</button>
-          <button class="ticker-item" type="button" tabindex="-1" data-project="brackeroo">Brackeroo</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================================================================
-         ACT I — SELECTED WORK: Bespoke Art-Directed Spreads
-         ================================================================ -->
-    <section id="work" class="wrap section-pad">
-      <div class="chapter-head" data-reveal>
-        <div>
-          <p class="folio-label"><strong>ACT I</strong> · SELECTED WORK (01—06)</p>
-          <h2>Different problems.<br>The same <em>human starting point.</em></h2>
-        </div>
-        <p>Something should be easier, clearer, or more engaging. Every project below started with a real workflow and a person who needed it to make sense.</p>
-      </div>
-
-      <!-- SPREAD 01: Full-Width Dark Forest Cinema Stage — Detasseling App / Dashboard -->
-      <article class="cinema-spread" data-reveal>
-        <div class="cinema-media-col">
-          <div class="cinema-bar">
-            <span class="cinema-bar-tag">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>
-              CREW OPERATIONS · OPENING OVERVIEW
-            </span>
-            <span>0:23 · CAPTIONED</span>
-          </div>
-
-          <div class="cinema-player" id="feature-player-wrap">
-            <button class="cinema-poster-btn" id="inline-play-field-crew" type="button" aria-label="Play 23-second detasseling app opening overview video">
-              <img src="assets/field-crew-opening-poster.webp" width="1440" height="810" alt="Opening overview of the detasseling field crew app and dashboard">
-              <span class="cinema-play-disc" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg>
-              </span>
-            </button>
-          </div>
-
-          <div class="cinema-caption">
-            <span>23-second overview · Sample data, not real pay or tracking.</span>
-            <button class="inline-link inline-link-light" type="button" data-project="field-crew">Read full dossier +</button>
-          </div>
-        </div>
-
-        <div class="cinema-copy-col">
-          <div class="spread-meta-top">
-            <span class="spread-index">01 · OPERATIONS &amp; FIELD WORKFLOWS</span>
-            <span class="spread-status-tag">Live application</span>
-          </div>
-
-          <h3>Detasseling <em>App &amp; Dashboard</em></h3>
-
-          <p class="cinema-lead">Bring the field book, the crew, and the office together in one place.</p>
-          <p class="cinema-desc">
-            Built from my own experience leading detasseling crews: a phone- and desktop-friendly system for field assignments, attendance, pay workflows, weather safety, and parent communication.
-          </p>
-
-          <dl class="cinema-specs">
-            <div>
-              <dt>What people can do</dt>
-              <dd>Record row work in the field and flow it directly into office pay &amp; attendance.</dd>
-            </div>
-            <div>
-              <dt>My contribution</dt>
-              <dd>Concept, product direction, AI-assisted build, field testing &amp; iteration.</dd>
-            </div>
-          </dl>
-
-          <div class="cinema-actions">
-            <button class="btn btn-lime" type="button" data-project="field-crew" id="feature-case-btn">
-              Explore case study
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-            </button>
-            <a class="btn btn-outline-light" href="https://sloup-thorell-app.vercel.app/about" target="_blank" rel="noopener">
-              Open live app
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SPREAD 02 & 03: Asymmetric 60 / 40 Feature Pair — HustleBuilder + NeBAA Concept Edition -->
-      <div class="asymmetric-spread">
-        <article class="editorial-feature" data-reveal>
-          <button class="editorial-plate" type="button" data-project="hustlebuilder" aria-label="View HustleBuilder case study">
-            <img src="assets/hustle-prep.webp" alt="Original HustleBuilder photograph of lawn care tools and canvas bag prepared for neighborhood work" width="1344" height="752" loading="lazy">
-            <div class="hustle-overlay">
-              <span class="hustle-brand">HUSTLE<span>BUILDER</span></span>
-              <strong>A big first step for a small business.</strong>
-            </div>
-          </button>
-
-          <div class="editorial-body">
-            <div class="editorial-eyebrow">
-              <span><strong>02</strong> · Family entrepreneurship</span>
-              <span class="editorial-status">Live website</span>
-            </div>
-            <h3>HustleBuilder</h3>
-            <p>
-              Helps kids turn an idea into a real neighborhood business—with business models, templates, seasonal photo flyers, websites, billing setup, parent-managed bookings, and clear family pricing.
-            </p>
-            <div class="editorial-foot">
-              <button class="inline-link" type="button" data-project="hustlebuilder">Explore case study →</button>
-              <a class="live-pill" href="https://hustlebuilder.org" target="_blank" rel="noopener">hustlebuilder.org ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="editorial-feature" data-reveal>
-          <button class="editorial-plate nebaa-plate" type="button" data-project="nebaa-refresh" aria-label="View NeBAA.org Refresh Preview case study">
-            <img src="assets/nebaa-ultra-preview.webp" alt="NeBAA.org Concept Edition luxury aerospace website redesign preview" width="1280" height="800" loading="lazy">
-          </button>
-
-          <div class="editorial-body">
-            <div class="editorial-eyebrow">
-              <span><strong>03</strong> · Association redesign</span>
-              <span class="editorial-status">Interactive prototype</span>
-            </div>
-            <h3>NeBAA.org Refresh Preview</h3>
-            <p>
-              A 15-page visual and copy refresh preview for the Nebraska Business Aviation Association—paired with an aerospace Concept Edition featuring live palette switches, copy comparisons, and Director Dossiers.
-            </p>
-            <div class="editorial-foot">
-              <button class="inline-link" type="button" data-project="nebaa-refresh">Case study →</button>
-              <div class="editorial-foot-links">
-                <a class="inline-link" href="https://stevejorton-cmd.github.io/nebaa-refresh-preview/" target="_blank" rel="noopener">Standard 15-page ↗</a>
-                <a class="live-pill" href="https://stevejorton-cmd.github.io/nebaa-refresh-preview/ultra/" target="_blank" rel="noopener">Concept Edition ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- SPREAD 04: Wide Architectural Browser Plate — FreePrimarySources -->
-      <article class="fps-spread" data-reveal>
-        <button class="browser-frame-trigger" type="button" data-project="freeprimarysources" aria-label="View FreePrimarySources case study and full homepage screenshot">
-          <span class="browser-shell">
-            <span class="browser-bar">
-              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="browser-url">freeprimarysources.com</span>
-            </span>
-            <span class="browser-screen">
-              <img src="assets/freeprimarysources-homepage.png" width="1724" height="1344" alt="FreePrimarySources homepage showing the teaching library, source collections, lesson previews, and classroom materials" loading="lazy">
-            </span>
-          </span>
-        </button>
-
-        <div class="fps-copy">
-          <div class="editorial-eyebrow">
-            <span><strong>04</strong> · Education &amp; historical inquiry</span>
-            <span class="editorial-status">Live teaching resource</span>
-          </div>
-          <h3>FreePrimarySources</h3>
-          <p>
-            A free history-teaching library built from the perspective of someone who has to make tomorrow’s lesson work—connecting original historical documents, classroom-ready lessons, and interactive student experiences.
-          </p>
-          <div class="fps-quick-links" aria-label="Featured FreePrimarySources classroom links">
-            <a href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener">Equilibrium ↗</a>
-            <a href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener">Atlas Quest ↗</a>
-            <a href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener">Lewis &amp; Clark ↗</a>
-            <a href="https://freeprimarysources.com/interactives/canal-town/" target="_blank" rel="noopener">Canal Town ↗</a>
-          </div>
-          <div class="editorial-foot">
-            <button class="inline-link" type="button" data-project="freeprimarysources">Full screenshot &amp; case study →</button>
-            <a class="live-pill" href="https://freeprimarysources.com" target="_blank" rel="noopener">freeprimarysources.com ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SPREAD 05 & 06: Small-Business Studio Diptych — Adventure Golf & Piano Studio -->
-      <div class="diptych-spread">
-        <article class="editorial-feature diptych-item golf-tone" data-reveal>
-          <button class="browser-frame-trigger" type="button" data-project="adventure-golf" aria-label="View Adventure Golf case study">
-            <span class="browser-shell">
-              <span class="browser-bar">
-                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="browser-url">adventure-golf · guest site &amp; phone scorecard</span>
-              </span>
-              <span class="browser-screen">
-                <img src="assets/adventure-golf-center-owner-review.png" width="1200" height="750" alt="Adventure Golf guest website demonstration featuring mini golf courses and booking navigation" loading="lazy">
-              </span>
-            </span>
-          </button>
-
-          <div class="editorial-body">
-            <div class="editorial-eyebrow">
-              <span><strong>05</strong> · Local small business</span>
-              <span class="editorial-status">Demonstration build</span>
-            </div>
-            <h3>Adventure Golf</h3>
-            <p>
-              A connected guest website, phone scorecard, and owner review dashboard created as a working demonstration for a local small business.
-            </p>
-            <div class="editorial-foot">
-              <button class="inline-link" type="button" data-project="adventure-golf">Case study →</button>
-              <div class="editorial-foot-links">
-                <a class="inline-link" href="https://adventure-golf-phone-scorecard.familiarpetunia2.chatgpt.site/" target="_blank" rel="noopener">Scorecard ↗</a>
-                <a class="live-pill" href="https://adventure-golf-center-owner-review.familiarpetunia2.chatgpt.site/" target="_blank" rel="noopener">Open demo ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="editorial-feature diptych-item piano-tone" data-reveal>
-          <button class="browser-frame-trigger" type="button" data-project="piano-studio" aria-label="View Piano Studio case study">
-            <span class="browser-shell">
-              <span class="browser-bar">
-                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="browser-url">piano-studio · private teacher hub</span>
-              </span>
-              <span class="browser-screen">
-                <img src="assets/piano-studio-private-hub.png" width="1200" height="750" alt="Piano Studio prototype showing the teacher overview, scheduling requests, and practice tools" loading="lazy">
-              </span>
-            </span>
-          </button>
-
-          <div class="editorial-body">
-            <div class="editorial-eyebrow">
-              <span><strong>06</strong> · Scheduling &amp; studio workflow</span>
-              <span class="editorial-status">Working prototype</span>
-            </div>
-            <h3>Piano Studio</h3>
-            <p>
-              Tackles the scheduling headache with an AI-developed framework for rearranging lessons, organizing music, commenting on technique videos, and generating recital handouts.
-            </p>
-            <div class="editorial-foot">
-              <button class="inline-link" type="button" data-project="piano-studio">Case study →</button>
-              <a class="live-pill" href="https://piano-studio-private-hub.familiarpetunia2.chatgpt.site/" target="_blank" rel="noopener">Open prototype ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT II — OBSIDIAN GALLERY ROOM: Classroom & Original Worlds
-         ================================================================ -->
-    <section id="classroom" class="gallery-room">
+    <section class="room room-cover is-active" id="room-cover" data-room="cover" aria-label="Cover room">
       <div class="wrap">
-        <div class="chapter-head" data-reveal>
+        <div class="masthead-bar">
+          <span><strong>Lincoln, Nebraska</strong> · 40.81° N</span>
+          <span>16 years teaching · <strong>18 working builds</strong></span>
+          <span>5-room interactive exhibition</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              Turn possibility into <em>something useful.</em>
+            </h1>
+
+            <p class="hero-deck">
+              I’m Steven Orton—a history and robotics/coding teacher of 16 years. I build practical software, websites, and classroom experiences with AI for the people and communities around me.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-go-room="work" id="enter-act-one">
+                Enter Act I · Flagship Stage
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </button>
+              <button class="btn btn-outline" type="button" data-go-room="all" id="enter-all-links">
+                All 18 clickable links
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+              </button>
+            </div>
+
+            <div class="lens-block" aria-label="Tailor the showcase reel to your perspective">
+              <span class="lens-prompt">Start from your perspective</span>
+              <div class="lens-tabs" role="group" aria-label="Audience showcase lens">
+                <button class="lens-btn active" type="button" data-lens="all" aria-pressed="true">All highlights</button>
+                <button class="lens-btn" type="button" data-lens="openworks" aria-pressed="false">OpenWorks &amp; hiring</button>
+                <button class="lens-btn" type="button" data-lens="business" aria-pressed="false">Local businesses</button>
+                <button class="lens-btn" type="button" data-lens="schools" aria-pressed="false">Schools &amp; families</button>
+              </div>
+              <p class="lens-note" id="lens-note" aria-live="polite">
+                Five builds that span operations, small business, aviation, and the classroom—each built around real workflows.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-reel" id="hero-reel" aria-label="Interactive reel of Steven’s featured builds">
+            <div class="reel-chrome">
+              <div class="reel-meta">
+                <span id="reel-lens-label">CURATED REEL</span>
+                <span class="reel-counter" id="stage-counter">01 / 05</span>
+              </div>
+              <div class="reel-arrows">
+                <button class="reel-arrow" id="stage-prev" type="button" aria-label="Previous featured project">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+                </button>
+                <button class="reel-arrow" id="stage-next" type="button" aria-label="Next featured project">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="reel-stage-wrap">
+              <button class="reel-viewport" id="stage-viewport" type="button" data-project="field-crew" data-crop="center" data-fit="cover" aria-label="Open Detasseling App / Dashboard case study">
+                <img id="stage-img" src="assets/field-crew-opening-poster.webp" alt="Detasseling app overview showing one app for the whole season" width="1440" height="810" fetchpriority="high">
+              </button>
+              <div class="reel-progress-track" aria-hidden="true">
+                <div class="reel-progress-fill" id="reel-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="reel-body">
+              <div class="reel-head">
+                <h2 id="stage-title">Detasseling App / Dashboard</h2>
+                <span class="reel-status" id="stage-status">Live application</span>
+              </div>
+              <p class="reel-summary" id="stage-summary">Field assignments, attendance, pay, and communication for crews and the office.</p>
+              <div class="reel-actions">
+                <button class="btn btn-primary" id="stage-open-btn" type="button" data-project="field-crew">
+                  <span id="stage-btn-label">Watch 23s overview</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <a class="btn btn-outline" id="stage-live-link" href="https://sloup-thorell-app.vercel.app/about" target="_blank" rel="noopener">
+                  <span id="stage-live-label">Open live app</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="reel-tabs" id="reel-tabs" role="tablist" aria-label="Select featured build"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 01 · ACT I: FLAGSHIP STAGE (6 Builds on ONE Interactive Stage)
+         ================================================================ -->
+    <section class="room" id="room-work" data-room="work" aria-label="Act I: Flagship builds">
+      <div class="wrap">
+        <div class="room-head">
           <div>
-            <p class="folio-label"><strong>ACT II</strong> · FROM MY CLASSROOM</p>
+            <p class="folio-label"><strong>ACT I</strong> · FLAGSHIP STAGE (01—06)</p>
+            <h2>Six builds.<br><em>One stage at a time.</em></h2>
+          </div>
+          <p>Step through the six flagship projects below using the filmstrip or arrows—watch the 23-second operations overview, inspect screenshots, or launch any live build directly.</p>
+        </div>
+
+        <div class="flagship-stage-shell" id="flagship-stage">
+          <div class="flagship-main">
+            <div class="flagship-media-col">
+              <div class="flagship-bar">
+                <span class="flagship-bar-left" id="flagship-bar-label">01 / 06 · CREW OPERATIONS · 0:23 CAPTIONED</span>
+                <div class="flagship-stage-arrows">
+                  <button class="reel-arrow" id="flagship-prev" type="button" aria-label="Previous flagship build">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+                  </button>
+                  <button class="reel-arrow" id="flagship-next" type="button" aria-label="Next flagship build">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flagship-viewport" id="flagship-viewport"></div>
+
+              <div class="flagship-caption-bar">
+                <span id="flagship-caption">23-second overview · Sample data, not real pay or tracking.</span>
+                <button class="inline-link" id="flagship-dossier-link" type="button" data-project="field-crew">Full case study +</button>
+              </div>
+            </div>
+
+            <div class="flagship-copy-col">
+              <div>
+                <div class="flagship-meta-top">
+                  <span class="flagship-index" id="flagship-kicker">01 · OPERATIONS &amp; FIELD WORKFLOWS</span>
+                  <span class="flagship-status" id="flagship-status">Live application</span>
+                </div>
+                <h3 id="flagship-title" style="margin-top: 14px;">Detasseling App / Dashboard</h3>
+              </div>
+
+              <p class="flagship-lead" id="flagship-lead"></p>
+              <p class="flagship-desc" id="flagship-desc"></p>
+
+              <dl class="flagship-specs">
+                <div>
+                  <dt>Designed for</dt>
+                  <dd id="flagship-audience"></dd>
+                </div>
+                <div>
+                  <dt>My contribution</dt>
+                  <dd id="flagship-role"></dd>
+                </div>
+              </dl>
+
+              <div class="flagship-extras" id="flagship-extras" hidden></div>
+
+              <div class="flagship-actions">
+                <a class="btn btn-primary" id="flagship-live-btn" href="https://sloup-thorell-app.vercel.app/about" target="_blank" rel="noopener">
+                  <span id="flagship-live-text">Open live app</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+                </a>
+                <button class="btn btn-outline" id="flagship-case-btn" type="button" data-project="field-crew">
+                  Read full dossier
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flagship-filmstrip" id="flagship-filmstrip" role="tablist" aria-label="Choose a flagship build"></div>
+        </div>
+
+        <div class="room-next-bar">
+          <span class="room-next-meta">Next room · Classroom &amp; Original Worlds (8)</span>
+          <button class="btn btn-outline" type="button" data-go-room="classroom">
+            Enter Act II · Classroom &amp; Worlds
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 02 · ACT II: CLASSROOM & ORIGINAL WORLDS EXHIBITION
+         ================================================================ -->
+    <section class="room" id="room-classroom" data-room="classroom" aria-label="Act II: Classroom and worlds">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="folio-label"><strong>ACT II</strong> · CLASSROOM &amp; ORIGINAL WORLDS</p>
             <h2>Curiosity is a<br><em>powerful interface.</em></h2>
           </div>
-          <p>I build new interactive learning experiences every week. My students don’t just read about a decision—they step inside and make one.</p>
+          <p>I build new interactive learning experiences every week—plus original worlds like Stacksmiths and Guardians ATB 2.0. Every classroom tile opens the live build directly.</p>
         </div>
 
-        <div class="play-wall">
-          <article class="play-card" data-reveal>
+        <div class="room-subtabs" role="group" aria-label="Filter classroom and worlds">
+          <button class="subtab-btn active" type="button" data-cw-filter="all" aria-pressed="true">All 8 experiences</button>
+          <button class="subtab-btn" type="button" data-cw-filter="worlds" aria-pressed="false">New prototypes &amp; worlds (2)</button>
+          <button class="subtab-btn" type="button" data-cw-filter="classroom" aria-pressed="false">Live classroom wall (6)</button>
+        </div>
+
+        <div class="worlds-duo" id="cw-worlds">
+          <article class="world-showcase">
+            <button class="world-art-btn parchment-bg" type="button" data-project="stacksmiths" aria-label="View Stacksmiths: One Night in the Library case study">
+              <img src="assets/stacksmiths-bot.webp" alt="Stacksmith book-automaton illustration made of shelved books and brass lamp" width="640" height="640" loading="lazy">
+            </button>
+            <div class="world-copy">
+              <div>
+                <span class="play-kicker">Local prototype · Grades 5–8 Chromebooks</span>
+                <h3>Stacksmiths: One Night in the Library</h3>
+                <p>Every correctly shelved book flies onto Ms. Vale’s workbench to assemble a custom book automaton before sunrise. Zero accounts, zero telemetry, offline-first.</p>
+              </div>
+              <div class="world-spec-line">50 BOT TYPES · 3,200 TESTED FIGHT BUILDS · PRINTABLE BOT CARD</div>
+              <div class="world-actions">
+                <a class="play-launch" href="https://github.com/stevejorton-cmd/stacksmiths-last-librarian" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                <button class="play-story-btn" type="button" data-project="stacksmiths">Open dossier +</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="world-showcase">
+            <button class="world-art-btn" type="button" data-project="guardians" aria-label="View Guardians of the Great Tree Chrono Trigger Edition case study">
+              <img src="assets/guardians-map.webp" alt="Guardians of the Great Tree painted overworld map" width="960" height="576" loading="lazy">
+            </button>
+            <div class="world-copy">
+              <div>
+                <span class="play-kicker">Playable build · Narrative RPG</span>
+                <h3>Guardians of the Great Tree · ATB 2.0</h3>
+                <p>A multi-chapter painted owl RPG rebuilt with Chrono Trigger–style seamless on-map Active Time Battle, Dual/Triple/Quad Techs, Bubo’s Forge, and New Game+.</p>
+              </div>
+              <div class="world-spec-line">WAIT &amp; ACTIVE MODES · 3-OWL ACTIVE TRIO · SINGLE-FILE OFFLINE BUILD</div>
+              <div class="world-actions">
+                <a class="play-launch" href="https://github.com/stevejorton-cmd/guardians-of-the-great-tree-ct" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                <button class="play-story-btn" type="button" data-project="guardians">Open dossier +</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="play-wall" id="cw-classroom">
+          <article class="play-card">
             <a class="play-art" href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener" aria-label="Try Equilibrium interactive civics experience">
               <img src="assets/equilibrium-thumb.webp" alt="Original Equilibrium title artwork" width="1024" height="640" loading="lazy">
             </a>
             <div class="play-card-body">
               <span class="play-kicker">Government &amp; civics</span>
               <h3><a href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener">Equilibrium</a></h3>
-              <p>Students learn to keep the nation in balance and explore the brilliance of the Founders’ system of checks and balances.</p>
+              <p>Keep the nation in balance and explore the Founders’ system of checks and balances.</p>
               <div class="play-card-foot">
                 <a class="play-launch" href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener">Try experience ↗</a>
                 <button class="play-story-btn" type="button" data-project="equilibrium">Case study</button>
@@ -465,14 +315,14 @@
             </div>
           </article>
 
-          <article class="play-card" data-reveal>
+          <article class="play-card">
             <a class="play-art" href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener" aria-label="Try Atlas Quest interactive geography challenge">
               <img src="assets/atlas-quest-thumb.webp" alt="Atlas Quest world map interface" width="1024" height="640" loading="lazy">
             </a>
             <div class="play-card-body">
               <span class="play-kicker">Geography &amp; discovery</span>
               <h3><a href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener">Atlas Quest</a></h3>
-              <p>Students challenge themselves to learn the countries of the world in an approachable, easy-to-use format.</p>
+              <p>Students challenge themselves to learn the countries of the world in an approachable format.</p>
               <div class="play-card-foot">
                 <a class="play-launch" href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener">Try experience ↗</a>
                 <button class="play-story-btn" type="button" data-project="atlas-quest">Case study</button>
@@ -480,7 +330,7 @@
             </div>
           </article>
 
-          <article class="play-card" data-reveal>
+          <article class="play-card">
             <a class="play-art" href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener" aria-label="Try Lewis and Clark Corps of Discovery">
               <img src="assets/lewis-and-clark-thumb.webp" alt="Corps of Discovery Lewis and Clark title screen" width="800" height="500" loading="lazy">
             </a>
@@ -495,7 +345,7 @@
             </div>
           </article>
 
-          <article class="play-card" data-reveal>
+          <article class="play-card">
             <a class="play-art" href="https://freeprimarysources.com/interactives/hall-pass/" target="_blank" rel="noopener" aria-label="Play Hall Pass classroom review game">
               <img src="assets/hall-pass-thumb.png" alt="Hall Pass original game title and school setting" width="800" height="500" loading="lazy">
             </a>
@@ -510,14 +360,14 @@
             </div>
           </article>
 
-          <article class="play-card" data-reveal>
+          <article class="play-card">
             <a class="play-art" href="https://brackeroo.vercel.app/" target="_blank" rel="noopener" aria-label="Try Brackeroo tournament bracket builder">
               <img src="assets/brackeroo-poster.jpg" alt="Brackeroo tournament bracket interface from the teacher walkthrough" width="1280" height="720" loading="lazy">
             </a>
             <div class="play-card-body">
               <span class="play-kicker">Classroom tournaments</span>
               <h3><a href="https://brackeroo.vercel.app/" target="_blank" rel="noopener">Brackeroo</a></h3>
-              <p>Build clear tournament brackets for classes, clubs, and leagues, then follow the action together on the big screen.</p>
+              <p>Build clear tournament brackets for classes, clubs, and leagues, then follow the action together.</p>
               <div class="play-card-foot">
                 <a class="play-launch" href="https://brackeroo.vercel.app/" target="_blank" rel="noopener">Try Brackeroo ↗</a>
                 <button class="play-story-btn" type="button" data-project="brackeroo">Case study</button>
@@ -525,7 +375,7 @@
             </div>
           </article>
 
-          <article class="play-card" data-reveal>
+          <article class="play-card">
             <a class="play-art" href="https://freeprimarysources.com/interactives/survive-jamestown/" target="_blank" rel="noopener" aria-label="Play Survive Jamestown history experience">
               <img src="assets/survive-jamestown-thumb.webp" alt="Survive Jamestown original title artwork" width="800" height="500" loading="lazy">
             </a>
@@ -541,275 +391,222 @@
           </article>
         </div>
 
-        <!-- Original Worlds & New Prototype Exhibition Duo -->
-        <div class="worlds-divider" data-reveal>
-          <h3>Original worlds &amp; <em>recent prototypes.</em></h3>
-          <span class="folio-label"><strong>NEW BUILDS</strong> · STACKSMITHS &amp; GUARDIANS ATB 2.0</span>
-        </div>
-
-        <div class="worlds-duo">
-          <article class="world-showcase" data-reveal>
-            <button class="world-art-btn parchment-bg" type="button" data-project="stacksmiths" aria-label="View Stacksmiths: One Night in the Library case study">
-              <img src="assets/stacksmiths-bot.webp" alt="Stacksmith book-automaton illustration made of shelved books and brass lamp" width="640" height="640" loading="lazy">
-            </button>
-            <div class="world-copy">
-              <div>
-                <span class="play-kicker">Local prototype · Grades 5–8 Chromebooks</span>
-                <h4>Stacksmiths: One Night in the Library</h4>
-                <p>Every correctly shelved book flies onto Ms. Vale’s workbench to assemble a custom book automaton before sunrise. Zero accounts, zero telemetry, offline-first.</p>
-              </div>
-              <div class="world-spec-line">50 BOT TYPES · 3,200 TESTED FIGHT BUILDS · PRINTABLE BOT CARD</div>
-              <div class="world-actions">
-                <a class="play-launch" href="https://github.com/stevejorton-cmd/stacksmiths-last-librarian" target="_blank" rel="noopener">Source on GitHub ↗</a>
-                <button class="play-story-btn" type="button" data-project="stacksmiths">Open dossier +</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="world-showcase" data-reveal>
-            <button class="world-art-btn" type="button" data-project="guardians" aria-label="View Guardians of the Great Tree Chrono Trigger Edition case study">
-              <img src="assets/guardians-map.webp" alt="Guardians of the Great Tree painted overworld map" width="960" height="576" loading="lazy">
-            </button>
-            <div class="world-copy">
-              <div>
-                <span class="play-kicker">Playable build · Narrative RPG</span>
-                <h4>Guardians of the Great Tree · ATB 2.0</h4>
-                <p>A multi-chapter painted owl RPG rebuilt with Chrono Trigger–style seamless on-map Active Time Battle, Dual/Triple/Quad Techs, Bubo’s Forge, and New Game+.</p>
-              </div>
-              <div class="world-spec-line">WAIT &amp; ACTIVE MODES · 3-OWL ACTIVE TRIO · SINGLE-FILE OFFLINE BUILD</div>
-              <div class="world-actions">
-                <a class="play-launch" href="https://github.com/stevejorton-cmd/guardians-of-the-great-tree-ct" target="_blank" rel="noopener">Source on GitHub ↗</a>
-                <button class="play-story-btn" type="button" data-project="guardians">Open dossier +</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="gallery-footnote">Original project artwork and real interfaces. Every classroom tile launches the live experience directly; prototypes are accurately labeled.</p>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT III — MAGAZINE PROFILE: The Person Behind the Projects
-         ================================================================ -->
-    <section id="about" class="about-section">
-      <div class="about-grid">
-        <aside class="about-ledger-plate" data-reveal>
-          <div class="so-monogram" aria-hidden="true">so<span>✳</span></div>
-          <dl class="field-ledger">
-            <div class="ledger-row">
-              <dt>Home Base</dt>
-              <dd>Lincoln, Nebraska</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Classroom Experience</dt>
-              <dd>16 years teaching History, Robotics &amp; Coding</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Weekly Craft</dt>
-              <dd>New interactive learning experiences built alongside real lessons</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>How I Build</dt>
-              <dd>Human direction, classroom testing, and open AI collaboration</dd>
-            </div>
-          </dl>
-        </aside>
-
-        <div class="about-editorial" data-reveal>
-          <p class="folio-label"><strong>ACT III</strong> · THE PERSON BEHIND THE BUILDS</p>
-          <h2>A teacher’s eye.<br>A builder’s <em>mindset.</em></h2>
-
-          <p class="about-lead">
-            For 16 years, I’ve helped students make sense of history, robotics, and coding. The best moments happen when something clicks—and a person realizes what they can do.
-          </p>
-          <p>
-            AI has opened another door. I can take a problem I see in a classroom, a local business, or everyday life and turn it into something people can try, question, and improve.
-          </p>
-          <p>
-            I bring the idea, the user’s perspective, and a willingness to keep working on the details. AI tools help me build the code and creative assets. The direction, testing, and decisions stay grounded in the people using the result.
-          </p>
-
-          <blockquote class="pull-quote">
-            <p>“It’s like we discovered magic.”</p>
-            <footer>The best part is helping someone else discover it, too.</footer>
-          </blockquote>
-
-          <div class="pillars-strip">
-            <div class="pillar">
-              <strong>Educator</strong>
-              <span>History · Robotics · Coding</span>
-            </div>
-            <div class="pillar">
-              <strong>AI-assisted builder</strong>
-              <span>Apps · Websites · Learning experiences</span>
-            </div>
-          </div>
+        <div class="room-next-bar">
+          <span class="room-next-meta">Next room · All 18 live links &amp; repositories in one searchable index</span>
+          <button class="btn btn-outline" type="button" data-go-room="all">
+            Enter Act III · All 18 Links
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         ACT IV — BOTANICAL PINE MANIFESTO: Why OpenWorks
+         ROOM 03 · ACT III: ALL 18 CLICKABLE BUILDS (Index Default + Grid)
          ================================================================ -->
-    <section id="openworks" class="openworks-band">
+    <section class="room" id="room-all" data-room="all" aria-label="Act III: Complete 18-build index">
       <div class="wrap">
-        <div class="openworks-top" data-reveal>
+        <div class="room-head">
           <div>
-            <p class="folio-label"><strong>ACT IV</strong> · WHY OPENWORKS</p>
-            <h2>AI is exciting.<br>Helping someone use it?<br><em>That’s what really matters.</em></h2>
+            <p class="folio-label"><strong>ACT III</strong> · MASTER INDEX (ALL 18 BUILDS)</p>
+            <h2>Every build.<br><em>One click away.</em></h2>
           </div>
-          <div class="openworks-intro">
-            <p>I want to help local business owners see what’s possible, build something that matters to them, and gain the confidence to keep using it.</p>
-            <p>A teaching background and a collection of working projects give me two ways to help: I can build alongside people, and I can help them understand what we’re building.</p>
-            <a class="inline-link inline-link-light" href="https://openai.com/openworks/" target="_blank" rel="noopener">
-              About the OpenWorks program ↗
-            </a>
+          <p>Hover any row on desktop to preview artwork, launch the live site or GitHub repo directly, or open the complete case study.</p>
+        </div>
+
+        <div class="collection-controls">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">
+              All work <span class="filter-count" data-count-for="all">18</span>
+            </button>
+            <button class="filter" type="button" data-filter="business" aria-pressed="false">
+              Business &amp; everyday <span class="filter-count" data-count-for="business">5</span>
+            </button>
+            <button class="filter" type="button" data-filter="learning" aria-pressed="false">
+              Learning <span class="filter-count" data-count-for="learning">12</span>
+            </button>
+            <button class="filter" type="button" data-filter="worlds" aria-pressed="false">
+              Interactive worlds <span class="filter-count" data-count-for="worlds">1</span>
+            </button>
+          </div>
+
+          <div class="collection-right-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5"/>
+                <path d="m12.5 12.5 4.5 4.5"/>
+              </svg>
+              <input id="project-search" type="search" placeholder="Search 18 projects…" aria-label="Search projects">
+              <button class="search-clear" id="clear-search-input" type="button" aria-label="Clear search" hidden>×</button>
+            </label>
+
+            <div class="view-toggle" role="group" aria-label="Directory display view">
+              <button class="view-btn active" id="view-index" type="button" data-view="index" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+                Index
+              </button>
+              <button class="view-btn" id="view-gallery" type="button" data-view="gallery" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <rect x="3" y="3" width="6" height="6" rx="1"/>
+                  <rect x="11" y="3" width="6" height="6" rx="1"/>
+                  <rect x="3" y="11" width="6" height="6" rx="1"/>
+                  <rect x="11" y="11" width="6" height="6" rx="1"/>
+                </svg>
+                Grid
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="principles-row">
-          <div class="principle" data-reveal>
-            <span class="principle-num">01</span>
-            <h3>Listen first.</h3>
-            <p>Start with the task that already matters to the person. Understand their workflow before suggesting a tool.</p>
-          </div>
-          <div class="principle" data-reveal>
-            <span class="principle-num">02</span>
-            <h3>Build together.</h3>
-            <p>Make a small working version, try it in context, and use what happens to decide what comes next.</p>
-          </div>
-          <div class="principle" data-reveal>
-            <span class="principle-num">03</span>
-            <h3>Leave people capable.</h3>
-            <p>Explain the decisions and practice the workflow together. A useful tool is better when its owner feels confident using it.</p>
-          </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="archive view-index" id="archive"></div>
+
+        <div id="empty-state" hidden>
+          <p>No projects match that search.</p>
+          <button class="btn btn-outline" id="reset-search" type="button">Clear search and filters</button>
         </div>
 
-        <div class="workshop-broadside" data-reveal>
-          <span class="workshop-asterisk" aria-hidden="true">✳</span>
-          <div>
-            <span class="folio-label"><strong>A FIRST COMMUNITY WORKSHOP I’D LOVE TO LEAD</strong></span>
-            <h3>Bring one task. Leave with a useful first build.</h3>
-            <p>Start with a local service business: map one recurring task, build a simple solution alongside the owner, and practice how to use and update it.</p>
-          </div>
+        <div class="room-next-bar">
+          <span class="room-next-meta">Final room · The person behind the builds, OpenWorks &amp; GitHub</span>
+          <button class="btn btn-outline" type="button" data-go-room="story">
+            Enter Act IV · Story &amp; OpenWorks
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </button>
         </div>
-
-        <p class="affiliation-note">Independent portfolio prepared for an OpenWorks Partner application. No affiliation with or endorsement by OpenAI is claimed.</p>
       </div>
     </section>
 
     <!-- ================================================================
-         ACT V — THE COMPLETE DIRECTORY (All 18 Clickable Builds)
+         ROOM 04 · ACT IV: WARM ALABASTER STORY + OPENWORKS & CONNECT FINALE
          ================================================================ -->
-    <section id="collection" class="wrap section-pad">
-      <div class="chapter-head" data-reveal>
-        <div>
-          <p class="folio-label"><strong>ACT V</strong> · COMPLETE DIRECTORY (ALL 18 BUILDS)</p>
-          <h2>One idea tends to<br><em>lead to another.</em></h2>
-        </div>
-        <p>Every single project is directly clickable—open the live site or source repository immediately, or step inside its case study.</p>
-      </div>
+    <section class="room room-story" id="room-story" data-room="story" aria-label="Act IV: Story, OpenWorks, and Connect">
+      <div class="story-alabaster">
+        <div class="wrap about-grid">
+          <aside class="about-ledger-plate">
+            <div class="so-monogram" aria-hidden="true">so<span>✳</span></div>
+            <dl class="field-ledger">
+              <div class="ledger-row">
+                <dt>Home Base</dt>
+                <dd>Lincoln, Nebraska</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Classroom Experience</dt>
+                <dd>16 years teaching History, Robotics &amp; Coding</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Weekly Craft</dt>
+                <dd>New interactive learning experiences built alongside real lessons</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>How I Build</dt>
+                <dd>Human direction, classroom testing, and open AI collaboration</dd>
+              </div>
+            </dl>
+          </aside>
 
-      <div class="collection-controls" data-reveal>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter active" type="button" data-filter="all" aria-pressed="true">
-            All work <span class="filter-count" data-count-for="all">18</span>
-          </button>
-          <button class="filter" type="button" data-filter="business" aria-pressed="false">
-            Business &amp; everyday <span class="filter-count" data-count-for="business">5</span>
-          </button>
-          <button class="filter" type="button" data-filter="learning" aria-pressed="false">
-            Learning <span class="filter-count" data-count-for="learning">12</span>
-          </button>
-          <button class="filter" type="button" data-filter="worlds" aria-pressed="false">
-            Interactive worlds <span class="filter-count" data-count-for="worlds">1</span>
-          </button>
-        </div>
+          <div class="about-editorial">
+            <p class="folio-label"><strong>ACT IV</strong> · THE PERSON BEHIND THE BUILDS</p>
+            <h2>A teacher’s eye.<br>A builder’s <em>mindset.</em></h2>
 
-        <div class="collection-right-tools">
-          <label class="search-box">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="8.5" cy="8.5" r="5"/>
-              <path d="m12.5 12.5 4.5 4.5"/>
-            </svg>
-            <input id="project-search" type="search" placeholder="Search 18 projects…" aria-label="Search projects">
-            <button class="search-clear" id="clear-search-input" type="button" aria-label="Clear search" hidden>×</button>
-          </label>
+            <p class="about-lead">
+              For 16 years, I’ve helped students make sense of history, robotics, and coding. The best moments happen when something clicks—and a person realizes what they can do.
+            </p>
+            <p>
+              AI has opened another door. I can take a problem I see in a classroom, a local business, or everyday life and turn it into something people can try, question, and improve.
+            </p>
+            <p>
+              I bring the idea, the user’s perspective, and a willingness to keep working on the details. AI tools help me build the code and creative assets. The direction, testing, and decisions stay grounded in the people using the result.
+            </p>
 
-          <div class="view-toggle" role="group" aria-label="Collection display view">
-            <button class="view-btn active" id="view-gallery" type="button" data-view="gallery" aria-pressed="true">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <rect x="3" y="3" width="6" height="6" rx="1"/>
-                <rect x="11" y="3" width="6" height="6" rx="1"/>
-                <rect x="3" y="11" width="6" height="6" rx="1"/>
-                <rect x="11" y="11" width="6" height="6" rx="1"/>
-              </svg>
-              Gallery
-            </button>
-            <button class="view-btn" id="view-index" type="button" data-view="index" aria-pressed="false">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M3 6h14M3 10h14M3 14h14"/>
-              </svg>
-              Index
-            </button>
+            <blockquote class="pull-quote">
+              <p>“It’s like we discovered magic.”</p>
+              <footer>The best part is helping someone else discover it, too.</footer>
+            </blockquote>
           </div>
         </div>
       </div>
 
-      <p class="result-count" id="result-count" aria-live="polite"></p>
-      <div class="archive view-gallery" id="archive"></div>
-
-      <div id="empty-state" hidden>
-        <p>No projects match that search.</p>
-        <button class="btn btn-outline" id="reset-search" type="button">Clear search and filters</button>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         CLOSING BROADSIDE
-         ================================================================ -->
-    <section id="connect" class="connect-band">
-      <div class="wrap connect-layout" data-reveal>
-        <div class="connect-copy">
-          <p class="folio-label"><strong>STILL CURIOUS</strong> · STILL BUILDING</p>
-          <h2>Let’s help more people<br>discover what’s <em>possible.</em></h2>
-          <p>Educator. AI-assisted builder. A neighbor in Lincoln, Nebraska who sees possibilities and gets to work.</p>
-          <div class="connect-actions">
-            <a class="btn btn-lime" id="github-connect-btn" href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">
-              Find me on GitHub
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-            </a>
-            <button class="btn btn-outline-light" id="copy-portfolio" type="button">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <rect x="7" y="7" width="9" height="9" rx="2"/>
-                <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
-              </svg>
-              Copy portfolio link
-            </button>
+      <div class="story-openworks" id="openworks-anchor">
+        <div class="wrap">
+          <div class="openworks-top">
+            <div>
+              <p class="folio-label"><strong>WHY OPENWORKS</strong> · COMMUNITY PARTNERSHIP</p>
+              <h2>AI is exciting.<br>Helping someone use it?<br><em>That’s what really matters.</em></h2>
+            </div>
+            <div class="openworks-intro">
+              <p>I want to help local business owners see what’s possible, build something that matters to them, and gain the confidence to keep using it.</p>
+              <p>A teaching background and 18 working builds give me two ways to help: I can build alongside people, and I can help them understand what we’re building.</p>
+              <a class="inline-link" href="https://openai.com/openworks/" target="_blank" rel="noopener">About the OpenWorks program ↗</a>
+            </div>
           </div>
-          <span id="copy-status" class="copy-status" role="status"></span>
+
+          <div class="principles-row">
+            <div class="principle">
+              <span class="principle-num">01</span>
+              <h3>Listen first.</h3>
+              <p>Start with the task that already matters to the person. Understand their workflow before suggesting a tool.</p>
+            </div>
+            <div class="principle">
+              <span class="principle-num">02</span>
+              <h3>Build together.</h3>
+              <p>Make a small working version, try it in context, and use what happens to decide what comes next.</p>
+            </div>
+            <div class="principle">
+              <span class="principle-num">03</span>
+              <h3>Leave people capable.</h3>
+              <p>Explain the decisions and practice the workflow together. A useful tool is better when its owner feels confident using it.</p>
+            </div>
+          </div>
+
+          <div class="workshop-connect-grid">
+            <div class="workshop-broadside">
+              <p class="folio-label"><strong>A FIRST COMMUNITY WORKSHOP I’D LOVE TO LEAD</strong></p>
+              <h3>Bring one task. Leave with a useful first build.</h3>
+              <p>Start with a local service business: map one recurring task, build a simple solution alongside the owner, and practice how to use and update it.</p>
+            </div>
+
+            <div class="connect-panel" id="connect-anchor">
+              <p class="folio-label"><strong>STILL CURIOUS · STILL BUILDING</strong></p>
+              <h3>Let’s help more people discover what’s possible.</h3>
+              <p>Educator. AI-assisted builder. A neighbor in Lincoln, Nebraska who sees possibilities and gets to work.</p>
+              <div class="connect-actions">
+                <a class="btn btn-primary" id="github-connect-btn" href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">
+                  Find me on GitHub ↗
+                </a>
+                <button class="btn btn-outline" id="copy-portfolio" type="button">Copy portfolio link</button>
+              </div>
+              <span id="copy-status" class="copy-status" role="status"></span>
+            </div>
+          </div>
+
+          <p class="affiliation-note">Independent portfolio prepared for an OpenWorks Partner application. No affiliation with or endorsement by OpenAI is claimed. · Lincoln, Nebraska · Made with curiosity and AI.</p>
         </div>
-        <div class="connect-colophon" aria-hidden="true">so<span>✳</span></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <a class="identity" href="#home">
-      <span class="monogram" aria-hidden="true">
-        <img src="assets/lightbulb.svg" alt="" width="64" height="64">
-      </span>
-      <span class="identity-meta">
-        <span>Steven Orton</span>
-      </span>
-    </a>
-    <span>Lincoln, Nebraska · Made with curiosity and AI.</span>
-    <a class="footer-top" href="#home">
-      Back to top
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5"/></svg>
-    </a>
-  </footer>
+  <!-- ================================================================
+       FLOATING EXHIBITION DOCK (Bottom Center — Instant Room Navigation)
+       ================================================================ -->
+  <nav class="exhibition-dock" aria-label="Quick room switcher">
+    <button class="dock-arrow" id="dock-prev" type="button" aria-label="Previous room">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+    </button>
+
+    <div class="dock-rooms">
+      <button class="dock-btn active" type="button" data-go-room="cover"><em>00</em> Cover</button>
+      <button class="dock-btn" type="button" data-go-room="work"><em>I</em> Flagship</button>
+      <button class="dock-btn" type="button" data-go-room="classroom"><em>II</em> Classroom</button>
+      <button class="dock-btn" type="button" data-go-room="all"><em>III</em> All 18</button>
+      <button class="dock-btn" type="button" data-go-room="story"><em>IV</em> Story</button>
+    </div>
+
+    <span class="dock-mobile-indicator" id="dock-mobile-indicator"><strong>00</strong> · Cover (1/5)</span>
+
+    <button class="dock-arrow" id="dock-next" type="button" aria-label="Next room">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+    </button>
+  </nav>
 
   <!-- Floating Hover Preview Plate for Editorial Index Mode (Desktop) -->
   <figure class="index-hover-preview" id="index-hover-preview" aria-hidden="true">
@@ -818,7 +615,7 @@
   </figure>
 
   <!-- ================================================================
-       CASE-STUDY DOSSIER MODAL
+       SMOKED OBSIDIAN CASE-STUDY DOSSIER MODAL
        ================================================================ -->
   <dialog id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-toolbar">

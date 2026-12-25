@@ -12,13 +12,13 @@ const projects = [
     image: 'field-crew-opening-poster.webp',
     cropCenter: true,
     video: 'field-crew-opening.mp4',
-    caption: 'Opening overview from the walkthrough, gently slowed for clarity. Sample data, not real pay or tracking.',
+    caption: '23-second opening overview · Sample data, not real pay or tracking.',
     problem: 'A detasseling crew has work happening across fields, phones, and the office. As a crew leader myself, I understood how much depends on getting the details recorded clearly.',
     build: 'I built a desktop- and phone-friendly app around the needs of crew leaders and office staff: field assignments, attendance, pay workflows, and communication, all in one place.',
     result: 'Crews can record work and coordinate from a phone, while office staff can manage the same connected information on a desktop. The opening video introduces the app and the everyday problems it brings together.',
     role: 'Concept, product direction, AI-assisted development, testing, and iteration, informed by my own crew-leading experience.',
     url: 'https://sloup-thorell-app.vercel.app/about',
-    linkLabel: 'Open the detasseling app',
+    linkLabel: 'Open live app',
     note: 'The application has sign-in and role-based access. This portfolio shows a sample-data demonstration; no private crew records are included.'
   },
   {
@@ -87,7 +87,7 @@ const projects = [
     result: 'Visitors can explore the demonstration website and scorecard, while the review area shows the owner-side concept. It is a working showcase of the proposed experience.',
     role: 'Experience concept, website and app direction, AI-assisted development, visual design direction, and testing.',
     url: 'https://adventure-golf-center-owner-review.familiarpetunia2.chatgpt.site/',
-    linkLabel: 'Explore the website demo',
+    linkLabel: 'Open website demo',
     examples: [
       ['Phone scorecard', 'https://adventure-golf-phone-scorecard.familiarpetunia2.chatgpt.site/']
     ],
@@ -110,7 +110,7 @@ const projects = [
     result: 'The prototype connects scheduling and teaching resources in one studio workflow, keeping the teacher in control of changes and helping families prepare between lessons.',
     role: 'Product concept, workflow and interface direction, AI-assisted development, media integration, and testing.',
     url: 'https://piano-studio-private-hub.familiarpetunia2.chatgpt.site/',
-    linkLabel: 'Open the studio prototype',
+    linkLabel: 'Open studio prototype',
     note: 'A working prototype with sample content. It is not presented as a deployed commercial studio system or a paid client engagement.'
   },
   {
@@ -353,7 +353,7 @@ const projects = [
     result: 'Stakeholders can click through every page in the browser, compare executive and original copy live, and evaluate both the practical refresh and the bolder concept direction side by side.',
     role: 'Visual and copy direction, AI-assisted frontend development, interactive prototyping, and browser review.',
     url: 'https://stevejorton-cmd.github.io/nebaa-refresh-preview/ultra/',
-    linkLabel: 'Open Concept Edition preview',
+    linkLabel: 'Open Concept Edition',
     examples: [
       ['Standard 15-page refresh', 'https://stevejorton-cmd.github.io/nebaa-refresh-preview/'],
       ['Source code (GitHub)', 'https://github.com/stevejorton-cmd/nebaa-refresh-preview']
@@ -394,6 +394,23 @@ const categoryLabels = {
   worlds: 'Interactive worlds'
 };
 
+const roomOrder = [
+  { key: 'cover', num: '00', label: 'Cover' },
+  { key: 'work', num: 'I', label: 'Flagship' },
+  { key: 'classroom', num: 'II', label: 'Classroom' },
+  { key: 'all', num: 'III', label: 'All 18' },
+  { key: 'story', num: 'IV', label: 'Story' }
+];
+
+const flagshipIds = [
+  'field-crew',
+  'hustlebuilder',
+  'nebaa-refresh',
+  'freeprimarysources',
+  'adventure-golf',
+  'piano-studio'
+];
+
 const audienceLenses = {
   all: {
     label: 'CURATED REEL',
@@ -431,32 +448,93 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ==========================================================================
-   DOM References & State
+   5-Room Exhibition Router & Floating Dock Controller
    ========================================================================== */
 
-const archive = document.querySelector('#archive');
-const search = document.querySelector('#project-search');
-const clearSearchBtn = document.querySelector('#clear-search-input');
-const filters = [...document.querySelectorAll('.filter')];
-const viewButtons = [...document.querySelectorAll('.view-btn')];
-const countEl = document.querySelector('#result-count');
-const emptyState = document.querySelector('#empty-state');
+let currentRoom = 'cover';
+const roomSections = [...document.querySelectorAll('.room[data-room]')];
+const roomTriggers = [...document.querySelectorAll('[data-go-room]')];
+const dockPrev = document.querySelector('#dock-prev');
+const dockNext = document.querySelector('#dock-next');
+const dockMobileLabel = document.querySelector('#dock-mobile-indicator');
 
-const dialog = document.querySelector('#project-dialog');
-const dialogContent = document.querySelector('#dialog-content');
-const dialogPosition = document.querySelector('#dialog-position');
-const dialogPrevBtn = document.querySelector('#dialog-prev');
-const dialogNextBtn = document.querySelector('#dialog-next');
-const dialogCloseBtn = document.querySelector('#dialog-close');
+const menuButton = document.querySelector('#menu-toggle');
+const mobileNav = document.querySelector('#mobile-nav');
 
-let currentFilter = 'all';
-let currentView = 'gallery';
-let currentDialogIndex = 0;
-let returnFocus = null;
-let priorHash = '#work';
+function closeMobileNav() {
+  if (!mobileNav || !menuButton) return;
+  mobileNav.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+
+function pauseStageVideo() {
+  const vid = document.querySelector('#flagship-viewport video');
+  if (vid && !vid.paused) vid.pause();
+}
+
+function goToRoom(roomKey, updateHash = true, subAnchorId = null) {
+  const valid = roomOrder.find(r => r.key === roomKey);
+  if (!valid) return;
+
+  if (currentRoom !== roomKey) {
+    pauseStageVideo();
+    hideHoverPreview();
+  }
+
+  currentRoom = roomKey;
+  closeMobileNav();
+
+  roomSections.forEach(sec => {
+    const active = sec.dataset.room === roomKey;
+    sec.classList.toggle('is-active', active);
+  });
+
+  roomTriggers.forEach(btn => {
+    const active = btn.dataset.goRoom === roomKey;
+    btn.classList.toggle('active', active);
+    if (btn.classList.contains('nav-room-btn') || btn.classList.contains('dock-btn')) {
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    }
+  });
+
+  const idx = roomOrder.findIndex(r => r.key === roomKey);
+  if (dockMobileLabel && idx !== -1) {
+    dockMobileLabel.innerHTML = `<strong>${valid.num}</strong> · ${esc(valid.label)} (${idx + 1}/${roomOrder.length})`;
+  }
+
+  if (updateHash && !location.hash.startsWith('#project/')) {
+    const nextHash = `#${roomKey}`;
+    if (location.hash !== nextHash) {
+      history.pushState(null, '', nextHash);
+    }
+  }
+
+  if (subAnchorId) {
+    requestAnimationFrame(() => {
+      const target = document.getElementById(subAnchorId);
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+function stepRoom(delta) {
+  const idx = roomOrder.findIndex(r => r.key === currentRoom);
+  const next = roomOrder[(idx + delta + roomOrder.length) % roomOrder.length];
+  goToRoom(next.key);
+}
+
+roomTriggers.forEach(btn => {
+  btn.addEventListener('click', () => goToRoom(btn.dataset.goRoom));
+});
+
+dockPrev?.addEventListener('click', () => stepRoom(-1));
+dockNext?.addEventListener('click', () => stepRoom(1));
 
 /* ==========================================================================
-   Audience Lens + Hero Living Exhibition Reel
+   ROOM 00: Audience Lens & Cover Living Reel
    ========================================================================== */
 
 const heroReel = document.querySelector('#hero-reel');
@@ -479,13 +557,11 @@ const reelTabsWrap = document.querySelector('#reel-tabs');
 const progressFill = document.querySelector('#reel-progress-fill');
 
 const REEL_DURATION_MS = 7500;
-let activeLensKey = 'all';
 let stageProjects = audienceLenses.all.ids.map(id => byId[id]).filter(Boolean);
 let stageIndex = 0;
 let reelPausedByUser = false;
 let reelHovered = false;
 let reelStartTime = performance.now();
-let reelRafId = null;
 
 function renderReelTabs() {
   if (!reelTabsWrap) return;
@@ -512,10 +588,7 @@ function setHeroStage(index, userTriggered = false) {
   stageIndex = nextIndex;
   reelStartTime = performance.now();
   if (progressFill) progressFill.style.transform = 'scaleX(0)';
-
-  if (userTriggered) {
-    reelPausedByUser = true;
-  }
+  if (userTriggered) reelPausedByUser = true;
 
   stageViewport.classList.add('is-transitioning');
   const apply = () => {
@@ -557,17 +630,13 @@ function setHeroStage(index, userTriggered = false) {
     requestAnimationFrame(() => stageViewport.classList.remove('is-transitioning'));
   };
 
-  if (prefersReducedMotion.matches) {
-    apply();
-  } else {
-    window.setTimeout(apply, 130);
-  }
+  if (prefersReducedMotion.matches) apply();
+  else window.setTimeout(apply, 120);
 }
 
 function setAudienceLens(lensKey) {
   const lens = audienceLenses[lensKey];
   if (!lens) return;
-  activeLensKey = lensKey;
   stageProjects = lens.ids.map(id => byId[id]).filter(Boolean);
   stageIndex = 0;
   reelPausedByUser = false;
@@ -586,10 +655,7 @@ function setAudienceLens(lensKey) {
   setHeroStage(0, false);
 }
 
-lensBtns.forEach(btn => {
-  btn.addEventListener('click', () => setAudienceLens(btn.dataset.lens));
-});
-
+lensBtns.forEach(btn => btn.addEventListener('click', () => setAudienceLens(btn.dataset.lens)));
 stagePrev?.addEventListener('click', () => setHeroStage(stageIndex - 1, true));
 stageNext?.addEventListener('click', () => setHeroStage(stageIndex + 1, true));
 
@@ -606,55 +672,189 @@ if (heroReel && !prefersReducedMotion.matches) {
   });
 
   const tickReel = now => {
-    if (!reelPausedByUser && !reelHovered && !dialog.open && !document.hidden) {
+    if (currentRoom === 'cover' && !reelPausedByUser && !reelHovered && !dialog.open && !document.hidden) {
       const elapsed = now - reelStartTime;
       const ratio = Math.min(1, elapsed / REEL_DURATION_MS);
       if (progressFill) progressFill.style.transform = `scaleX(${ratio})`;
-      if (elapsed >= REEL_DURATION_MS) {
-        setHeroStage(stageIndex + 1, false);
-      }
+      if (elapsed >= REEL_DURATION_MS) setHeroStage(stageIndex + 1, false);
     } else if (reelPausedByUser && progressFill) {
       progressFill.style.transform = 'scaleX(1)';
     }
-    reelRafId = requestAnimationFrame(tickReel);
+    requestAnimationFrame(tickReel);
   };
-  reelRafId = requestAnimationFrame(tickReel);
+  requestAnimationFrame(tickReel);
 }
 
 renderReelTabs();
 
 /* ==========================================================================
-   Inline Video Player for Flagship Detasseling Spread
+   ROOM 01 · ACT I: FLAGSHIP 6-BUILD INTERACTIVE CINEMA STAGE
    ========================================================================== */
 
-const inlinePlayBtn = document.querySelector('#inline-play-field-crew');
-const featurePlayerWrap = document.querySelector('#feature-player-wrap');
+const flagshipProjects = flagshipIds.map(id => byId[id]).filter(Boolean);
+let flagshipIdx = 0;
 
-function pauseInlineVideo() {
-  const inlineVid = featurePlayerWrap?.querySelector('video');
-  if (inlineVid && !inlineVid.paused) inlineVid.pause();
+const flagshipBarLabel = document.querySelector('#flagship-bar-label');
+const flagshipViewport = document.querySelector('#flagship-viewport');
+const flagshipCaption = document.querySelector('#flagship-caption');
+const flagshipDossierLink = document.querySelector('#flagship-dossier-link');
+const flagshipKicker = document.querySelector('#flagship-kicker');
+const flagshipStatus = document.querySelector('#flagship-status');
+const flagshipTitle = document.querySelector('#flagship-title');
+const flagshipLead = document.querySelector('#flagship-lead');
+const flagshipDesc = document.querySelector('#flagship-desc');
+const flagshipAudience = document.querySelector('#flagship-audience');
+const flagshipRole = document.querySelector('#flagship-role');
+const flagshipExtras = document.querySelector('#flagship-extras');
+const flagshipLiveBtn = document.querySelector('#flagship-live-btn');
+const flagshipLiveText = document.querySelector('#flagship-live-text');
+const flagshipCaseBtn = document.querySelector('#flagship-case-btn');
+const flagshipFilmstrip = document.querySelector('#flagship-filmstrip');
+const flagshipPrevBtn = document.querySelector('#flagship-prev');
+const flagshipNextBtn = document.querySelector('#flagship-next');
+
+function renderFlagshipFilmstrip() {
+  if (!flagshipFilmstrip) return;
+  flagshipFilmstrip.innerHTML = flagshipProjects
+    .map(
+      (p, idx) => `
+      <button class="filmstrip-btn${idx === flagshipIdx ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === flagshipIdx}" data-flagship-idx="${idx}">
+        <img class="filmstrip-thumb" src="assets/${p.image}" alt="" loading="lazy">
+        <span class="filmstrip-meta">
+          <span class="filmstrip-num">${pad2(idx + 1)}</span>
+          <span class="filmstrip-title">${esc(p.shortName || p.name)}</span>
+        </span>
+      </button>`
+    )
+    .join('');
+
+  flagshipFilmstrip.querySelectorAll('.filmstrip-btn').forEach(btn => {
+    btn.addEventListener('click', () => setFlagshipSlide(Number(btn.dataset.flagshipIdx)));
+  });
 }
 
-inlinePlayBtn?.addEventListener('click', () => {
-  if (!featurePlayerWrap) return;
-  featurePlayerWrap.innerHTML = `
-    <video class="cinema-inline-video" controls autoplay playsinline preload="metadata" poster="assets/field-crew-opening-poster.webp" aria-label="Detasseling app narrated opening overview">
-      <source src="assets/field-crew-opening.mp4" type="video/mp4">
-      <track kind="captions" src="assets/field-crew-opening.vtt" srclang="en" label="English" default>
-      Your browser does not support this video. <a href="assets/field-crew-opening.mp4">Download the demonstration</a>.
-    </video>
-  `;
-  const vid = featurePlayerWrap.querySelector('video');
-  vid?.focus({ preventScroll: true });
+function setFlagshipSlide(index) {
+  pauseStageVideo();
+  flagshipIdx = (index + flagshipProjects.length) % flagshipProjects.length;
+  const p = flagshipProjects[flagshipIdx];
+  if (!p) return;
+
+  if (flagshipBarLabel) {
+    flagshipBarLabel.textContent = p.video
+      ? `${pad2(flagshipIdx + 1)} / ${pad2(flagshipProjects.length)} · CREW OPERATIONS · 0:23 CAPTIONED`
+      : `${pad2(flagshipIdx + 1)} / ${pad2(flagshipProjects.length)} · ${p.type.toUpperCase()}`;
+  }
+
+  if (flagshipViewport) {
+    if (p.video) {
+      flagshipViewport.innerHTML = `
+        <button class="flagship-poster-btn" id="inline-play-field-crew" type="button" data-crop="center" aria-label="Play 23-second detasseling app opening overview video">
+          <img src="assets/${p.image}" width="1440" height="810" alt="${esc(p.caption)}">
+          <span class="cinema-play-pill" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="m6 4 10 6-10 6Z"/></svg>
+            <span>Play 23s overview</span>
+          </span>
+        </button>`;
+      document.querySelector('#inline-play-field-crew')?.addEventListener('click', () => {
+        flagshipViewport.innerHTML = `
+          <video class="flagship-inline-video" controls autoplay playsinline preload="metadata" poster="assets/${p.image}" aria-label="Detasseling app narrated opening overview">
+            <source src="assets/${p.video}" type="video/mp4">
+            <track kind="captions" src="assets/field-crew-opening.vtt" srclang="en" label="English" default>
+            Your browser does not support this video. <a href="assets/${p.video}">Download the demonstration</a>.
+          </video>`;
+        flagshipViewport.querySelector('video')?.focus({ preventScroll: true });
+      });
+    } else {
+      flagshipViewport.innerHTML = `
+        <button class="flagship-poster-btn" type="button" data-project="${p.id}" data-crop="${p.cropCenter ? 'center' : 'top'}" aria-label="Open ${esc(p.name)} full case study">
+          <img src="assets/${p.image}" alt="${esc(p.caption || p.name)}">
+        </button>`;
+    }
+  }
+
+  if (flagshipCaption) flagshipCaption.textContent = p.caption || p.summary;
+  if (flagshipDossierLink) flagshipDossierLink.dataset.project = p.id;
+  if (flagshipKicker) flagshipKicker.textContent = `${pad2(flagshipIdx + 1)} · ${categoryLabels[p.category].toUpperCase()} · ${p.type.toUpperCase()}`;
+  if (flagshipStatus) flagshipStatus.textContent = p.status;
+  if (flagshipTitle) flagshipTitle.textContent = p.name;
+  if (flagshipLead) flagshipLead.textContent = p.intro;
+  if (flagshipDesc) flagshipDesc.textContent = p.build;
+  if (flagshipAudience) flagshipAudience.textContent = p.audience;
+  if (flagshipRole) flagshipRole.textContent = p.role;
+
+  if (flagshipExtras) {
+    const extraLinks = [];
+    if (p.fullImage) extraLinks.push(['Open full screenshot', `assets/${p.image}`]);
+    if (p.examples) extraLinks.push(...p.examples);
+    if (extraLinks.length) {
+      flagshipExtras.hidden = false;
+      flagshipExtras.innerHTML = extraLinks
+        .map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`)
+        .join('');
+    } else {
+      flagshipExtras.hidden = true;
+      flagshipExtras.innerHTML = '';
+    }
+  }
+
+  if (flagshipLiveBtn && p.url) {
+    flagshipLiveBtn.href = p.url;
+    if (flagshipLiveText) flagshipLiveText.textContent = p.linkLabel || 'Open live site';
+  }
+  if (flagshipCaseBtn) flagshipCaseBtn.dataset.project = p.id;
+
+  flagshipFilmstrip?.querySelectorAll('.filmstrip-btn').forEach((btn, idx) => {
+    const active = idx === flagshipIdx;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
+flagshipPrevBtn?.addEventListener('click', () => setFlagshipSlide(flagshipIdx - 1));
+flagshipNextBtn?.addEventListener('click', () => setFlagshipSlide(flagshipIdx + 1));
+
+renderFlagshipFilmstrip();
+setFlagshipSlide(0);
+
+/* ==========================================================================
+   ROOM 02 · ACT II: CLASSROOM & WORLDS SUB-FILTER
+   ========================================================================== */
+
+const cwBtns = [...document.querySelectorAll('[data-cw-filter]')];
+const cwWorlds = document.querySelector('#cw-worlds');
+const cwClassroom = document.querySelector('#cw-classroom');
+
+cwBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.cwFilter;
+    cwBtns.forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    if (cwWorlds) cwWorlds.hidden = mode === 'classroom';
+    if (cwClassroom) cwClassroom.hidden = mode === 'worlds';
+  });
 });
 
 /* ==========================================================================
-   Complete 18-Project Directory (Gallery + Editorial Index + Hover Preview)
+   ROOM 03 · ACT III: ALL 18 DIRECTORY (Index Default + Grid + Hover Preview)
    ========================================================================== */
+
+const archive = document.querySelector('#archive');
+const search = document.querySelector('#project-search');
+const clearSearchBtn = document.querySelector('#clear-search-input');
+const filters = [...document.querySelectorAll('.filter')];
+const viewButtons = [...document.querySelectorAll('.view-btn')];
+const countEl = document.querySelector('#result-count');
+const emptyState = document.querySelector('#empty-state');
 
 const hoverPreview = document.querySelector('#index-hover-preview');
 const hoverPreviewImg = document.querySelector('#index-preview-img');
 const hoverPreviewCap = document.querySelector('#index-preview-cap');
+
+let currentFilter = 'all';
+let currentView = 'index';
 
 function hideHoverPreview() {
   hoverPreview?.classList.remove('visible');
@@ -683,14 +883,7 @@ function renderArchive() {
     const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
     if (!matchesCategory) return false;
     if (!query) return true;
-    return [
-      p.name,
-      p.summary,
-      p.type,
-      p.audience,
-      p.status,
-      categoryLabels[p.category]
-    ]
+    return [p.name, p.summary, p.type, p.audience, p.status, categoryLabels[p.category]]
       .join(' ')
       .toLowerCase()
       .includes(query);
@@ -702,11 +895,7 @@ function renderArchive() {
     archive.innerHTML = selected
       .map(p => {
         const globalIdx = projects.findIndex(item => item.id === p.id) + 1;
-        const thumbClasses = [
-          'gallery-thumb',
-          p.cropCenter ? 'crop-center' : '',
-          p.fitContain ? 'fit-contain' : ''
-        ]
+        const thumbClasses = ['gallery-thumb', p.cropCenter ? 'crop-center' : '', p.fitContain ? 'fit-contain' : '']
           .filter(Boolean)
           .join(' ');
         const isGitHub = p.url && p.url.includes('github.com/');
@@ -772,10 +961,9 @@ function renderArchive() {
   emptyState.hidden = selected.length > 0;
 }
 
-/* Desktop Floating Preview on Index Row Hover */
 if (hoverPreview && isFinePointer.matches && !prefersReducedMotion.matches) {
   archive.addEventListener('pointermove', event => {
-    if (currentView !== 'index') {
+    if (currentView !== 'index' || currentRoom !== 'all') {
       hideHoverPreview();
       return;
     }
@@ -788,17 +976,13 @@ if (hoverPreview && isFinePointer.matches && !prefersReducedMotion.matches) {
     if (!project || !project.image) return;
 
     const src = `assets/${project.image}`;
-    if (!hoverPreviewImg.src.endsWith(src)) {
-      hoverPreviewImg.src = src;
-    }
+    if (!hoverPreviewImg.src.endsWith(src)) hoverPreviewImg.src = src;
     hoverPreviewCap.textContent = `${project.name} · ${project.status}`;
     hoverPreview.classList.toggle('fit-contain', Boolean(project.fitContain));
 
     const pad = 22;
-    const previewW = 280;
-    const previewH = 220;
-    const x = Math.min(window.innerWidth - previewW - pad, event.clientX + 26);
-    const y = Math.min(window.innerHeight - previewH - pad, Math.max(84, event.clientY - 90));
+    const x = Math.min(window.innerWidth - 300, event.clientX + 24);
+    const y = Math.min(window.innerHeight - 280, Math.max(80, event.clientY - 90));
     hoverPreview.style.left = `${x}px`;
     hoverPreview.style.top = `${y}px`;
     hoverPreview.classList.add('visible');
@@ -808,9 +992,64 @@ if (hoverPreview && isFinePointer.matches && !prefersReducedMotion.matches) {
   window.addEventListener('scroll', hideHoverPreview, { passive: true });
 }
 
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    filters.forEach(b => {
+      const active = b === button;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    renderArchive();
+  });
+});
+
+viewButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    currentView = button.dataset.view;
+    viewButtons.forEach(b => {
+      const active = b === button;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    renderArchive();
+  });
+});
+
+search.addEventListener('input', renderArchive);
+
+clearSearchBtn?.addEventListener('click', () => {
+  search.value = '';
+  renderArchive();
+  search.focus();
+});
+
+document.querySelector('#reset-search').addEventListener('click', () => {
+  currentFilter = 'all';
+  search.value = '';
+  filters.forEach(b => {
+    const isAll = b.dataset.filter === 'all';
+    b.classList.toggle('active', isAll);
+    b.setAttribute('aria-pressed', String(isAll));
+  });
+  renderArchive();
+  search.focus();
+});
+
 /* ==========================================================================
-   Case-Study Dossier Modal
+   CASE-STUDY DOSSIER MODAL (Works from Any Room + Deep-Link Preserved)
    ========================================================================== */
+
+const dialog = document.querySelector('#project-dialog');
+const dialogContent = document.querySelector('#dialog-content');
+const dialogPosition = document.querySelector('#dialog-position');
+const dialogPrevBtn = document.querySelector('#dialog-prev');
+const dialogNextBtn = document.querySelector('#dialog-next');
+const dialogCloseBtn = document.querySelector('#dialog-close');
+
+let currentDialogIndex = 0;
+let returnFocus = null;
+let priorHash = '#cover';
 
 function projectMarkup(p) {
   let media = '';
@@ -867,43 +1106,22 @@ function projectMarkup(p) {
       <p class="dialog-intro">${esc(p.intro)}</p>
 
       <dl class="dialog-specs">
-        <div class="dialog-spec">
-          <dt>Designed for</dt>
-          <dd>${esc(p.audience)}</dd>
-        </div>
-        <div class="dialog-spec">
-          <dt>Format</dt>
-          <dd>${esc(p.type)}</dd>
-        </div>
-        <div class="dialog-spec">
-          <dt>Current status</dt>
-          <dd>${esc(p.status)}</dd>
-        </div>
+        <div class="dialog-spec"><dt>Designed for</dt><dd>${esc(p.audience)}</dd></div>
+        <div class="dialog-spec"><dt>Format</dt><dd>${esc(p.type)}</dd></div>
+        <div class="dialog-spec"><dt>Current status</dt><dd>${esc(p.status)}</dd></div>
       </dl>
 
       ${media}
       ${secondaryPlate}
 
       <div class="case-text-grid">
-        <div class="case-text">
-          <h3>The starting point</h3>
-          <p>${esc(p.problem)}</p>
-        </div>
-        <div class="case-text">
-          <h3>What I built</h3>
-          <p>${esc(p.build)}</p>
-        </div>
+        <div class="case-text"><h3>The starting point</h3><p>${esc(p.problem)}</p></div>
+        <div class="case-text"><h3>What I built</h3><p>${esc(p.build)}</p></div>
       </div>
 
-      <div class="case-result">
-        <h3>What this makes possible</h3>
-        <p>${esc(p.result)}</p>
-      </div>
+      <div class="case-result"><h3>What this makes possible</h3><p>${esc(p.result)}</p></div>
 
-      <p class="case-role">
-        <strong>My contribution:</strong>
-        ${esc(p.role)}
-      </p>
+      <p class="case-role"><strong>My contribution:</strong> ${esc(p.role)}</p>
 
       ${exampleLinks}
 
@@ -927,19 +1145,17 @@ function openProject(id, trigger, fromHash = false, replaceHistory = false) {
   const p = projects[idx];
 
   hideHoverPreview();
-  pauseInlineVideo();
+  pauseStageVideo();
   const oldVideo = dialog.querySelector('video');
   if (oldVideo) oldVideo.pause();
 
   if (trigger) returnFocus = trigger;
   if (!dialog.open) {
-    priorHash = location.hash.startsWith('#project/') ? '#work' : location.hash || '#work';
+    priorHash = location.hash.startsWith('#project/') ? `#${currentRoom}` : location.hash || `#${currentRoom}`;
   }
 
   currentDialogIndex = idx;
-  if (dialogPosition) {
-    dialogPosition.textContent = `${pad2(idx + 1)} / ${pad2(projects.length)}`;
-  }
+  if (dialogPosition) dialogPosition.textContent = `${pad2(idx + 1)} / ${pad2(projects.length)}`;
 
   dialogContent.innerHTML = projectMarkup(p);
   if (!dialog.open) dialog.showModal();
@@ -948,11 +1164,8 @@ function openProject(id, trigger, fromHash = false, replaceHistory = false) {
 
   if (!fromHash) {
     const targetHash = `#project/${id}`;
-    if (replaceHistory) {
-      history.replaceState(null, '', targetHash);
-    } else {
-      history.pushState(null, '', targetHash);
-    }
+    if (replaceHistory) history.replaceState(null, '', targetHash);
+    else history.pushState(null, '', targetHash);
   }
 
   dialogCloseBtn.focus({ preventScroll: true });
@@ -985,7 +1198,7 @@ async function copyText(value, statusEl) {
 }
 
 /* ==========================================================================
-   Event Wiring
+   Global Event Wiring & URL Hash Sync
    ========================================================================== */
 
 document.addEventListener('click', event => {
@@ -1026,182 +1239,63 @@ dialog.addEventListener('click', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (!dialog.open) return;
-  if (document.activeElement?.tagName === 'VIDEO') return;
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault();
-    stepDialog(-1);
-  } else if (event.key === 'ArrowRight') {
-    event.preventDefault();
-    stepDialog(1);
+  if (dialog.open) {
+    if (document.activeElement?.tagName === 'VIDEO') return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepDialog(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepDialog(1);
+    }
+    return;
+  }
+
+  if (event.key === 'Escape' && mobileNav && !mobileNav.hidden) {
+    closeMobileNav();
+    menuButton?.focus();
   }
 });
 
-window.addEventListener('popstate', () => {
-  if (location.hash.startsWith('#project/')) {
-    openProject(location.hash.slice(9), null, true);
-  } else if (dialog.open) {
-    closeProject(false);
-  }
-});
-
-filters.forEach(button => {
-  button.addEventListener('click', () => {
-    currentFilter = button.dataset.filter;
-    filters.forEach(b => {
-      const active = b === button;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    renderArchive();
-  });
-});
-
-viewButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    currentView = button.dataset.view;
-    viewButtons.forEach(b => {
-      const active = b === button;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    renderArchive();
-  });
-});
-
-search.addEventListener('input', renderArchive);
-
-clearSearchBtn?.addEventListener('click', () => {
-  search.value = '';
-  renderArchive();
-  search.focus();
-});
-
-document.querySelector('#reset-search').addEventListener('click', () => {
-  currentFilter = 'all';
-  search.value = '';
-  filters.forEach(b => {
-    const isAll = b.dataset.filter === 'all';
-    b.classList.toggle('active', isAll);
-    b.setAttribute('aria-pressed', String(isAll));
-  });
-  renderArchive();
-  search.focus();
-});
-
-document.querySelector('#copy-portfolio').addEventListener('click', () => {
+document.querySelector('#copy-portfolio')?.addEventListener('click', () => {
   copyText('https://steven-orton-portfolio.vercel.app', document.querySelector('#copy-status'));
 });
 
-/* Mobile Navigation */
-const menuButton = document.querySelector('#menu-toggle');
-const mobileNav = document.querySelector('#mobile-nav');
-
-function closeMobileNav() {
-  mobileNav.hidden = true;
-  menuButton.setAttribute('aria-expanded', 'false');
-}
-
-menuButton.addEventListener('click', () => {
+menuButton?.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!expanded));
   mobileNav.hidden = expanded;
 });
 
-mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !mobileNav.hidden) {
-    closeMobileNav();
-    menuButton.focus();
+function syncFromHash() {
+  const hash = location.hash;
+  if (hash.startsWith('#project/')) {
+    openProject(hash.slice(9), null, true);
+    return;
   }
-});
+  if (dialog.open) closeProject(false);
 
-/* ==========================================================================
-   Scroll Progress, Sticky Header Elevation, Active Nav & Reveals
-   ========================================================================== */
-
-const headerEl = document.querySelector('#site-header');
-const progressBar = document.querySelector('#scroll-progress');
-let scrollTicking = false;
-
-function updateScrollUI() {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
-
-  if (headerEl) headerEl.classList.toggle('scrolled', scrollTop > 10);
-  if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
-  scrollTicking = false;
+  const map = {
+    '': ['cover', null],
+    '#home': ['cover', null],
+    '#cover': ['cover', null],
+    '#work': ['work', null],
+    '#classroom': ['classroom', null],
+    '#all': ['all', null],
+    '#collection': ['all', null],
+    '#story': ['story', null],
+    '#about': ['story', null],
+    '#openworks': ['story', 'openworks-anchor'],
+    '#connect': ['story', 'connect-anchor']
+  };
+  const target = map[hash] || ['cover', null];
+  goToRoom(target[0], false, target[1]);
 }
 
-window.addEventListener(
-  'scroll',
-  () => {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(updateScrollUI);
-    }
-  },
-  { passive: true }
-);
+window.addEventListener('popstate', syncFromHash);
+window.addEventListener('hashchange', syncFromHash);
 
-/* Active section highlighting */
-const navLinks = [...document.querySelectorAll('.site-nav a:not(.nav-cta)')];
-const trackedSections = navLinks
-  .map(link => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
-
-if ('IntersectionObserver' in window && trackedSections.length) {
-  const navObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const id = `#${entry.target.id}`;
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === id);
-        });
-      });
-    },
-    { rootMargin: '-28% 0px -60% 0px', threshold: 0 }
-  );
-  trackedSections.forEach(sec => navObserver.observe(sec));
-}
-
-/* Progressive scroll reveals */
-const revealEls = [...document.querySelectorAll('[data-reveal]')];
-if ('IntersectionObserver' in window && !prefersReducedMotion.matches && revealEls.length) {
-  document.documentElement.classList.add('reveal-ready');
-  const revealObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute('data-reveal', 'in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: '0px 0px -6% 0px', threshold: 0.03 }
-  );
-
-  revealEls.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
-      el.setAttribute('data-reveal', 'in');
-    } else {
-      revealObserver.observe(el);
-    }
-  });
-}
-
-/* ==========================================================================
-   Initial Render & Deep Link Activation
-   ========================================================================== */
-
+/* Initial Render */
 updateFilterCounts();
 renderArchive();
-updateScrollUI();
-
-if (location.hash.startsWith('#project/')) {
-  openProject(location.hash.slice(9), null, true);
-}
+syncFromHash();
