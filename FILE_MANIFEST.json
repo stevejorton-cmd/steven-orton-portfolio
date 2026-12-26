@@ -8,8 +8,8 @@
     },
     {
       "path": "AGENT_INSTRUCTIONS.md",
-      "size_bytes": 3671,
-      "sha256": "48d088f484b4eddba5f8972d7dc050aed53174810acca064df56c6c3c6f6bd57"
+      "size_bytes": 3678,
+      "sha256": "62e6cf7daff3932265cba59c76031dd2da906b91080eec4e0f66c847fe56d3dd"
     },
     {
       "path": "HANDOFF.md",
@@ -123,8 +123,8 @@
     },
     {
       "path": "dist/assets/favicon.svg",
-      "size_bytes": 819,
-      "sha256": "ba8d8a2851f9d5d3835be4ff69eb859eb86c1bad57389955c59a823290974edc"
+      "size_bytes": 1099,
+      "sha256": "655bb73c7304b65d34628aeede9931b9da85184ddffffa6ec19d955232543b2a"
     },
     {
       "path": "dist/assets/field-crew-captions.vtt",
@@ -243,8 +243,8 @@
     },
     {
       "path": "dist/assets/monogram.svg",
-      "size_bytes": 1248,
-      "sha256": "8b793f03a436da3b69f8c271deb13cc3333921db2158d1bbbbfbeac2021e3de8"
+      "size_bytes": 1517,
+      "sha256": "0a036755288288608eae3ceb8ef1ce4f9530b8eda6f25cc9fe1cdd8a17b90928"
     },
     {
       "path": "dist/assets/nebaa-ultra-preview.webp",
@@ -293,8 +293,8 @@
     },
     {
       "path": "dist/styles.css",
-      "size_bytes": 67402,
-      "sha256": "21e378bf465cb6f114beecaaa6902c1f5894fb1780a7cc0cbebc5d33565327da"
+      "size_bytes": 67418,
+      "sha256": "fa8f51cebacaf9975e710a2dc3dcb22899140aa21d71bb38b2d426618ddf8e47"
     }
   ]
 }

@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#12151b" stroke="#f2b84b" stroke-opacity="0.55" stroke-width="2"/>
-  <path d="M27.5 23.2C27.5 20.4 24.9 18.6 21.3 18.6C17.6 18.6 15.1 20.6 15.1 23.4C15.1 26.3 17.5 27.6 21.4 28.6L23.2 29.1C27.2 30.1 29.3 32 29.3 35.4C29.3 39.2 26 42 21.2 42C16.9 42 14.1 39.9 13.7 36.8" stroke="#f5f2eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <ellipse cx="42.2" cy="30.3" rx="8.1" ry="11.4" stroke="#f5f2eb" stroke-width="3.6"/>
-  <path d="M49.5 11.5L50.8 14.7L54 16L50.8 17.3L49.5 20.5L48.2 17.3L45 16L48.2 14.7L49.5 11.5Z" fill="#f2b84b"/>
-  <line x1="14" y1="48.5" x2="50" y2="48.5" stroke="#f2b84b" stroke-width="2" stroke-linecap="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#12151b" stroke="#f2b84b" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="20" stroke="#f5f2eb" stroke-opacity="0.22" stroke-width="1.4"/>
+  <!-- Diagonal rays -->
+  <path d="M45 19L35 31L32 32L33 29L45 19Z" fill="#f2b84b" fill-opacity="0.8"/>
+  <path d="M45 45L33 35L32 32L35 33L45 45Z" fill="#f2b84b" fill-opacity="0.65"/>
+  <path d="M19 45L29 33L32 32L31 35L19 45Z" fill="#f2b84b" fill-opacity="0.65"/>
+  <path d="M19 19L31 29L32 32L29 31L19 19Z" fill="#f2b84b" fill-opacity="0.8"/>
+  <!-- Cardinal points (bold for crisp 16px browser tab legibility) -->
+  <path d="M32 7L36.8 27.2L32 32L27.2 27.2L32 7Z" fill="#f2b84b"/>
+  <path d="M57 32L36.8 36.8L32 32L36.8 27.2L57 32Z" fill="#f5f2eb"/>
+  <path d="M32 57L27.2 36.8L32 32L36.8 36.8L32 57Z" fill="#f5f2eb"/>
+  <path d="M7 32L27.2 27.2L32 32L27.2 36.8L7 32Z" fill="#f5f2eb"/>
+  <circle cx="32" cy="32" r="3.6" fill="#12151b" stroke="#f2b84b" stroke-width="1.8"/>
 </svg>

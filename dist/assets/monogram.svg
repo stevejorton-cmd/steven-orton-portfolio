@@ -1,13 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- Precision obsidian architectural tile with generous safe inset -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#12151b" stroke="#f2b84b" stroke-opacity="0.45" stroke-width="1.5"/>
-  <rect x="6" y="6" width="52" height="52" rx="11.5" stroke="#f5f2eb" stroke-opacity="0.1" stroke-width="1"/>
-  <!-- Custom geometric 'S' monogram stroke (crisp at 16px and 64px) -->
-  <path d="M27.5 23.2C27.5 20.4 24.9 18.6 21.3 18.6C17.6 18.6 15.1 20.6 15.1 23.4C15.1 26.3 17.5 27.6 21.4 28.6L23.2 29.1C27.2 30.1 29.3 32 29.3 35.4C29.3 39.2 26 42 21.2 42C16.9 42 14.1 39.9 13.7 36.8" stroke="#f5f2eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Custom architectural 'O' ring -->
-  <ellipse cx="42.2" cy="30.3" rx="8.1" ry="11.4" stroke="#f5f2eb" stroke-width="3.2"/>
-  <!-- Signal Amber precision 4-point north star accent -->
-  <path d="M49.5 11.5L50.8 14.7L54 16L50.8 17.3L49.5 20.5L48.2 17.3L45 16L48.2 14.7L49.5 11.5Z" fill="#f2b84b"/>
-  <!-- Fine amber baseline drafting rule -->
-  <line x1="14" y1="48.5" x2="50" y2="48.5" stroke="#f2b84b" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Outer architectural drafting rings -->
+  <circle cx="32" cy="32" r="24" stroke="#f5f2eb" stroke-opacity="0.22" stroke-width="1.25"/>
+  <circle cx="32" cy="32" r="16.5" stroke="#f5f2eb" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- 4 tapered intercardinal drafting rays (NE, SE, SW, NW) -->
+  <path d="M47.2 16.8L35.4 31.2L32 32L32.8 28.6L47.2 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
+  <path d="M47.2 47.2L32.8 35.4L32 32L35.4 32.8L47.2 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
+  <path d="M16.8 47.2L28.6 32.8L32 32L31.2 35.4L16.8 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
+  <path d="M16.8 16.8L31.2 28.6L32 32L28.6 31.2L16.8 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
+  <!-- Faceted cardinal compass needles: North in luminous Signal Amber -->
+  <path d="M32 4.5L36.2 27.8L32 32V4.5Z" fill="#ffd074"/>
+  <path d="M32 4.5L27.8 27.8L32 32V4.5Z" fill="#f2b84b"/>
+  <!-- East, South, West in faceted Warm Platinum -->
+  <path d="M59.5 32L36.2 36.2L32 32H59.5Z" fill="#c7c3ba"/>
+  <path d="M59.5 32L36.2 27.8L32 32H59.5Z" fill="#f5f2eb"/>
+  <path d="M32 59.5L27.8 36.2L32 32V59.5Z" fill="#c7c3ba"/>
+  <path d="M32 59.5L36.2 36.2L32 32V59.5Z" fill="#f5f2eb"/>
+  <path d="M4.5 32L27.8 27.8L32 32H4.5Z" fill="#c7c3ba"/>
+  <path d="M4.5 32L27.8 36.2L32 32H4.5Z" fill="#f5f2eb"/>
+  <!-- Hollow obsidian jewel pivot -->
+  <circle cx="32" cy="32" r="3.8" fill="#08090b" stroke="#f2b84b" stroke-width="1.8"/>
 </svg>
