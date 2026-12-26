@@ -20,17 +20,17 @@ This folder contains the complete, working, production-ready codebase and assets
    node --check dist/app.js
    ```
 3. **Verify in browser (e.g. Playwright / Puppeteer):**
-   - Check desktop (1440×900) and mobile (390×844) across all 5 exhibition rooms (`#cover`, `#work`, `#classroom`, `#all`, `#story`).
+   - Check desktop (1440×900) and mobile (390×844) across all 5 views (`#overview`, `#showcase`, `#classroom`, `#index`, `#about`) plus the `⌘K` Quick Jump palette.
    - Ensure 0 JS console errors and 0px horizontal overflow.
 
 ## Key Features & Structure
-- **Design System:** Obsidian Cinema & Warm Platinum (`#08090b` carbon canvas, `#12151b` smoked graphite, `#f5f2eb` warm platinum, `#f2b84b` signal amber accents, `#f4f1ea` warm alabaster magazine interlude), Fraunces serif display headings, DM Sans/Manrope body typography, machined obsidian & signal amber lightbulb identity.
-- **5-Room Interactive Exhibition & Floating Dock:** Eliminates endless vertical scrolling via five dedicated exhibition rooms (`00 Cover`, `I Flagship Stage`, `II Classroom & Worlds`, `III All 18 Links`, `IV Story & OpenWorks`) navigable via top header tabs, bottom Floating Glass-Obsidian Exhibition Dock (compressing to `← 00 · COVER (1/5) →` on mobile), and keyboard shortcuts. Supports legacy hash routes and `#project/<id>` deep-linking.
-- **Room 00 · Cover Stage:** Single-viewport desktop cover with Audience Lens switcher (`All highlights`, `OpenWorks & hiring`, `Local businesses`, `Schools & families`) and 16:9 Living Reel with direct live links.
-- **Room 01 · Act I Flagship Stage:** Full-stage interactive cinema switcher across 6 flagship builds (`Detasseling App / Dashboard` with inline sanitized 23s captioned video `assets/field-crew-opening.mp4`, `HustleBuilder`, `NeBAA.org Refresh Preview`, `FreePrimarySources`, `Adventure Golf`, `Piano Studio`) controlled by a 6-slot bottom filmstrip and prev/next controls.
-- **Room 02 · Act II Classroom & Worlds:** Sub-filterable showcase (`All 8`, `New prototypes & worlds (2)`, `Live classroom wall (6)`) featuring `Stacksmiths: One Night in the Library` (warm parchment frame), `Guardians of the Great Tree · ATB 2.0`, and 6 live classroom builds.
-- **Room 03 · Act III All 18 Links:** Defaults to compact scannable Editorial Index (18/18 directly clickable `Open ↗` / `GitHub ↗` links + desktop hover artwork preview) with 1-click toggle to Grid, category filters, search, and Smoked Obsidian Dossier modals.
-- **Room 04 · Act IV Story & OpenWorks:** Warm Alabaster magazine profile (`so✳` Field Ledger, 16 years teaching, drop-cap story) paired with the Obsidian OpenWorks manifesto, 01/02/03 principles, community workshop broadside, and contact/copy-link panel.
+- **Design System:** Obsidian Cinema & Warm Platinum (`#08090b` carbon canvas, `#12151b` smoked graphite, `#f5f2eb` warm platinum, `#f2b84b` signal amber accents, `#f4f1ea` warm alabaster paper interlude), Fraunces serif display headings, DM Sans/Manrope body typography, and bespoke `SO` architectural monogram (`assets/monogram.svg` & `assets/favicon.svg`).
+- **5 Clean Views + `⌘K` Quick Jump:** Zero endless vertical scrolling, navigated cleanly via `Overview`, `Showcase`, `Classroom`, `All 18`, and `About` (plus mobile bottom tab bar and built-in `⌘K` / `/` Command Palette). Supports legacy hash routes and `#project/<id>` deep-linking.
+- **Overview (`#overview`):** Single-viewport desktop cover featuring an interactive **Kinetic 3D 5-Plate Artifact Fan Deck** (click tucked plates to pull forward, re-deal smoothly by Audience Perspective) and an **18-Build Horizon Ribbon** across the bottom edge.
+- **Showcase (`#showcase`):** Architectural **Left Vertical Spine Shelf (01–06)** paired with a full-stage 16:9 cinema preview (`Detasseling App / Dashboard` with inline sanitized 23s captioned video `assets/field-crew-opening.mp4`, `HustleBuilder`, `NeBAA.org Refresh Preview`, `FreePrimarySources`, `Adventure Golf`, `Piano Studio`).
+- **Classroom (`#classroom`):** Interactive **Dual-Plate Diptych** (`Stacksmiths: One Night in the Library` with live `Automaton`/`Workbench` switcher + `Guardians of the Great Tree · ATB 2.0` with live `Overworld Map`/`Canyon Encounter` switcher) over an asymmetric 12-column live classroom wall (6 direct-launch tiles).
+- **All 18 (`#index`):** Two-pane **Live Contact Sheet** — 18/18 directly clickable `Open ↗` / `GitHub ↗` rows on the left updating a sticky live visual pedestal on the right, with instant search, category filters, `Visual Wall` grid toggle, and Smoked Obsidian case-study modals.
+- **About (`#about`):** Crisp Warm Alabaster magazine spread (`so✳` Field Ledger, 16 years teaching, drop-cap story) flowing into the Obsidian OpenWorks manifesto, 01/02/03 principles, community workshop broadside, and GitHub/copy-link panel.
 
 ## Included in this Google Drive Folder
 1. `Steven-Orton-Portfolio-Complete-Working-Code.zip` — The full standalone zip archive including all assets, fonts, videos, and source.

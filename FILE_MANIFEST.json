@@ -8,8 +8,8 @@
     },
     {
       "path": "AGENT_INSTRUCTIONS.md",
-      "size_bytes": 3706,
-      "sha256": "c43e2da57a64caea3557bf64431ab7baf73c11d788ed7d7f05d572d66d698cbf"
+      "size_bytes": 3671,
+      "sha256": "48d088f484b4eddba5f8972d7dc050aed53174810acca064df56c6c3c6f6bd57"
     },
     {
       "path": "HANDOFF.md",
@@ -33,8 +33,8 @@
     },
     {
       "path": "dist/app.js",
-      "size_bytes": 60861,
-      "sha256": "4bb59717bfee76f6684fc6540598adcd2736c175d27aac47ea5e26ef58a5aeca"
+      "size_bytes": 66853,
+      "sha256": "2459bf6f5f343e8e204d1237e4f306b54282fceef7e969ab8645a41aecaf4917"
     },
     {
       "path": "dist/assets/adventure-golf-center-owner-review.png",
@@ -123,8 +123,8 @@
     },
     {
       "path": "dist/assets/favicon.svg",
-      "size_bytes": 766,
-      "sha256": "99fd21c36d093e4285f55c6fb11996dba0624460edd6c105ab826a07c6a13e4c"
+      "size_bytes": 819,
+      "sha256": "ba8d8a2851f9d5d3835be4ff69eb859eb86c1bad57389955c59a823290974edc"
     },
     {
       "path": "dist/assets/field-crew-captions.vtt",
@@ -242,6 +242,11 @@
       "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
     },
     {
+      "path": "dist/assets/monogram.svg",
+      "size_bytes": 1248,
+      "sha256": "8b793f03a436da3b69f8c271deb13cc3333921db2158d1bbbbfbeac2021e3de8"
+    },
+    {
       "path": "dist/assets/nebaa-ultra-preview.webp",
       "size_bytes": 84340,
       "sha256": "f54af2423a7948dfef88ee07bccb68ead25ee45b04bc0c2e8ac912fb44721b7e"
@@ -283,13 +288,13 @@
     },
     {
       "path": "dist/index.html",
-      "size_bytes": 37215,
-      "sha256": "42854b47338f6d1e6f870cd5e349539cce3d3df95bf2d20e273a75dec552a17c"
+      "size_bytes": 38718,
+      "sha256": "742ddf95a9ee771e840978e48f40d7e54173b3355ebcc6d9a6e4d0083113fac5"
     },
     {
       "path": "dist/styles.css",
-      "size_bytes": 56906,
-      "sha256": "d1a93b7094a5e3867ef2f70ab40a24a993050c07896816ac4ad6e02024eeb936"
+      "size_bytes": 67402,
+      "sha256": "21e378bf465cb6f114beecaaa6902c1f5894fb1780a7cc0cbebc5d33565327da"
     }
   ]
 }

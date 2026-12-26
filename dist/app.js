@@ -394,15 +394,15 @@ const categoryLabels = {
   worlds: 'Interactive worlds'
 };
 
-const roomOrder = [
-  { key: 'cover', num: '00', label: 'Cover' },
-  { key: 'work', num: 'I', label: 'Flagship' },
-  { key: 'classroom', num: 'II', label: 'Classroom' },
-  { key: 'all', num: 'III', label: 'All 18' },
-  { key: 'story', num: 'IV', label: 'Story' }
+const viewOrder = [
+  { key: 'overview', label: 'Overview', sub: 'Start & interactive deck' },
+  { key: 'showcase', label: 'Showcase', sub: '6 featured builds up close' },
+  { key: 'classroom', label: 'Classroom', sub: 'Stacksmiths, Guardians & 6 classroom tools' },
+  { key: 'index', label: 'All 18', sub: 'Live contact sheet & clickable directory' },
+  { key: 'about', label: 'About', sub: '16 years teaching & OpenWorks' }
 ];
 
-const flagshipIds = [
+const showcaseIds = [
   'field-crew',
   'hustlebuilder',
   'nebaa-refresh',
@@ -413,8 +413,8 @@ const flagshipIds = [
 
 const audienceLenses = {
   all: {
-    label: 'CURATED REEL',
-    note: 'Five builds that span operations, small business, aviation, and the classroom—each built around real workflows.',
+    label: 'EVERYTHING',
+    note: 'Five builds spanning operations, small business, aviation, and the classroom—click any stacked plate to pull it forward.',
     ids: ['field-crew', 'hustlebuilder', 'nebaa-refresh', 'freeprimarysources', 'stacksmiths']
   },
   openworks: {
@@ -445,19 +445,14 @@ const esc = value =>
 
 const pad2 = n => String(n).padStart(2, '0');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ==========================================================================
-   5-Room Exhibition Router & Floating Dock Controller
+   View Router (Overview, Showcase, Classroom, All 18, About)
    ========================================================================== */
 
-let currentRoom = 'cover';
-const roomSections = [...document.querySelectorAll('.room[data-room]')];
-const roomTriggers = [...document.querySelectorAll('[data-go-room]')];
-const dockPrev = document.querySelector('#dock-prev');
-const dockNext = document.querySelector('#dock-next');
-const dockMobileLabel = document.querySelector('#dock-mobile-indicator');
-
+let currentView = 'overview';
+const viewSections = [...document.querySelectorAll('.view[data-view]')];
+const viewTriggers = [...document.querySelectorAll('[data-go-view]')];
 const menuButton = document.querySelector('#menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
 
@@ -468,46 +463,36 @@ function closeMobileNav() {
 }
 
 function pauseStageVideo() {
-  const vid = document.querySelector('#flagship-viewport video');
+  const vid = document.querySelector('#showcase-viewport video');
   if (vid && !vid.paused) vid.pause();
 }
 
-function goToRoom(roomKey, updateHash = true, subAnchorId = null) {
-  const valid = roomOrder.find(r => r.key === roomKey);
+function goToView(viewKey, updateHash = true, subAnchorId = null) {
+  const valid = viewOrder.find(v => v.key === viewKey);
   if (!valid) return;
 
-  if (currentRoom !== roomKey) {
-    pauseStageVideo();
-    hideHoverPreview();
-  }
-
-  currentRoom = roomKey;
+  if (currentView !== viewKey) pauseStageVideo();
+  currentView = viewKey;
   closeMobileNav();
 
-  roomSections.forEach(sec => {
-    const active = sec.dataset.room === roomKey;
-    sec.classList.toggle('is-active', active);
+  viewSections.forEach(sec => {
+    sec.classList.toggle('is-active', sec.dataset.view === viewKey);
   });
 
-  roomTriggers.forEach(btn => {
-    const active = btn.dataset.goRoom === roomKey;
-    btn.classList.toggle('active', active);
-    if (btn.classList.contains('nav-room-btn') || btn.classList.contains('dock-btn')) {
+  viewTriggers.forEach(btn => {
+    const active = btn.dataset.goView === viewKey;
+    if (btn.classList.contains('nav-tab') || btn.classList.contains('mobile-tab') || btn.closest('.mobile-nav-links')) {
+      btn.classList.toggle('active', active);
+    }
+    if (btn.classList.contains('nav-tab') || btn.classList.contains('mobile-tab')) {
       if (active) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     }
   });
 
-  const idx = roomOrder.findIndex(r => r.key === roomKey);
-  if (dockMobileLabel && idx !== -1) {
-    dockMobileLabel.innerHTML = `<strong>${valid.num}</strong> · ${esc(valid.label)} (${idx + 1}/${roomOrder.length})`;
-  }
-
   if (updateHash && !location.hash.startsWith('#project/')) {
-    const nextHash = `#${roomKey}`;
-    if (location.hash !== nextHash) {
-      history.pushState(null, '', nextHash);
-    }
+    const nextHash = `#${viewKey}`;
+    if (location.hash !== nextHash) history.pushState(null, '', nextHash);
   }
 
   if (subAnchorId) {
@@ -520,129 +505,138 @@ function goToRoom(roomKey, updateHash = true, subAnchorId = null) {
   }
 }
 
-function stepRoom(delta) {
-  const idx = roomOrder.findIndex(r => r.key === currentRoom);
-  const next = roomOrder[(idx + delta + roomOrder.length) % roomOrder.length];
-  goToRoom(next.key);
-}
-
-roomTriggers.forEach(btn => {
-  btn.addEventListener('click', () => goToRoom(btn.dataset.goRoom));
+viewTriggers.forEach(btn => {
+  btn.addEventListener('click', () => goToView(btn.dataset.goView));
 });
 
-dockPrev?.addEventListener('click', () => stepRoom(-1));
-dockNext?.addEventListener('click', () => stepRoom(1));
+menuButton?.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!open));
+  mobileNav.hidden = open;
+});
 
 /* ==========================================================================
-   ROOM 00: Audience Lens & Cover Living Reel
+   VIEW 1 · KINETIC 5-PLATE ARTIFACT FAN DECK + 18-BUILD HORIZON RIBBON
    ========================================================================== */
 
-const heroReel = document.querySelector('#hero-reel');
-const reelLensLabel = document.querySelector('#reel-lens-label');
+const deckContainer = document.querySelector('#artifact-deck');
+const deckDotsWrap = document.querySelector('#deck-dots');
+const deckCounter = document.querySelector('#deck-counter');
+const deckLensLabel = document.querySelector('#deck-lens-label');
 const lensNote = document.querySelector('#lens-note');
 const lensBtns = [...document.querySelectorAll('.lens-btn')];
-const stageViewport = document.querySelector('#stage-viewport');
-const stageImg = document.querySelector('#stage-img');
-const stageCounter = document.querySelector('#stage-counter');
-const stageTitle = document.querySelector('#stage-title');
-const stageStatus = document.querySelector('#stage-status');
-const stageSummary = document.querySelector('#stage-summary');
-const stageOpenBtn = document.querySelector('#stage-open-btn');
-const stageBtnLabel = document.querySelector('#stage-btn-label');
-const stageLiveLink = document.querySelector('#stage-live-link');
-const stageLiveLabel = document.querySelector('#stage-live-label');
-const stagePrev = document.querySelector('#stage-prev');
-const stageNext = document.querySelector('#stage-next');
-const reelTabsWrap = document.querySelector('#reel-tabs');
-const progressFill = document.querySelector('#reel-progress-fill');
+const deckPrevBtn = document.querySelector('#deck-prev');
+const deckNextBtn = document.querySelector('#deck-next');
 
-const REEL_DURATION_MS = 7500;
-let stageProjects = audienceLenses.all.ids.map(id => byId[id]).filter(Boolean);
-let stageIndex = 0;
-let reelPausedByUser = false;
-let reelHovered = false;
-let reelStartTime = performance.now();
+let deckProjects = audienceLenses.all.ids.map(id => byId[id]).filter(Boolean);
+let deckActiveIndex = 0;
 
-function renderReelTabs() {
-  if (!reelTabsWrap) return;
-  reelTabsWrap.innerHTML = stageProjects
+function renderDeck() {
+  if (!deckContainer) return;
+
+  deckContainer.innerHTML = deckProjects
+    .map((p, idx) => {
+      const slot = (idx - deckActiveIndex + deckProjects.length) % deckProjects.length;
+      const isGh = p.url && p.url.includes('github.com/');
+      const liveText = isGh ? 'View on GitHub' : 'Open live';
+      const primaryLabel = p.video ? 'Watch 23s film' : 'Case study';
+      const primaryIcon = p.video
+        ? '<path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/>'
+        : '<path d="M4 10h12M11 5l5 5-5 5"/>';
+
+      return `
+        <article class="deck-plate" data-deck-idx="${idx}" data-slot="${slot}" aria-hidden="${slot !== 0}">
+          <span class="plate-peek-tab" aria-hidden="true">${pad2(idx + 1)} · ${esc(p.shortName || p.name)}</span>
+          <button class="plate-art-btn" type="button" data-project="${p.id}" data-crop="${p.cropCenter ? 'center' : 'top'}" data-fit="${p.fitContain ? 'contain' : 'cover'}" aria-label="Open ${esc(p.name)} case study" tabindex="${slot === 0 ? 0 : -1}">
+            <img src="assets/${p.image}" alt="${esc(p.caption || p.name)}">
+          </button>
+          <div class="plate-body">
+            <div>
+              <div class="plate-head">
+                <h2>${esc(p.name)}</h2>
+                <span class="status-badge">${esc(p.status)}</span>
+              </div>
+              <p class="plate-summary">${esc(p.summary)}</p>
+            </div>
+            <div class="plate-actions">
+              <button class="btn btn-primary" type="button" data-project="${p.id}" tabindex="${slot === 0 ? 0 : -1}">
+                <span>${primaryLabel}</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">${primaryIcon}</svg>
+              </button>
+              ${p.url ? `
+                <a class="btn btn-outline" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="${slot === 0 ? 0 : -1}">
+                  <span>${liveText}</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </article>`;
+    })
+    .join('');
+
+  // Clicking any tucked card pulls it smoothly to the front
+  deckContainer.querySelectorAll('.deck-plate').forEach(plate => {
+    plate.addEventListener('click', e => {
+      const idx = Number(plate.dataset.deckIdx);
+      if (idx !== deckActiveIndex) {
+        e.preventDefault();
+        e.stopPropagation();
+        setDeckActive(idx);
+      }
+    });
+  });
+
+  renderDeckDots();
+  updateDeckCounter();
+}
+
+function renderDeckDots() {
+  if (!deckDotsWrap) return;
+  deckDotsWrap.innerHTML = deckProjects
     .map(
       (p, idx) => `
-      <button class="reel-tab${idx === stageIndex ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === stageIndex}" data-stage-index="${idx}">
-        <span class="reel-tab-num">${pad2(idx + 1)}</span>
-        <span class="reel-tab-name">${esc(p.shortName || p.name)}</span>
+      <button class="deck-dot${idx === deckActiveIndex ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === deckActiveIndex}" data-deck-dot="${idx}">
+        ${pad2(idx + 1)} ${esc(p.shortName || p.name)}
       </button>`
     )
     .join('');
 
-  reelTabsWrap.querySelectorAll('.reel-tab').forEach(tab => {
-    tab.addEventListener('click', () => setHeroStage(Number(tab.dataset.stageIndex), true));
+  deckDotsWrap.querySelectorAll('.deck-dot').forEach(btn => {
+    btn.addEventListener('click', () => setDeckActive(Number(btn.dataset.deckDot)));
   });
 }
 
-function setHeroStage(index, userTriggered = false) {
-  const nextIndex = (index + stageProjects.length) % stageProjects.length;
-  const project = stageProjects[nextIndex];
-  if (!project) return;
+function updateDeckCounter() {
+  if (deckCounter) deckCounter.textContent = `${pad2(deckActiveIndex + 1)} / ${pad2(deckProjects.length)}`;
+}
 
-  stageIndex = nextIndex;
-  reelStartTime = performance.now();
-  if (progressFill) progressFill.style.transform = 'scaleX(0)';
-  if (userTriggered) reelPausedByUser = true;
-
-  stageViewport.classList.add('is-transitioning');
-  const apply = () => {
-    stageImg.src = `assets/${project.image}`;
-    stageImg.alt = project.caption || `${project.name} preview`;
-    stageViewport.dataset.project = project.id;
-    stageViewport.dataset.crop = project.cropCenter ? 'center' : 'top';
-    stageViewport.dataset.fit = project.fitContain ? 'contain' : 'cover';
-    stageViewport.setAttribute('aria-label', `Open ${project.name} case study`);
-    stageCounter.textContent = `${pad2(nextIndex + 1)} / ${pad2(stageProjects.length)}`;
-    stageTitle.textContent = project.name;
-    stageStatus.textContent = project.status;
-    stageSummary.textContent = project.summary;
-    stageOpenBtn.dataset.project = project.id;
-    stageBtnLabel.textContent = project.video ? 'Watch 23s overview' : 'Explore build';
-
-    const openIcon = stageOpenBtn.querySelector('svg');
-    if (openIcon) {
-      openIcon.innerHTML = project.video
-        ? '<path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/>'
-        : '<path d="M4 10h12M11 5l5 5-5 5"/>';
-    }
-
-    if (stageLiveLink && project.url) {
-      stageLiveLink.href = project.url;
-      stageLiveLink.hidden = false;
-      const isGh = project.url.includes('github.com/');
-      if (stageLiveLabel) stageLiveLabel.textContent = isGh ? 'View on GitHub' : 'Open live site';
-    } else if (stageLiveLink) {
-      stageLiveLink.hidden = true;
-    }
-
-    reelTabsWrap?.querySelectorAll('.reel-tab').forEach((tab, idx) => {
-      const active = idx === nextIndex;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', String(active));
+function setDeckActive(index) {
+  deckActiveIndex = (index + deckProjects.length) % deckProjects.length;
+  deckContainer?.querySelectorAll('.deck-plate').forEach(plate => {
+    const idx = Number(plate.dataset.deckIdx);
+    const slot = (idx - deckActiveIndex + deckProjects.length) % deckProjects.length;
+    plate.dataset.slot = String(slot);
+    plate.setAttribute('aria-hidden', String(slot !== 0));
+    plate.querySelectorAll('a, button').forEach(el => {
+      el.tabIndex = slot === 0 ? 0 : -1;
     });
-
-    requestAnimationFrame(() => stageViewport.classList.remove('is-transitioning'));
-  };
-
-  if (prefersReducedMotion.matches) apply();
-  else window.setTimeout(apply, 120);
+  });
+  deckDotsWrap?.querySelectorAll('.deck-dot').forEach((btn, idx) => {
+    const active = idx === deckActiveIndex;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  updateDeckCounter();
 }
 
 function setAudienceLens(lensKey) {
   const lens = audienceLenses[lensKey];
   if (!lens) return;
-  stageProjects = lens.ids.map(id => byId[id]).filter(Boolean);
-  stageIndex = 0;
-  reelPausedByUser = false;
-  reelStartTime = performance.now();
+  deckProjects = lens.ids.map(id => byId[id]).filter(Boolean);
+  deckActiveIndex = 0;
 
-  if (reelLensLabel) reelLensLabel.textContent = lens.label;
+  if (deckLensLabel) deckLensLabel.textContent = lens.label;
   if (lensNote) lensNote.textContent = lens.note;
 
   lensBtns.forEach(btn => {
@@ -651,104 +645,105 @@ function setAudienceLens(lensKey) {
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  renderReelTabs();
-  setHeroStage(0, false);
+  if (deckContainer && !prefersReducedMotion.matches) {
+    deckContainer.classList.add('is-dealing');
+    window.setTimeout(() => {
+      renderDeck();
+      requestAnimationFrame(() => deckContainer.classList.remove('is-dealing'));
+    }, 150);
+  } else {
+    renderDeck();
+  }
 }
 
 lensBtns.forEach(btn => btn.addEventListener('click', () => setAudienceLens(btn.dataset.lens)));
-stagePrev?.addEventListener('click', () => setHeroStage(stageIndex - 1, true));
-stageNext?.addEventListener('click', () => setHeroStage(stageIndex + 1, true));
+deckPrevBtn?.addEventListener('click', () => setDeckActive(deckActiveIndex - 1));
+deckNextBtn?.addEventListener('click', () => setDeckActive(deckActiveIndex + 1));
 
-if (heroReel && !prefersReducedMotion.matches) {
-  heroReel.addEventListener('mouseenter', () => { reelHovered = true; });
-  heroReel.addEventListener('mouseleave', () => {
-    reelHovered = false;
-    reelStartTime = performance.now();
-  });
-  heroReel.addEventListener('focusin', () => { reelHovered = true; });
-  heroReel.addEventListener('focusout', () => {
-    reelHovered = false;
-    reelStartTime = performance.now();
-  });
+renderDeck();
 
-  const tickReel = now => {
-    if (currentRoom === 'cover' && !reelPausedByUser && !reelHovered && !dialog.open && !document.hidden) {
-      const elapsed = now - reelStartTime;
-      const ratio = Math.min(1, elapsed / REEL_DURATION_MS);
-      if (progressFill) progressFill.style.transform = `scaleX(${ratio})`;
-      if (elapsed >= REEL_DURATION_MS) setHeroStage(stageIndex + 1, false);
-    } else if (reelPausedByUser && progressFill) {
-      progressFill.style.transform = 'scaleX(1)';
-    }
-    requestAnimationFrame(tickReel);
-  };
-  requestAnimationFrame(tickReel);
-}
-
-renderReelTabs();
-
-/* ==========================================================================
-   ROOM 01 · ACT I: FLAGSHIP 6-BUILD INTERACTIVE CINEMA STAGE
-   ========================================================================== */
-
-const flagshipProjects = flagshipIds.map(id => byId[id]).filter(Boolean);
-let flagshipIdx = 0;
-
-const flagshipBarLabel = document.querySelector('#flagship-bar-label');
-const flagshipViewport = document.querySelector('#flagship-viewport');
-const flagshipCaption = document.querySelector('#flagship-caption');
-const flagshipDossierLink = document.querySelector('#flagship-dossier-link');
-const flagshipKicker = document.querySelector('#flagship-kicker');
-const flagshipStatus = document.querySelector('#flagship-status');
-const flagshipTitle = document.querySelector('#flagship-title');
-const flagshipLead = document.querySelector('#flagship-lead');
-const flagshipDesc = document.querySelector('#flagship-desc');
-const flagshipAudience = document.querySelector('#flagship-audience');
-const flagshipRole = document.querySelector('#flagship-role');
-const flagshipExtras = document.querySelector('#flagship-extras');
-const flagshipLiveBtn = document.querySelector('#flagship-live-btn');
-const flagshipLiveText = document.querySelector('#flagship-live-text');
-const flagshipCaseBtn = document.querySelector('#flagship-case-btn');
-const flagshipFilmstrip = document.querySelector('#flagship-filmstrip');
-const flagshipPrevBtn = document.querySelector('#flagship-prev');
-const flagshipNextBtn = document.querySelector('#flagship-next');
-
-function renderFlagshipFilmstrip() {
-  if (!flagshipFilmstrip) return;
-  flagshipFilmstrip.innerHTML = flagshipProjects
+// Horizon 18-Build Quick-Launch Ribbon
+const horizonTrack = document.querySelector('#horizon-track');
+if (horizonTrack) {
+  const chipsHtml = projects
     .map(
       (p, idx) => `
-      <button class="filmstrip-btn${idx === flagshipIdx ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === flagshipIdx}" data-flagship-idx="${idx}">
-        <img class="filmstrip-thumb" src="assets/${p.image}" alt="" loading="lazy">
-        <span class="filmstrip-meta">
-          <span class="filmstrip-num">${pad2(idx + 1)}</span>
-          <span class="filmstrip-title">${esc(p.shortName || p.name)}</span>
+      <button class="horizon-chip" type="button" data-project="${p.id}">
+        <em>${pad2(idx + 1)}</em>
+        <span>${esc(p.name)}</span>
+      </button>`
+    )
+    .join('');
+  // Duplicate once for seamless loop when motion is enabled
+  horizonTrack.innerHTML = prefersReducedMotion.matches ? chipsHtml : chipsHtml + chipsHtml;
+}
+
+/* ==========================================================================
+   VIEW 2 · SHOWCASE (Vertical Spine Shelf + Full-Stage Cinema Preview)
+   ========================================================================== */
+
+const showcaseProjects = showcaseIds.map(id => byId[id]).filter(Boolean);
+let showcaseIdx = 0;
+
+const spineRail = document.querySelector('#spine-rail');
+const showcaseBarLabel = document.querySelector('#showcase-bar-label');
+const showcaseStatus = document.querySelector('#showcase-status');
+const showcaseViewport = document.querySelector('#showcase-viewport');
+const showcaseCaption = document.querySelector('#showcase-caption');
+const showcaseDossierLink = document.querySelector('#showcase-dossier-link');
+const showcaseKicker = document.querySelector('#showcase-kicker');
+const showcaseTitle = document.querySelector('#showcase-title');
+const showcaseLead = document.querySelector('#showcase-lead');
+const showcaseDesc = document.querySelector('#showcase-desc');
+const showcaseAudience = document.querySelector('#showcase-audience');
+const showcaseRole = document.querySelector('#showcase-role');
+const showcaseExtras = document.querySelector('#showcase-extras');
+const showcaseLiveBtn = document.querySelector('#showcase-live-btn');
+const showcaseLiveText = document.querySelector('#showcase-live-text');
+const showcaseCaseBtn = document.querySelector('#showcase-case-btn');
+const showcasePrevBtn = document.querySelector('#showcase-prev');
+const showcaseNextBtn = document.querySelector('#showcase-next');
+
+function renderSpineRail() {
+  if (!spineRail) return;
+  spineRail.innerHTML = showcaseProjects
+    .map(
+      (p, idx) => `
+      <button class="spine-item${idx === showcaseIdx ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === showcaseIdx}" data-spine-idx="${idx}">
+        <img class="spine-thumb" src="assets/${p.image}" alt="" loading="lazy">
+        <span class="spine-text">
+          <span class="spine-num-row">
+            <span>${pad2(idx + 1)}</span>
+            <span>${esc(p.type)}</span>
+          </span>
+          <span class="spine-name">${esc(p.shortName || p.name)}</span>
         </span>
       </button>`
     )
     .join('');
 
-  flagshipFilmstrip.querySelectorAll('.filmstrip-btn').forEach(btn => {
-    btn.addEventListener('click', () => setFlagshipSlide(Number(btn.dataset.flagshipIdx)));
+  spineRail.querySelectorAll('.spine-item').forEach(btn => {
+    btn.addEventListener('click', () => setShowcaseSlide(Number(btn.dataset.spineIdx)));
   });
 }
 
-function setFlagshipSlide(index) {
+function setShowcaseSlide(index) {
   pauseStageVideo();
-  flagshipIdx = (index + flagshipProjects.length) % flagshipProjects.length;
-  const p = flagshipProjects[flagshipIdx];
+  showcaseIdx = (index + showcaseProjects.length) % showcaseProjects.length;
+  const p = showcaseProjects[showcaseIdx];
   if (!p) return;
 
-  if (flagshipBarLabel) {
-    flagshipBarLabel.textContent = p.video
-      ? `${pad2(flagshipIdx + 1)} / ${pad2(flagshipProjects.length)} · CREW OPERATIONS · 0:23 CAPTIONED`
-      : `${pad2(flagshipIdx + 1)} / ${pad2(flagshipProjects.length)} · ${p.type.toUpperCase()}`;
+  if (showcaseBarLabel) {
+    showcaseBarLabel.textContent = p.video
+      ? `${pad2(showcaseIdx + 1)} / ${pad2(showcaseProjects.length)} · CREW OPERATIONS · 0:23 CAPTIONED`
+      : `${pad2(showcaseIdx + 1)} / ${pad2(showcaseProjects.length)} · ${p.type.toUpperCase()}`;
   }
+  if (showcaseStatus) showcaseStatus.textContent = p.status;
 
-  if (flagshipViewport) {
+  if (showcaseViewport) {
     if (p.video) {
-      flagshipViewport.innerHTML = `
-        <button class="flagship-poster-btn" id="inline-play-field-crew" type="button" data-crop="center" aria-label="Play 23-second detasseling app opening overview video">
+      showcaseViewport.innerHTML = `
+        <button class="cinema-poster-btn" id="inline-play-field-crew" type="button" data-crop="center" aria-label="Play 23-second detasseling app opening overview video">
           <img src="assets/${p.image}" width="1440" height="810" alt="${esc(p.caption)}">
           <span class="cinema-play-pill" aria-hidden="true">
             <svg viewBox="0 0 20 20"><path d="m6 4 10 6-10 6Z"/></svg>
@@ -756,247 +751,262 @@ function setFlagshipSlide(index) {
           </span>
         </button>`;
       document.querySelector('#inline-play-field-crew')?.addEventListener('click', () => {
-        flagshipViewport.innerHTML = `
-          <video class="flagship-inline-video" controls autoplay playsinline preload="metadata" poster="assets/${p.image}" aria-label="Detasseling app narrated opening overview">
+        showcaseViewport.innerHTML = `
+          <video class="cinema-inline-video" controls autoplay playsinline preload="metadata" poster="assets/${p.image}" aria-label="Detasseling app narrated opening overview">
             <source src="assets/${p.video}" type="video/mp4">
             <track kind="captions" src="assets/field-crew-opening.vtt" srclang="en" label="English" default>
             Your browser does not support this video. <a href="assets/${p.video}">Download the demonstration</a>.
           </video>`;
-        flagshipViewport.querySelector('video')?.focus({ preventScroll: true });
+        showcaseViewport.querySelector('video')?.focus({ preventScroll: true });
       });
     } else {
-      flagshipViewport.innerHTML = `
-        <button class="flagship-poster-btn" type="button" data-project="${p.id}" data-crop="${p.cropCenter ? 'center' : 'top'}" aria-label="Open ${esc(p.name)} full case study">
+      showcaseViewport.innerHTML = `
+        <button class="cinema-poster-btn" type="button" data-project="${p.id}" data-crop="${p.cropCenter ? 'center' : 'top'}" aria-label="Open ${esc(p.name)} case study">
           <img src="assets/${p.image}" alt="${esc(p.caption || p.name)}">
         </button>`;
     }
   }
 
-  if (flagshipCaption) flagshipCaption.textContent = p.caption || p.summary;
-  if (flagshipDossierLink) flagshipDossierLink.dataset.project = p.id;
-  if (flagshipKicker) flagshipKicker.textContent = `${pad2(flagshipIdx + 1)} · ${categoryLabels[p.category].toUpperCase()} · ${p.type.toUpperCase()}`;
-  if (flagshipStatus) flagshipStatus.textContent = p.status;
-  if (flagshipTitle) flagshipTitle.textContent = p.name;
-  if (flagshipLead) flagshipLead.textContent = p.intro;
-  if (flagshipDesc) flagshipDesc.textContent = p.build;
-  if (flagshipAudience) flagshipAudience.textContent = p.audience;
-  if (flagshipRole) flagshipRole.textContent = p.role;
+  if (showcaseCaption) showcaseCaption.textContent = p.caption || p.summary;
+  if (showcaseDossierLink) showcaseDossierLink.dataset.project = p.id;
+  if (showcaseKicker) showcaseKicker.textContent = `${categoryLabels[p.category].toUpperCase()} · ${p.type.toUpperCase()}`;
+  if (showcaseTitle) showcaseTitle.textContent = p.name;
+  if (showcaseLead) showcaseLead.textContent = p.intro;
+  if (showcaseDesc) showcaseDesc.textContent = p.build;
+  if (showcaseAudience) showcaseAudience.textContent = p.audience;
+  if (showcaseRole) showcaseRole.textContent = p.role;
 
-  if (flagshipExtras) {
+  if (showcaseExtras) {
     const extraLinks = [];
     if (p.fullImage) extraLinks.push(['Open full screenshot', `assets/${p.image}`]);
     if (p.examples) extraLinks.push(...p.examples);
     if (extraLinks.length) {
-      flagshipExtras.hidden = false;
-      flagshipExtras.innerHTML = extraLinks
+      showcaseExtras.hidden = false;
+      showcaseExtras.innerHTML = extraLinks
         .map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`)
         .join('');
     } else {
-      flagshipExtras.hidden = true;
-      flagshipExtras.innerHTML = '';
+      showcaseExtras.hidden = true;
+      showcaseExtras.innerHTML = '';
     }
   }
 
-  if (flagshipLiveBtn && p.url) {
-    flagshipLiveBtn.href = p.url;
-    if (flagshipLiveText) flagshipLiveText.textContent = p.linkLabel || 'Open live site';
+  if (showcaseLiveBtn && p.url) {
+    showcaseLiveBtn.href = p.url;
+    if (showcaseLiveText) showcaseLiveText.textContent = p.linkLabel || 'Open live site';
   }
-  if (flagshipCaseBtn) flagshipCaseBtn.dataset.project = p.id;
+  if (showcaseCaseBtn) showcaseCaseBtn.dataset.project = p.id;
 
-  flagshipFilmstrip?.querySelectorAll('.filmstrip-btn').forEach((btn, idx) => {
-    const active = idx === flagshipIdx;
+  spineRail?.querySelectorAll('.spine-item').forEach((btn, idx) => {
+    const active = idx === showcaseIdx;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
   });
 }
 
-flagshipPrevBtn?.addEventListener('click', () => setFlagshipSlide(flagshipIdx - 1));
-flagshipNextBtn?.addEventListener('click', () => setFlagshipSlide(flagshipIdx + 1));
+showcasePrevBtn?.addEventListener('click', () => setShowcaseSlide(showcaseIdx - 1));
+showcaseNextBtn?.addEventListener('click', () => setShowcaseSlide(showcaseIdx + 1));
 
-renderFlagshipFilmstrip();
-setFlagshipSlide(0);
+renderSpineRail();
+setShowcaseSlide(0);
 
 /* ==========================================================================
-   ROOM 02 · ACT II: CLASSROOM & WORLDS SUB-FILTER
+   VIEW 3 · CLASSROOM & WORLDS (Dual-Plate Switcher + Sub-Filter)
    ========================================================================== */
 
-const cwBtns = [...document.querySelectorAll('[data-cw-filter]')];
-const cwWorlds = document.querySelector('#cw-worlds');
-const cwClassroom = document.querySelector('#cw-classroom');
+const cwFilterBtns = [...document.querySelectorAll('[data-cw-filter]')];
+const worldsDuo = document.querySelector('#worlds-duo');
+const playWall = document.querySelector('#play-wall');
 
-cwBtns.forEach(btn => {
+cwFilterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     const mode = btn.dataset.cwFilter;
-    cwBtns.forEach(b => {
-      const active = b === btn;
+    cwFilterBtns.forEach(b => {
+      const active = b.dataset.cwFilter === mode;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
-    if (cwWorlds) cwWorlds.hidden = mode === 'classroom';
-    if (cwClassroom) cwClassroom.hidden = mode === 'worlds';
+    if (worldsDuo) worldsDuo.hidden = mode === 'classroom';
+    if (playWall) playWall.hidden = mode === 'worlds';
+  });
+});
+
+document.querySelectorAll('.plate-toggle-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const target = btn.dataset.plateTarget;
+    const img = document.querySelector(`#plate-img-${target}`);
+    const wrap = document.querySelector(`[data-plate-card="${target}"]`);
+    if (img) {
+      img.src = btn.dataset.src;
+      img.alt = btn.dataset.alt || '';
+    }
+    if (wrap) {
+      wrap.classList.toggle('parchment-bg', btn.dataset.mode === 'parchment');
+    }
+    btn.closest('.plate-toggle')?.querySelectorAll('.plate-toggle-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+    });
   });
 });
 
 /* ==========================================================================
-   ROOM 03 · ACT III: ALL 18 DIRECTORY (Index Default + Grid + Hover Preview)
+   VIEW 4 · ALL 18 DIRECTORY (Two-Pane Sticky Live Contact Sheet + Visual Wall)
    ========================================================================== */
 
-const archive = document.querySelector('#archive');
-const search = document.querySelector('#project-search');
-const clearSearchBtn = document.querySelector('#clear-search-input');
-const filters = [...document.querySelectorAll('.filter')];
-const viewButtons = [...document.querySelectorAll('.view-btn')];
-const countEl = document.querySelector('#result-count');
-const emptyState = document.querySelector('#empty-state');
+const archiveEl = document.querySelector('#archive');
+const contactSheetLayout = document.querySelector('#contact-sheet-layout');
+const filterBtns = [...document.querySelectorAll('.filter-btn')];
+const searchInput = document.querySelector('#project-search');
+const countLabel = document.querySelector('#collection-count');
+const layoutBtns = [...document.querySelectorAll('.view-btn')];
 
-const hoverPreview = document.querySelector('#index-hover-preview');
-const hoverPreviewImg = document.querySelector('#index-preview-img');
-const hoverPreviewCap = document.querySelector('#index-preview-cap');
+const pedestalNum = document.querySelector('#pedestal-num');
+const pedestalStatus = document.querySelector('#pedestal-status');
+const pedestalFrame = document.querySelector('#pedestal-frame');
+const pedestalImg = document.querySelector('#pedestal-img');
+const pedestalMeta = document.querySelector('#pedestal-meta');
+const pedestalTitle = document.querySelector('#pedestal-title');
+const pedestalSummary = document.querySelector('#pedestal-summary');
+const pedestalAudience = document.querySelector('#pedestal-audience');
+const pedestalLiveBtn = document.querySelector('#pedestal-live-btn');
+const pedestalLiveLabel = document.querySelector('#pedestal-live-label');
+const pedestalCaseBtn = document.querySelector('#pedestal-case-btn');
 
-let currentFilter = 'all';
-let currentView = 'index';
+let activeFilter = 'all';
+let activeQuery = '';
+let activeLayout = 'directory';
+let activePedestalId = projects[0].id;
 
-function hideHoverPreview() {
-  hoverPreview?.classList.remove('visible');
+function updatePedestal(projectId) {
+  const p = byId[projectId];
+  if (!p) return;
+  activePedestalId = projectId;
+  const globalIdx = projects.findIndex(item => item.id === projectId) + 1;
+
+  if (pedestalNum) pedestalNum.textContent = `${pad2(globalIdx)} / ${projects.length}`;
+  if (pedestalStatus) pedestalStatus.textContent = p.status;
+  if (pedestalFrame) {
+    pedestalFrame.dataset.project = p.id;
+    pedestalFrame.dataset.crop = p.cropCenter ? 'center' : 'top';
+    pedestalFrame.dataset.fit = p.fitContain ? 'contain' : 'cover';
+    pedestalFrame.setAttribute('aria-label', `Open ${p.name} case study`);
+  }
+  if (pedestalImg) {
+    pedestalImg.src = `assets/${p.image}`;
+    pedestalImg.alt = p.caption || p.name;
+  }
+  if (pedestalMeta) pedestalMeta.textContent = `${categoryLabels[p.category].toUpperCase()} · ${p.type.toUpperCase()}`;
+  if (pedestalTitle) pedestalTitle.textContent = p.name;
+  if (pedestalSummary) pedestalSummary.textContent = p.summary;
+  if (pedestalAudience) pedestalAudience.textContent = `Designed for: ${p.audience}`;
+  if (pedestalLiveBtn && p.url) {
+    pedestalLiveBtn.href = p.url;
+    const isGh = p.url.includes('github.com/');
+    if (pedestalLiveLabel) pedestalLiveLabel.textContent = p.linkLabel || (isGh ? 'View on GitHub' : 'Open live site');
+  }
+  if (pedestalCaseBtn) pedestalCaseBtn.dataset.project = p.id;
+
+  archiveEl?.querySelectorAll('.dir-row').forEach(row => {
+    row.classList.toggle('is-selected', row.dataset.rowId === projectId);
+  });
 }
 
-function updateFilterCounts() {
-  const totals = {
-    all: projects.length,
-    business: projects.filter(p => p.category === 'business').length,
-    learning: projects.filter(p => p.category === 'learning').length,
-    worlds: projects.filter(p => p.category === 'worlds').length
-  };
-  document.querySelectorAll('[data-count-for]').forEach(el => {
-    const key = el.dataset.countFor;
-    if (key in totals) el.textContent = String(totals[key]);
+function getFilteredProjects() {
+  const q = activeQuery.trim().toLowerCase();
+  return projects.filter(p => {
+    if (activeFilter !== 'all' && p.category !== activeFilter) return false;
+    if (!q) return true;
+    const haystack = [p.name, p.type, p.status, p.summary, p.audience, categoryLabels[p.category]].join(' ').toLowerCase();
+    return haystack.includes(q);
   });
 }
 
 function renderArchive() {
-  hideHoverPreview();
-  const rawQuery = search.value.trim();
-  const query = rawQuery.toLowerCase();
-  if (clearSearchBtn) clearSearchBtn.hidden = rawQuery.length === 0;
+  if (!archiveEl) return;
+  const list = getFilteredProjects();
+  if (countLabel) {
+    countLabel.textContent = `${list.length} of ${projects.length} builds`;
+  }
 
-  const selected = projects.filter(p => {
-    const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
-    if (!matchesCategory) return false;
-    if (!query) return true;
-    return [p.name, p.summary, p.type, p.audience, p.status, categoryLabels[p.category]]
-      .join(' ')
-      .toLowerCase()
-      .includes(query);
-  });
+  contactSheetLayout?.classList.toggle('is-wall', activeLayout === 'wall');
+  archiveEl.className = `archive ${activeLayout === 'wall' ? 'view-wall' : 'view-directory'}`;
 
-  archive.className = `archive view-${currentView}`;
+  if (!list.length) {
+    archiveEl.innerHTML = `<div class="empty-state">No builds match “${esc(activeQuery)}”. Clear the search to see all 18 projects.</div>`;
+    return;
+  }
 
-  if (currentView === 'gallery') {
-    archive.innerHTML = selected
+  if (!list.some(p => p.id === activePedestalId)) {
+    activePedestalId = list[0].id;
+  }
+
+  if (activeLayout === 'wall') {
+    archiveEl.innerHTML = list
       .map(p => {
-        const globalIdx = projects.findIndex(item => item.id === p.id) + 1;
-        const thumbClasses = ['gallery-thumb', p.cropCenter ? 'crop-center' : '', p.fitContain ? 'fit-contain' : '']
-          .filter(Boolean)
-          .join(' ');
-        const isGitHub = p.url && p.url.includes('github.com/');
-        const extLabel = isGitHub ? 'GitHub' : 'Open site';
-        const liveLink = p.url
-          ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} for ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
-          : '';
+        const isGh = p.url && p.url.includes('github.com/');
+        const pillText = isGh ? 'GitHub ↗' : 'Open ↗';
         return `
-          <article class="gallery-card">
-            <button class="${thumbClasses}" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study">
-              <img src="assets/${p.image}" alt="" loading="lazy">
-              <span class="gallery-num" aria-hidden="true">${pad2(globalIdx)}</span>
+          <article class="grid-card">
+            <button class="grid-art-btn${p.fitContain ? ' parchment' : ''}" type="button" data-project="${p.id}" aria-label="Open ${esc(p.name)} case study">
+              <img src="assets/${p.image}" alt="${esc(p.caption || p.name)}" loading="lazy">
             </button>
-            <div class="gallery-body">
-              <div class="gallery-meta">
-                <span>${esc(p.type)}</span>
-                <span class="gallery-status">${esc(p.status)}</span>
-              </div>
-              <button class="gallery-title-btn" type="button" data-project="${p.id}">
-                <strong>${esc(p.name)}</strong>
-              </button>
+            <div class="grid-body">
+              <span class="world-kicker">${esc(p.type)}</span>
+              <h3>${esc(p.name)}</h3>
               <p>${esc(p.summary)}</p>
-              <div class="gallery-foot">
-                <button class="gallery-study-btn" type="button" data-project="${p.id}">Case study +</button>
-                ${liveLink}
+              <div class="grid-actions">
+                ${p.url ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener">${pillText}</a>` : ''}
+                <button class="card-details-link" type="button" data-project="${p.id}">Case study +</button>
               </div>
             </div>
           </article>`;
       })
       .join('');
-  } else {
-    archive.innerHTML = selected
-      .map(p => {
-        const globalIdx = projects.findIndex(item => item.id === p.id) + 1;
-        const thumbClass = p.fitContain ? 'archive-thumb fit-contain' : 'archive-thumb';
-        const isGitHub = p.url && p.url.includes('github.com/');
-        const extLabel = isGitHub ? 'GitHub' : 'Open';
-        const liveLink = p.url
-          ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${extLabel} ${esc(p.name)}">${extLabel} <span aria-hidden="true">↗</span></a>`
-          : '';
-        return `
-          <article class="archive-row" data-preview-id="${p.id}">
-            <span class="archive-idx" aria-hidden="true">${pad2(globalIdx)}</span>
-            <button class="archive-row-main" type="button" data-project="${p.id}" aria-label="View ${esc(p.name)} case study">
-              <img class="${thumbClass}" src="assets/${p.image}" alt="" loading="lazy">
-              <span class="archive-name">
-                <strong>${esc(p.name)}</strong>
-                <small>${esc(p.type)}</small>
-              </span>
-              <span class="archive-desc">${esc(p.summary)}</span>
-              <span class="archive-type">${esc(p.status)}</span>
-            </button>
-            <span class="archive-actions">
-              ${liveLink}
-              <button class="archive-plus" type="button" data-project="${p.id}" aria-label="Read ${esc(p.name)} case study">+</button>
-            </span>
-          </article>`;
-      })
-      .join('');
+    return;
   }
 
-  countEl.textContent = `${selected.length} of ${projects.length} builds${rawQuery ? ` matching “${rawQuery}”` : ''}`;
-  emptyState.hidden = selected.length > 0;
-}
+  archiveEl.innerHTML = list
+    .map(p => {
+      const num = pad2(projects.findIndex(item => item.id === p.id) + 1);
+      const isGh = p.url && p.url.includes('github.com/');
+      const pillText = isGh ? 'GitHub ↗' : 'Open ↗';
+      const selected = p.id === activePedestalId ? ' is-selected' : '';
+      return `
+        <div class="dir-row${selected}" data-row-id="${p.id}">
+          <span class="dir-num">${num}</span>
+          <button class="dir-main" type="button" data-project="${p.id}" aria-label="Open ${esc(p.name)} case study">
+            <img class="dir-thumb${p.fitContain ? ' parchment' : ''}" src="assets/${p.image}" alt="" loading="lazy">
+            <span class="dir-text">
+              <span class="dir-title-line">
+                <span class="dir-title">${esc(p.name)}</span>
+                <span class="dir-type">${esc(p.type)}</span>
+              </span>
+              <span class="dir-summary">${esc(p.summary)}</span>
+            </span>
+          </button>
+          <div class="dir-actions">
+            ${p.url ? `<a class="live-pill" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.linkLabel || p.name)}">${pillText}</a>` : ''}
+            <button class="dir-plus" type="button" data-project="${p.id}" aria-label="Read ${esc(p.name)} case study">+</button>
+          </div>
+        </div>`;
+    })
+    .join('');
 
-if (hoverPreview && isFinePointer.matches && !prefersReducedMotion.matches) {
-  archive.addEventListener('pointermove', event => {
-    if (currentView !== 'index' || currentRoom !== 'all') {
-      hideHoverPreview();
-      return;
-    }
-    const row = event.target.closest('.archive-row[data-preview-id]');
-    if (!row) {
-      hideHoverPreview();
-      return;
-    }
-    const project = byId[row.dataset.previewId];
-    if (!project || !project.image) return;
-
-    const src = `assets/${project.image}`;
-    if (!hoverPreviewImg.src.endsWith(src)) hoverPreviewImg.src = src;
-    hoverPreviewCap.textContent = `${project.name} · ${project.status}`;
-    hoverPreview.classList.toggle('fit-contain', Boolean(project.fitContain));
-
-    const pad = 22;
-    const x = Math.min(window.innerWidth - 300, event.clientX + 24);
-    const y = Math.min(window.innerHeight - 280, Math.max(80, event.clientY - 90));
-    hoverPreview.style.left = `${x}px`;
-    hoverPreview.style.top = `${y}px`;
-    hoverPreview.classList.add('visible');
+  archiveEl.querySelectorAll('.dir-row').forEach(row => {
+    const id = row.dataset.rowId;
+    row.addEventListener('mouseenter', () => updatePedestal(id));
+    row.addEventListener('focusin', () => updatePedestal(id));
   });
 
-  archive.addEventListener('pointerleave', hideHoverPreview);
-  window.addEventListener('scroll', hideHoverPreview, { passive: true });
+  updatePedestal(activePedestalId);
 }
 
-filters.forEach(button => {
-  button.addEventListener('click', () => {
-    currentFilter = button.dataset.filter;
-    filters.forEach(b => {
-      const active = b === button;
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    filterBtns.forEach(b => {
+      const active = b.dataset.filter === activeFilter;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
@@ -1004,11 +1014,16 @@ filters.forEach(button => {
   });
 });
 
-viewButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    currentView = button.dataset.view;
-    viewButtons.forEach(b => {
-      const active = b === button;
+searchInput?.addEventListener('input', () => {
+  activeQuery = searchInput.value;
+  renderArchive();
+});
+
+layoutBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeLayout = btn.dataset.layout;
+    layoutBtns.forEach(b => {
+      const active = b.dataset.layout === activeLayout;
       b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', String(active));
     });
@@ -1016,286 +1031,432 @@ viewButtons.forEach(button => {
   });
 });
 
-search.addEventListener('input', renderArchive);
-
-clearSearchBtn?.addEventListener('click', () => {
-  search.value = '';
-  renderArchive();
-  search.focus();
-});
-
-document.querySelector('#reset-search').addEventListener('click', () => {
-  currentFilter = 'all';
-  search.value = '';
-  filters.forEach(b => {
-    const isAll = b.dataset.filter === 'all';
-    b.classList.toggle('active', isAll);
-    b.setAttribute('aria-pressed', String(isAll));
-  });
-  renderArchive();
-  search.focus();
-});
+renderArchive();
 
 /* ==========================================================================
-   CASE-STUDY DOSSIER MODAL (Works from Any Room + Deep-Link Preserved)
+   SMOKED OBSIDIAN CASE-STUDY MODAL
    ========================================================================== */
 
 const dialog = document.querySelector('#project-dialog');
 const dialogContent = document.querySelector('#dialog-content');
-const dialogPosition = document.querySelector('#dialog-position');
-const dialogPrevBtn = document.querySelector('#dialog-prev');
-const dialogNextBtn = document.querySelector('#dialog-next');
-const dialogCloseBtn = document.querySelector('#dialog-close');
+const dialogPos = document.querySelector('#dialog-position');
+const dialogPrev = document.querySelector('#dialog-prev');
+const dialogNext = document.querySelector('#dialog-next');
+const dialogClose = document.querySelector('#dialog-close');
 
-let currentDialogIndex = 0;
-let returnFocus = null;
-let priorHash = '#cover';
+let activeModalIdx = 0;
+let lastFocusEl = null;
 
-function projectMarkup(p) {
-  let media = '';
-  if (p.video) {
-    media = `
+function projectMarkup(project) {
+  const media = project.video
+    ? `
       <figure class="dialog-media">
-        <video controls playsinline preload="none" poster="assets/${p.image}" aria-label="Detasseling app narrated opening overview">
-          <source src="assets/${p.video}" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="assets/${project.image}" aria-label="${esc(project.name)} demonstration video">
+          <source src="assets/${project.video}" type="video/mp4">
           <track kind="captions" src="assets/field-crew-opening.vtt" srclang="en" label="English" default>
-          Your browser does not support this video. <a href="assets/${p.video}">Download the demonstration</a>.
+          Your browser does not support this video. <a href="assets/${project.video}">Download the demonstration</a>.
         </video>
-        <figcaption><span>${esc(p.caption)}</span></figcaption>
-      </figure>`;
-  } else if (p.image) {
-    const mediaClasses = ['dialog-media', p.fitContain ? 'fit-contain' : ''].filter(Boolean).join(' ');
-    media = `
-      <figure class="${mediaClasses}">
-        <img src="assets/${p.image}" alt="${esc(p.caption || `${p.name} project visual`)}" width="1200" height="750">
+        <figcaption><span>${esc(project.caption || '')}</span></figcaption>
+      </figure>`
+    : `
+      <figure class="dialog-media${project.fitContain ? ' fit-contain' : ''}">
+        <img src="assets/${project.image}" alt="${esc(project.caption || project.name)}">
         <figcaption>
-          <span>${esc(p.caption || 'Project visual')}</span>
-          ${p.fullImage ? `<a class="media-full-link" href="assets/${p.image}" target="_blank" rel="noopener">Open full screenshot ↗</a>` : ''}
+          <span>${esc(project.caption || '')}</span>
+          ${project.fullImage ? `<a class="media-full-link" href="assets/${project.image}" target="_blank" rel="noopener">Open full screenshot ↗</a>` : ''}
         </figcaption>
       </figure>`;
-  }
 
-  const secondaryPlate = p.secondaryImage
+  const secondary = project.secondaryImage
     ? `
       <figure class="dialog-secondary-plate">
-        <img src="assets/${p.secondaryImage}" alt="${esc(p.secondaryCaption || p.name)}" loading="lazy">
-        <figcaption><span>${esc(p.secondaryCaption || '')}</span></figcaption>
+        <img src="assets/${project.secondaryImage}" alt="${esc(project.secondaryCaption || '')}" loading="lazy">
+        <figcaption><span>${esc(project.secondaryCaption || '')}</span></figcaption>
       </figure>`
     : '';
 
-  const exampleLinks = p.examples
+  const examples = project.examples && project.examples.length
     ? `
       <div class="case-example-links">
-        <span class="case-example-label">Also explore:</span>
-        ${p.examples
-          .map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`)
-          .join('')}
+        <span class="case-example-label">Related links:</span>
+        ${project.examples.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}
       </div>`
     : '';
 
   return `
-    <div class="dialog-main">
-      <div class="dialog-heading">
-        <div>
-          <p class="folio-label">${esc(categoryLabels[p.category])} · ${esc(p.type)}</p>
-          <h2 id="dialog-title">${esc(p.name)}</h2>
-        </div>
-        <span class="project-status">${esc(p.status)}</span>
+    <div class="dialog-heading">
+      <div>
+        <p class="kicker"><strong>${esc(categoryLabels[project.category])}</strong> · ${esc(project.type)}</p>
+        <h2 id="dialog-title">${esc(project.name)}</h2>
       </div>
+      <span class="status-badge">${esc(project.status)}</span>
+    </div>
 
-      <p class="dialog-intro">${esc(p.intro)}</p>
+    <p class="dialog-intro">${esc(project.intro)}</p>
 
-      <dl class="dialog-specs">
-        <div class="dialog-spec"><dt>Designed for</dt><dd>${esc(p.audience)}</dd></div>
-        <div class="dialog-spec"><dt>Format</dt><dd>${esc(p.type)}</dd></div>
-        <div class="dialog-spec"><dt>Current status</dt><dd>${esc(p.status)}</dd></div>
-      </dl>
+    <dl class="dialog-specs">
+      <div class="dialog-spec"><dt>Designed for</dt><dd>${esc(project.audience)}</dd></div>
+      <div class="dialog-spec"><dt>Format</dt><dd>${esc(project.type)}</dd></div>
+      <div class="dialog-spec"><dt>Current status</dt><dd>${esc(project.status)}</dd></div>
+    </dl>
 
-      ${media}
-      ${secondaryPlate}
+    ${media}
 
-      <div class="case-text-grid">
-        <div class="case-text"><h3>The starting point</h3><p>${esc(p.problem)}</p></div>
-        <div class="case-text"><h3>What I built</h3><p>${esc(p.build)}</p></div>
+    <div class="case-text-grid">
+      <div class="case-text">
+        <h3>The real problem</h3>
+        <p>${esc(project.problem)}</p>
       </div>
-
-      <div class="case-result"><h3>What this makes possible</h3><p>${esc(p.result)}</p></div>
-
-      <p class="case-role"><strong>My contribution:</strong> ${esc(p.role)}</p>
-
-      ${exampleLinks}
-
-      <div class="case-actions">
-        ${
-          p.url
-            ? `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open project')} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg></a>`
-            : ''
-        }
-        <button type="button" class="btn btn-outline" data-copy-project="${p.id}">Copy case-study link</button>
+      <div class="case-text">
+        <h3>What I built</h3>
+        <p>${esc(project.build)}</p>
       </div>
+    </div>
 
-      ${p.note ? `<p class="case-note">${esc(p.note)}</p>` : ''}
-      <p class="copy-status" role="status" id="case-copy-status"></p>
-    </div>`;
+    <div class="case-result">
+      <h3>What it unlocks</h3>
+      <p>${esc(project.result)}</p>
+    </div>
+
+    <p class="case-role"><strong>My role:</strong> ${esc(project.role)}</p>
+
+    ${secondary}
+    ${examples}
+
+    <div class="case-actions">
+      ${project.url ? `
+        <a class="btn btn-primary" href="${esc(project.url)}" target="_blank" rel="noopener">
+          <span>${esc(project.linkLabel || 'Open live project')}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+        </a>
+      ` : ''}
+      <button class="btn btn-outline" type="button" id="dialog-copy-project-link">Copy project link</button>
+    </div>
+
+    ${project.note ? `<p class="case-note">${esc(project.note)}</p>` : ''}
+  `;
 }
 
-function openProject(id, trigger, fromHash = false, replaceHistory = false) {
-  const idx = projects.findIndex(item => item.id === id);
-  if (idx === -1) return;
-  const p = projects[idx];
+function openProject(projectId, updateHash = true) {
+  const idx = projects.findIndex(p => p.id === projectId);
+  if (idx === -1 || !dialog) return;
 
-  hideHoverPreview();
   pauseStageVideo();
-  const oldVideo = dialog.querySelector('video');
-  if (oldVideo) oldVideo.pause();
+  if (!dialog.open) lastFocusEl = document.activeElement;
+  activeModalIdx = idx;
+  const project = projects[idx];
 
-  if (trigger) returnFocus = trigger;
+  if (dialogPos) dialogPos.textContent = `${pad2(idx + 1)} / ${projects.length}`;
+  if (dialogContent) dialogContent.innerHTML = projectMarkup(project);
+
+  document.querySelector('#dialog-copy-project-link')?.addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    const shareUrl = `${location.origin}${location.pathname}#project/${project.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      btn.textContent = 'Link copied ✓';
+    } catch {
+      btn.textContent = shareUrl;
+    }
+    window.setTimeout(() => { btn.textContent = 'Copy project link'; }, 2200);
+  });
+
   if (!dialog.open) {
-    priorHash = location.hash.startsWith('#project/') ? `#${currentRoom}` : location.hash || `#${currentRoom}`;
+    dialog.showModal();
+    document.body.classList.add('dialog-open');
   }
-
-  currentDialogIndex = idx;
-  if (dialogPosition) dialogPosition.textContent = `${pad2(idx + 1)} / ${pad2(projects.length)}`;
-
-  dialogContent.innerHTML = projectMarkup(p);
-  if (!dialog.open) dialog.showModal();
-  document.body.classList.add('dialog-open');
   dialog.scrollTop = 0;
 
-  if (!fromHash) {
-    const targetHash = `#project/${id}`;
-    if (replaceHistory) history.replaceState(null, '', targetHash);
-    else history.pushState(null, '', targetHash);
+  if (updateHash) {
+    const hash = `#project/${project.id}`;
+    if (location.hash !== hash) history.pushState(null, '', hash);
   }
-
-  dialogCloseBtn.focus({ preventScroll: true });
 }
 
-function stepDialog(delta) {
-  const nextIndex = (currentDialogIndex + delta + projects.length) % projects.length;
-  openProject(projects[nextIndex].id, null, false, true);
-}
-
-function closeProject(updateUrl = true) {
-  const video = dialog.querySelector('video');
-  if (video) video.pause();
-  if (dialog.open) dialog.close();
+function closeProjectDialog() {
+  if (!dialog?.open) return;
+  const vid = dialog.querySelector('video');
+  if (vid && !vid.paused) vid.pause();
+  dialog.close();
   document.body.classList.remove('dialog-open');
-  if (updateUrl && location.hash.startsWith('#project/')) {
-    history.replaceState(null, '', priorHash);
+  if (location.hash.startsWith('#project/')) {
+    history.replaceState(null, '', `#${currentView}`);
   }
-  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  if (lastFocusEl && typeof lastFocusEl.focus === 'function') {
+    lastFocusEl.focus({ preventScroll: true });
+  }
 }
 
-async function copyText(value, statusEl) {
-  if (!statusEl) return;
-  try {
-    await navigator.clipboard.writeText(value);
-    statusEl.textContent = 'Link copied to clipboard.';
-  } catch {
-    statusEl.textContent = `Copy this link: ${value}`;
+dialogClose?.addEventListener('click', closeProjectDialog);
+dialogPrev?.addEventListener('click', () => openProject(projects[(activeModalIdx - 1 + projects.length) % projects.length].id));
+dialogNext?.addEventListener('click', () => openProject(projects[(activeModalIdx + 1) % projects.length].id));
+
+dialog?.addEventListener('click', e => {
+  if (e.target === dialog) closeProjectDialog();
+});
+
+dialog?.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  const vid = dialog.querySelector('video');
+  if (vid && !vid.paused) vid.pause();
+  if (location.hash.startsWith('#project/')) {
+    history.replaceState(null, '', `#${currentView}`);
   }
-}
+});
+
+// Delegated project case-study trigger across the entire page
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-project]');
+  if (!trigger) return;
+  if (e.target.closest('a[href]')) return;
+  const id = trigger.dataset.project;
+  if (id && byId[id]) {
+    e.preventDefault();
+    openProject(id);
+  }
+});
 
 /* ==========================================================================
-   Global Event Wiring & URL Hash Sync
+   ⌘K QUICK JUMP COMMAND PALETTE
    ========================================================================== */
 
-document.addEventListener('click', event => {
-  const projectTrigger = event.target.closest('[data-project]');
-  if (projectTrigger) {
-    openProject(projectTrigger.dataset.project, projectTrigger);
+const cmdDialog = document.querySelector('#cmd-dialog');
+const cmdInput = document.querySelector('#cmd-input');
+const cmdResults = document.querySelector('#cmd-results');
+const cmdTrigger = document.querySelector('#cmd-trigger');
+const mastheadJumpBtn = document.querySelector('#masthead-jump-btn');
+const cmdCloseBtn = document.querySelector('#cmd-close');
+
+let cmdItems = [];
+let cmdActiveIdx = 0;
+
+function renderCmdResults(query = '') {
+  if (!cmdResults) return;
+  const q = query.trim().toLowerCase();
+
+  const matchedViews = viewOrder.filter(
+    v => !q || v.label.toLowerCase().includes(q) || v.sub.toLowerCase().includes(q)
+  );
+  const matchedProjects = projects.filter(p => {
+    if (!q) return true;
+    const text = [p.name, p.type, p.status, p.summary, p.audience, categoryLabels[p.category]].join(' ').toLowerCase();
+    return text.includes(q);
+  });
+
+  cmdItems = [
+    ...matchedProjects.map(p => ({ kind: 'project', id: p.id, title: p.name, sub: p.summary, tag: p.type })),
+    ...matchedViews.map(v => ({ kind: 'view', id: v.key, title: v.label, sub: v.sub, tag: 'Section' }))
+  ];
+  cmdActiveIdx = 0;
+
+  if (!cmdItems.length) {
+    cmdResults.innerHTML = `<div class="empty-state" style="border:0;padding:28px;">No matching builds or sections for “${esc(query)}”.</div>`;
     return;
   }
 
-  const copyTrigger = event.target.closest('[data-copy-project]');
-  if (copyTrigger) {
-    copyText(
-      `${location.origin}${location.pathname}#project/${copyTrigger.dataset.copyProject}`,
-      document.querySelector('#case-copy-status')
-    );
+  let idx = 0;
+  let html = '';
+
+  if (matchedProjects.length) {
+    html += `<div class="cmd-group-label">Builds (${matchedProjects.length})</div>`;
+    html += matchedProjects
+      .map(p => {
+        const i = idx++;
+        return `
+          <button class="cmd-item${i === 0 ? ' is-active' : ''}" type="button" role="option" data-cmd-idx="${i}">
+            <span class="cmd-item-left">
+              <span>
+                <span class="cmd-item-title">${esc(p.name)}</span>
+                <span class="cmd-item-sub" style="display:block;">${esc(p.summary)}</span>
+              </span>
+            </span>
+            <span class="cmd-item-tag">${esc(p.type)}</span>
+          </button>`;
+      })
+      .join('');
+  }
+
+  if (matchedViews.length) {
+    html += `<div class="cmd-group-label">Sections</div>`;
+    html += matchedViews
+      .map(v => {
+        const i = idx++;
+        return `
+          <button class="cmd-item${i === 0 ? ' is-active' : ''}" type="button" role="option" data-cmd-idx="${i}">
+            <span class="cmd-item-left">
+              <span>
+                <span class="cmd-item-title">${esc(v.label)}</span>
+                <span class="cmd-item-sub" style="display:block;">${esc(v.sub)}</span>
+              </span>
+            </span>
+            <span class="cmd-item-tag">Section</span>
+          </button>`;
+      })
+      .join('');
+  }
+
+  cmdResults.innerHTML = html;
+  cmdResults.querySelectorAll('.cmd-item').forEach(btn => {
+    btn.addEventListener('click', () => executeCmdItem(Number(btn.dataset.cmdIdx)));
+    btn.addEventListener('mouseenter', () => setCmdHighlight(Number(btn.dataset.cmdIdx)));
+  });
+}
+
+function setCmdHighlight(index) {
+  if (!cmdItems.length) return;
+  cmdActiveIdx = (index + cmdItems.length) % cmdItems.length;
+  cmdResults?.querySelectorAll('.cmd-item').forEach((el, idx) => {
+    const active = idx === cmdActiveIdx;
+    el.classList.toggle('is-active', active);
+    if (active) el.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function executeCmdItem(index) {
+  const item = cmdItems[index];
+  if (!item) return;
+  closeCmdPalette();
+  if (item.kind === 'view') goToView(item.id);
+  else if (item.kind === 'project') openProject(item.id);
+}
+
+function openCmdPalette() {
+  if (!cmdDialog) return;
+  if (dialog?.open) closeProjectDialog();
+  if (cmdInput) cmdInput.value = '';
+  renderCmdResults('');
+  if (!cmdDialog.open) {
+    cmdDialog.showModal();
+    document.body.classList.add('dialog-open');
+  }
+  requestAnimationFrame(() => cmdInput?.focus());
+}
+
+function closeCmdPalette() {
+  if (!cmdDialog?.open) return;
+  cmdDialog.close();
+  document.body.classList.remove('dialog-open');
+}
+
+cmdTrigger?.addEventListener('click', openCmdPalette);
+mastheadJumpBtn?.addEventListener('click', openCmdPalette);
+cmdCloseBtn?.addEventListener('click', closeCmdPalette);
+cmdDialog?.addEventListener('click', e => {
+  if (e.target === cmdDialog) closeCmdPalette();
+});
+cmdDialog?.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+});
+cmdInput?.addEventListener('input', () => renderCmdResults(cmdInput.value));
+cmdInput?.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    setCmdHighlight(cmdActiveIdx + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    setCmdHighlight(cmdActiveIdx - 1);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    executeCmdItem(cmdActiveIdx);
   }
 });
 
-dialogCloseBtn.addEventListener('click', () => closeProject());
-dialogPrevBtn?.addEventListener('click', () => stepDialog(-1));
-dialogNextBtn?.addEventListener('click', () => stepDialog(1));
+/* ==========================================================================
+   Copy Portfolio Link & Keyboard Shortcuts
+   ========================================================================== */
 
-dialog.addEventListener('cancel', event => {
-  event.preventDefault();
-  closeProject();
-});
+const copyBtn = document.querySelector('#copy-link');
+const copyStatus = document.querySelector('#copy-status');
 
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) {
-    const rect = dialog.getBoundingClientRect();
-    const outside =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
-    if (outside) closeProject();
+copyBtn?.addEventListener('click', async () => {
+  const shareUrl = `${location.origin}${location.pathname}`;
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    if (copyStatus) copyStatus.textContent = 'Portfolio link copied to clipboard.';
+  } catch {
+    if (copyStatus) copyStatus.textContent = shareUrl;
   }
+  window.setTimeout(() => {
+    if (copyStatus) copyStatus.textContent = '';
+  }, 3200);
 });
 
-document.addEventListener('keydown', event => {
-  if (dialog.open) {
-    if (document.activeElement?.tagName === 'VIDEO') return;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      stepDialog(-1);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      stepDialog(1);
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (cmdDialog?.open) closeCmdPalette();
+    else openCmdPalette();
+    return;
+  }
+
+  const tag = document.activeElement?.tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+
+  if (e.key === '/' && !typing && !dialog?.open && !cmdDialog?.open) {
+    e.preventDefault();
+    openCmdPalette();
+    return;
+  }
+
+  if (dialog?.open) {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      openProject(projects[(activeModalIdx - 1 + projects.length) % projects.length].id);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      openProject(projects[(activeModalIdx + 1) % projects.length].id);
     }
     return;
   }
 
-  if (event.key === 'Escape' && mobileNav && !mobileNav.hidden) {
-    closeMobileNav();
-    menuButton?.focus();
+  if (cmdDialog?.open || typing) return;
+
+  if (currentView === 'overview' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    setDeckActive(deckActiveIndex + (e.key === 'ArrowRight' ? 1 : -1));
+  } else if (currentView === 'showcase' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    setShowcaseSlide(showcaseIdx + (e.key === 'ArrowRight' ? 1 : -1));
   }
 });
 
-document.querySelector('#copy-portfolio')?.addEventListener('click', () => {
-  copyText('https://steven-orton-portfolio.vercel.app', document.querySelector('#copy-status'));
-});
+/* ==========================================================================
+   URL Hash Sync (Supports All Clean Routes + Legacy Routes + #project/<id>)
+   ========================================================================== */
 
-menuButton?.addEventListener('click', () => {
-  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!expanded));
-  mobileNav.hidden = expanded;
-});
+function routeFromHash() {
+  const hash = location.hash.replace(/^#/, '');
 
-function syncFromHash() {
-  const hash = location.hash;
-  if (hash.startsWith('#project/')) {
-    openProject(hash.slice(9), null, true);
-    return;
+  if (hash.startsWith('project/')) {
+    const id = hash.slice('project/'.length);
+    if (byId[id]) {
+      openProject(id, false);
+      return;
+    }
+  } else if (dialog?.open) {
+    closeProjectDialog();
   }
-  if (dialog.open) closeProject(false);
 
-  const map = {
-    '': ['cover', null],
-    '#home': ['cover', null],
-    '#cover': ['cover', null],
-    '#work': ['work', null],
-    '#classroom': ['classroom', null],
-    '#all': ['all', null],
-    '#collection': ['all', null],
-    '#story': ['story', null],
-    '#about': ['story', null],
-    '#openworks': ['story', 'openworks-anchor'],
-    '#connect': ['story', 'connect-anchor']
+  const legacyMap = {
+    '': ['overview', null],
+    overview: ['overview', null],
+    cover: ['overview', null],
+    home: ['overview', null],
+    showcase: ['showcase', null],
+    work: ['showcase', null],
+    featured: ['showcase', null],
+    classroom: ['classroom', null],
+    worlds: ['classroom', null],
+    index: ['index', null],
+    all: ['index', null],
+    collection: ['index', null],
+    about: ['about', null],
+    story: ['about', null],
+    openworks: ['about', 'openworks'],
+    connect: ['about', 'connect']
   };
-  const target = map[hash] || ['cover', null];
-  goToRoom(target[0], false, target[1]);
+
+  const mapped = legacyMap[hash] || ['overview', null];
+  goToView(mapped[0], false, mapped[1]);
 }
 
-window.addEventListener('popstate', syncFromHash);
-window.addEventListener('hashchange', syncFromHash);
-
-/* Initial Render */
-updateFilterCounts();
-renderArchive();
-syncFromHash();
+window.addEventListener('hashchange', routeFromHash);
+routeFromHash();
