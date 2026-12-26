@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090b">
-  <meta name="description" content="Steven Orton is a history and robotics/coding educator of 16 years in Lincoln, Nebraska, building practical apps, websites, and classroom experiences with AI. Explore all 18 working builds.">
+  <meta name="description" content="Steven Orton is a history and robotics/coding educator of 16 years in Lincoln, Nebraska, building practical apps, websites, and classroom experiences with AI. Explore an interactive 3D Atlas of all 18 working builds.">
   <meta property="og:title" content="Steven Orton — Turn possibility into something useful">
-  <meta property="og:description" content="16 years teaching in Lincoln, Nebraska. 18 working AI-assisted apps, websites, and classroom experiences.">
+  <meta property="og:description" content="16 years teaching in Lincoln, Nebraska. Explore an interactive 3D Constellation Atlas of 18 working AI-assisted builds.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://steven-orton-portfolio.vercel.app">
   <meta property="og:image" content="https://steven-orton-portfolio.vercel.app/assets/field-crew-opening-poster.webp">
-  <title>Steven Orton — Educator, Builder &amp; Community Problem-Solver</title>
+  <title>Steven Orton — Educator, Builder &amp; Interactive Atlas</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -21,17 +21,36 @@
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <button class="identity" type="button" data-go-view="overview" aria-label="Steven Orton Overview">
+        <!-- Live Cursor-Tracking Faceted Drafting Compass Rose -->
         <span class="brand-mark" aria-hidden="true">
-          <img src="assets/monogram.svg" alt="" width="38" height="38">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="#f5f2eb" stroke-opacity="0.22" stroke-width="1.25"/>
+            <circle cx="32" cy="32" r="16.5" stroke="#f5f2eb" stroke-opacity="0.1" stroke-width="1"/>
+            <g id="compass-needle-group" style="transform-origin: 32px 32px;">
+              <path d="M47.2 16.8L35.4 31.2L32 32L32.8 28.6L47.2 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
+              <path d="M47.2 47.2L32.8 35.4L32 32L35.4 32.8L47.2 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
+              <path d="M16.8 47.2L28.6 32.8L32 32L31.2 35.4L16.8 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
+              <path d="M16.8 16.8L31.2 28.6L32 32L28.6 31.2L16.8 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
+              <path d="M32 4.5L36.2 27.8L32 32V4.5Z" fill="#ffd074"/>
+              <path d="M32 4.5L27.8 27.8L32 32V4.5Z" fill="#f2b84b"/>
+              <path d="M59.5 32L36.2 36.2L32 32H59.5Z" fill="#c7c3ba"/>
+              <path d="M59.5 32L36.2 27.8L32 32H59.5Z" fill="#f5f2eb"/>
+              <path d="M32 59.5L27.8 36.2L32 32V59.5Z" fill="#c7c3ba"/>
+              <path d="M32 59.5L36.2 36.2L32 32V59.5Z" fill="#f5f2eb"/>
+              <path d="M4.5 32L27.8 27.8L32 32H4.5Z" fill="#c7c3ba"/>
+              <path d="M4.5 32L27.8 36.2L32 32H4.5Z" fill="#f5f2eb"/>
+            </g>
+            <circle cx="32" cy="32" r="3.8" fill="#08090b" stroke="#f2b84b" stroke-width="1.8"/>
+          </svg>
         </span>
         <span class="identity-meta">
           <span>Steven Orton</span>
-          <small>Educator &amp; Builder · Lincoln, NE</small>
+          <small>Educator &amp; Builder · <em id="header-bearing">000° N</em></small>
         </span>
       </button>
 
       <nav class="site-nav" aria-label="Portfolio sections">
-        <button class="nav-tab active" type="button" data-go-view="overview" aria-current="page">Overview</button>
+        <button class="nav-tab active" type="button" data-go-view="overview" aria-current="page">Atlas</button>
         <button class="nav-tab" type="button" data-go-view="showcase">Showcase</button>
         <button class="nav-tab" type="button" data-go-view="classroom">Classroom</button>
         <button class="nav-tab" type="button" data-go-view="index">All 18</button>
@@ -39,12 +58,20 @@
       </nav>
 
       <div class="header-actions">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle tactile synth audio feedback" title="Toggle tactile audio feedback">
+          <svg class="sound-icon-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3V8Z"/><path d="m14 8 4 4m0-4-4 4"/></svg>
+          <svg class="sound-icon-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3V8Z"/><path d="M13.5 7.2a4.2 4.2 0 0 1 0 5.6M16 4.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+          <span class="sound-label">SFX</span>
+        </button>
+
         <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Quick jump to any build or section">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
           <span class="cmd-trigger-text">Jump</span>
           <kbd>⌘K</kbd>
         </button>
+
         <a class="nav-gh" href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">GitHub ↗</a>
+
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
           Menu
           <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
@@ -55,86 +82,120 @@
 
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu" hidden>
     <div class="mobile-nav-links">
-      <button type="button" class="active" data-go-view="overview">Overview <span>Start</span></button>
+      <button type="button" class="active" data-go-view="overview">Interactive Atlas <span>3D Map</span></button>
       <button type="button" data-go-view="showcase">Showcase <span>6 Builds</span></button>
       <button type="button" data-go-view="classroom">Classroom &amp; Worlds <span>8 Builds</span></button>
       <button type="button" data-go-view="index">All 18 Links <span>Directory</span></button>
       <button type="button" data-go-view="about">About &amp; OpenWorks <span>Story</span></button>
       <a href="https://github.com/stevejorton-cmd" target="_blank" rel="noopener">GitHub Profile <span>↗</span></a>
     </div>
-    <div class="mobile-nav-foot">Lincoln, Nebraska · 16 years teaching · 18 working builds</div>
+    <div class="mobile-nav-foot">Lincoln, Nebraska · 40.81° N · 18 working builds</div>
   </nav>
 
   <main id="main">
     <!-- ================================================================
-         VIEW 1 · OVERVIEW (Kinetic Cover + 3D Artifact Fan Deck + 18-Build Ribbon)
+         VIEW 1 · LIVING 3D CONSTELLATION ATLAS (Full-Viewport Physics Canvas!)
          ================================================================ -->
-    <section class="view view-overview is-active" id="view-overview" data-view="overview" aria-label="Overview">
-      <div class="wrap overview-shell">
-        <div class="masthead-bar">
-          <span><strong>Lincoln, Nebraska</strong> · 16 years teaching · <strong>18 working builds</strong></span>
-          <button class="masthead-jump" type="button" id="masthead-jump-btn">Press <kbd>⌘K</kbd> to jump to any build</button>
-        </div>
+    <section class="view view-overview is-active" id="view-overview" data-view="overview" aria-label="Interactive 3D Build Atlas">
+      <div class="atlas-stage" id="atlas-stage">
+        <!-- High-DPI 60fps Interactive 3D Starfield, Compass Bearing & Physics Engine -->
+        <canvas id="atlas-canvas" class="atlas-canvas" aria-label="Interactive 3D constellation of Steven Orton's 18 working builds. Drag to rotate, hover or click any beacon to inspect."></canvas>
 
-        <div class="overview-grid">
-          <div class="overview-copy">
-            <h1 class="hero-title">
-              Turn possibility into <em>something useful.</em>
-            </h1>
+        <!-- Foreground Interactive Editorial & Telemetry Layer -->
+        <div class="wrap atlas-overlay">
+          <div class="atlas-topbar">
+            <span class="atlas-coords">
+              <strong>40.81° N · 96.70° W</strong> · LINCOLN, NE · 16 YEARS TEACHING · <strong>18 BUILDS</strong>
+            </span>
 
-            <p class="hero-deck">
-              I’m Steven Orton—a history and robotics/coding teacher of 16 years. I build practical software, websites, and classroom experiences with AI for the people and communities around me.
-            </p>
-
-            <div class="hero-actions">
-              <button class="btn btn-primary" type="button" data-go-view="showcase" id="enter-showcase">
-                Explore Showcase
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-              </button>
-              <button class="btn btn-outline" type="button" data-go-view="index" id="enter-all-links">
-                Browse all 18 links
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-              </button>
-            </div>
-
-            <div class="lens-block" aria-label="Filter the interactive deck by perspective">
-              <div class="lens-header">
-                <span class="lens-prompt">Deal the deck for your perspective</span>
-                <span class="lens-tag" id="deck-lens-label">EVERYTHING</span>
-              </div>
-              <div class="lens-tabs" role="group" aria-label="Audience perspective">
-                <button class="lens-btn active" type="button" data-lens="all" aria-pressed="true">Everything</button>
-                <button class="lens-btn" type="button" data-lens="openworks" aria-pressed="false">OpenWorks &amp; hiring</button>
-                <button class="lens-btn" type="button" data-lens="business" aria-pressed="false">Local businesses</button>
-                <button class="lens-btn" type="button" data-lens="schools" aria-pressed="false">Schools &amp; families</button>
-              </div>
-              <p class="lens-note" id="lens-note" aria-live="polite">
-                Five builds spanning operations, small business, aviation, and the classroom—click any stacked plate to pull it forward.
-              </p>
+            <div class="atlas-mode-cluster" role="group" aria-label="Atlas physics simulation mode">
+              <button class="mode-pill active" type="button" data-atlas-mode="orbit" aria-pressed="true">3D Orbit</button>
+              <button class="mode-pill" type="button" data-atlas-mode="blueprint" aria-pressed="false">Blueprint</button>
+              <button class="mode-pill" type="button" data-atlas-mode="physics" aria-pressed="false">Gravity Play</button>
             </div>
           </div>
 
-          <div class="deck-column">
-            <div class="artifact-deck" id="artifact-deck" aria-label="Interactive stack of featured builds"></div>
+          <div class="atlas-body-grid">
+            <!-- Left Editorial Column -->
+            <div class="atlas-copy">
+              <h1 class="hero-title">
+                Turn possibility into <em>something useful.</em>
+              </h1>
 
-            <div class="deck-controls">
-              <div class="deck-dial-dots" id="deck-dots" role="tablist" aria-label="Choose a featured plate"></div>
-              <div class="deck-arrows">
-                <span class="deck-counter" id="deck-counter">01 / 05</span>
-                <button class="icon-circle-btn" id="deck-prev" type="button" aria-label="Previous plate">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+              <p class="hero-deck">
+                I’m Steven Orton—a history and robotics/coding teacher of 16 years. Drag the 3D atlas to explore 18 practical apps, websites, and classroom worlds built with AI.
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-go-view="showcase" id="enter-showcase">
+                  Explore Showcase
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
                 </button>
-                <button class="icon-circle-btn" id="deck-next" type="button" aria-label="Next plate">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+                <button class="btn btn-outline" type="button" id="surprise-build-btn">
+                  Spin to random build ✦
+                </button>
+                <button class="btn btn-ghost" type="button" data-go-view="index" id="enter-all-links">
+                  All 18 ↗
                 </button>
               </div>
+
+              <div class="atlas-filters" role="group" aria-label="Highlight constellation clusters">
+                <button class="cluster-btn active" type="button" data-atlas-filter="all" aria-pressed="true">All 18</button>
+                <button class="cluster-btn" type="button" data-atlas-filter="openworks" aria-pressed="false">OpenWorks Picks</button>
+                <button class="cluster-btn" type="button" data-atlas-filter="business" aria-pressed="false">Business · 5</button>
+                <button class="cluster-btn" type="button" data-atlas-filter="learning" aria-pressed="false">Classroom · 12</button>
+                <button class="cluster-btn" type="button" data-atlas-filter="worlds" aria-pressed="false">Worlds · 1</button>
+              </div>
+
+              <p class="atlas-hint" id="atlas-hint">
+                <span class="hint-dot" aria-hidden="true"></span>
+                <span>Drag anywhere on the starfield to spin · Hover any node to aim compass · Click a node to open</span>
+              </p>
             </div>
+
+            <!-- Right Interactive HUD Telemetry Card (Locked to Active/Hovered Star!) -->
+            <aside class="atlas-hud" id="atlas-hud" aria-label="Focused project preview">
+              <div class="hud-chrome">
+                <div class="hud-telemetry">
+                  <span class="hud-index" id="hud-index">01 / 18</span>
+                  <span class="hud-sector" id="hud-sector">BEARING 032° · BUSINESS</span>
+                </div>
+                <div class="hud-controls">
+                  <button class="icon-circle-btn" id="hud-prev" type="button" aria-label="Previous project star">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+                  </button>
+                  <button class="icon-circle-btn" id="hud-next" type="button" aria-label="Next project star">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button class="hud-media" id="hud-media" type="button" data-project="field-crew" data-crop="center" data-fit="cover" aria-label="Open Detasseling App / Dashboard case study">
+                <img id="hud-img" src="assets/field-crew-opening-poster.webp" alt="Detasseling App / Dashboard preview" width="1440" height="810" fetchpriority="high">
+                <span class="hud-status" id="hud-status">Live application</span>
+              </button>
+
+              <div class="hud-body">
+                <h2 id="hud-title">Detasseling App / Dashboard</h2>
+                <p id="hud-summary">Field assignments, attendance, pay, and communication for crews and the office.</p>
+                <div class="hud-actions">
+                  <button class="btn btn-primary" id="hud-inspect-btn" type="button" data-project="field-crew">
+                    <span id="hud-inspect-label">Watch 23s film</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/></svg>
+                  </button>
+                  <a class="btn btn-outline" id="hud-live-btn" href="https://sloup-thorell-app.vercel.app/about" target="_blank" rel="noopener">
+                    <span id="hud-live-label">Open live</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
 
-      <!-- Horizon Strip: All 18 Working Builds Clickable Right From Cover -->
-      <div class="horizon-strip" aria-label="Quick launch ribbon for all 18 builds">
+      <!-- Horizon Strip: Hover any of the 18 chips to LOCK the 3D Atlas beam onto that star! -->
+      <div class="horizon-strip" aria-label="Interactive ribbon for all 18 builds">
         <div class="horizon-label-cap">
           <span>All 18 builds</span>
           <button type="button" data-go-view="index">Directory ↗</button>
@@ -146,7 +207,7 @@
     </section>
 
     <!-- ================================================================
-         VIEW 2 · SHOWCASE (Vertical Spine Shelf + Full-Stage Cinema Preview)
+         VIEW 2 · SHOWCASE (Vertical Spine Shelf + 3D Tilt Stage + Build Anatomy X-Ray)
          ================================================================ -->
     <section class="view view-showcase" id="view-showcase" data-view="showcase" aria-label="Featured showcase">
       <div class="wrap">
@@ -155,7 +216,7 @@
             <p class="kicker"><strong>SELECTED WORK</strong> · 06 FEATURED BUILDS</p>
             <h2>Six builds. <em>Up close.</em></h2>
           </div>
-          <p>Select any spine on the left to inspect the build, play the 23-second operations film, or open the live site directly.</p>
+          <p>Select any spine on the left to inspect the build, play the 23-second operations film, or flip to <strong>Build Anatomy</strong> to see the problem-to-product workflow.</p>
         </div>
 
         <div class="spine-stage-layout" id="showcase-stage">
@@ -165,7 +226,10 @@
             <div class="cinema-chrome">
               <span class="cinema-chrome-label" id="showcase-bar-label">01 / 06 · CREW OPERATIONS · 0:23 CAPTIONED</span>
               <div class="cinema-chrome-right">
-                <span class="status-badge" id="showcase-status">Live application</span>
+                <div class="anatomy-toggle" role="group" aria-label="Stage view mode">
+                  <button class="anatomy-btn active" type="button" data-stage-mode="preview" aria-pressed="true">Preview</button>
+                  <button class="anatomy-btn" type="button" data-stage-mode="anatomy" aria-pressed="false">Build Anatomy</button>
+                </div>
                 <div class="cinema-arrows">
                   <button class="icon-circle-btn" id="showcase-prev" type="button" aria-label="Previous featured build">
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
@@ -179,7 +243,8 @@
 
             <div class="cinema-grid">
               <div class="cinema-media-wrap">
-                <div class="cinema-viewport" id="showcase-viewport"></div>
+                <div class="cinema-viewport tilt-surface" id="showcase-viewport"></div>
+                <div class="cinema-anatomy-panel" id="showcase-anatomy" hidden></div>
                 <div class="cinema-caption-bar">
                   <span id="showcase-caption">23-second opening overview · Sample data, not real pay or tracking.</span>
                   <button class="inline-link" id="showcase-dossier-link" type="button" data-project="field-crew">Full case study +</button>
@@ -188,7 +253,10 @@
 
               <div class="cinema-copy">
                 <div>
-                  <p class="cinema-category" id="showcase-kicker">BUSINESS &amp; EVERYDAY · APP &amp; DASHBOARD</p>
+                  <div class="cinema-meta-line">
+                    <p class="cinema-category" id="showcase-kicker">BUSINESS &amp; EVERYDAY · APP &amp; DASHBOARD</p>
+                    <span class="status-badge" id="showcase-status">Live application</span>
+                  </div>
                   <h3 id="showcase-title">Detasseling App / Dashboard</h3>
                   <p class="cinema-lead" id="showcase-lead"></p>
                   <p class="cinema-desc" id="showcase-desc"></p>
@@ -224,7 +292,7 @@
         </div>
 
         <div class="next-strip">
-          <span class="next-strip-meta">Continue exploring · Classroom tools, Stacksmiths &amp; Guardians ATB 2.0</span>
+          <span class="next-strip-meta">Continue exploring · Interactive comparison plates &amp; 6 live classroom tools</span>
           <button class="btn btn-outline" type="button" data-go-view="classroom">
             Classroom &amp; Worlds
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
@@ -234,7 +302,7 @@
     </section>
 
     <!-- ================================================================
-         VIEW 3 · CLASSROOM & WORLDS (Dual-Plate Diptych + Asymmetric Studio Wall)
+         VIEW 3 · CLASSROOM & WORLDS (Draggable Before/After Loupe Sliders + Studio Wall)
          ================================================================ -->
     <section class="view view-classroom" id="view-classroom" data-view="classroom" aria-label="Classroom and original worlds">
       <div class="wrap">
@@ -243,26 +311,36 @@
             <p class="kicker"><strong>CLASSROOM &amp; WORLDS</strong> · BUILT ALONGSIDE REAL LESSONS</p>
             <h2>Curiosity is a<br><em>powerful interface.</em></h2>
           </div>
-          <p>I create new interactive learning experiences every week—plus original worlds like Stacksmiths and Guardians ATB 2.0. Toggle alternate artwork plates below or open any classroom build live.</p>
+          <p>Drag the brass comparison handle across Stacksmiths and Guardians below to reveal alternate scenes, or launch any of the 6 live classroom builds directly.</p>
         </div>
 
-        <div class="subtabs" role="group" aria-label="Filter classroom and worlds">
-          <button class="subtab-btn active" type="button" data-cw-filter="all" aria-pressed="true">All 8 experiences</button>
-          <button class="subtab-btn" type="button" data-cw-filter="worlds" aria-pressed="false">Original worlds &amp; prototypes (2)</button>
-          <button class="subtab-btn" type="button" data-cw-filter="classroom" aria-pressed="false">Live classroom wall (6)</button>
+        <div class="classroom-toolbar">
+          <div class="subtabs" role="group" aria-label="Filter classroom and worlds">
+            <button class="subtab-btn active" type="button" data-cw-filter="all" aria-pressed="true">All 8 experiences</button>
+            <button class="subtab-btn" type="button" data-cw-filter="worlds" aria-pressed="false">Original worlds &amp; prototypes (2)</button>
+            <button class="subtab-btn" type="button" data-cw-filter="classroom" aria-pressed="false">Live classroom wall (6)</button>
+          </div>
+          <button class="btn btn-outline random-class-btn" id="random-classroom-btn" type="button">
+            Inspect random classroom build ✦
+          </button>
         </div>
 
-        <!-- Interactive Dual-Plate Diptych -->
+        <!-- Draggable Split-Curtain Comparison Diptych -->
         <div class="worlds-diptych" id="worlds-duo">
           <article class="world-card">
-            <div class="world-plate-wrap parchment-bg" data-plate-card="stacksmiths">
-              <button class="world-art-trigger" type="button" data-project="stacksmiths" aria-label="Open Stacksmiths: One Night in the Library case study">
-                <img id="plate-img-stacksmiths" src="assets/stacksmiths-bot.webp" alt="Stacksmiths book automaton illustration" width="640" height="640" loading="lazy">
-              </button>
-              <div class="plate-toggle" role="group" aria-label="Switch Stacksmiths artwork view">
-                <button class="plate-toggle-btn active" type="button" data-plate-target="stacksmiths" data-src="assets/stacksmiths-bot.webp" data-alt="Stacksmiths book automaton illustration" data-mode="parchment">Automaton</button>
-                <button class="plate-toggle-btn" type="button" data-plate-target="stacksmiths" data-src="assets/stacksmiths-bench.webp" data-alt="Ms. Vale’s late-night library drafting workbench" data-mode="dark">Workbench</button>
+            <div class="curtain-stage" data-curtain="stacksmiths" style="--split: 52%;">
+              <div class="curtain-layer curtain-after">
+                <img src="assets/stacksmiths-bench.webp" alt="Ms. Vale’s late-night library drafting workbench" loading="lazy">
+                <span class="curtain-tag curtain-tag-right">Workbench</span>
               </div>
+              <div class="curtain-layer curtain-before parchment-bg">
+                <img src="assets/stacksmiths-bot.webp" alt="Stacksmiths book automaton illustration" loading="lazy">
+                <span class="curtain-tag curtain-tag-left">Automaton</span>
+              </div>
+              <div class="curtain-divider" aria-hidden="true">
+                <span class="curtain-knob">⟷</span>
+              </div>
+              <input class="curtain-range" type="range" min="6" max="94" value="52" aria-label="Drag to compare Stacksmiths Book Automaton and Ms. Vale's Workbench">
             </div>
             <div class="world-body">
               <div>
@@ -281,14 +359,19 @@
           </article>
 
           <article class="world-card">
-            <div class="world-plate-wrap" data-plate-card="guardians">
-              <button class="world-art-trigger" type="button" data-project="guardians" aria-label="Open Guardians of the Great Tree case study">
-                <img id="plate-img-guardians" src="assets/guardians-map.webp" alt="Guardians of the Great Tree painted overworld map" width="960" height="576" loading="lazy">
-              </button>
-              <div class="plate-toggle" role="group" aria-label="Switch Guardians artwork view">
-                <button class="plate-toggle-btn active" type="button" data-plate-target="guardians" data-src="assets/guardians-map.webp" data-alt="Guardians of the Great Tree painted overworld map" data-mode="dark">Overworld Map</button>
-                <button class="plate-toggle-btn" type="button" data-plate-target="guardians" data-src="assets/guardians-canyon.webp" data-alt="Guardians of the Great Tree canyon encounter backdrop" data-mode="dark">Canyon Encounter</button>
+            <div class="curtain-stage" data-curtain="guardians" style="--split: 54%;">
+              <div class="curtain-layer curtain-after">
+                <img src="assets/guardians-canyon.webp" alt="Guardians of the Great Tree canyon encounter backdrop" loading="lazy">
+                <span class="curtain-tag curtain-tag-right">Canyon Battle</span>
               </div>
+              <div class="curtain-layer curtain-before">
+                <img src="assets/guardians-map.webp" alt="Guardians of the Great Tree painted overworld map" loading="lazy">
+                <span class="curtain-tag curtain-tag-left">Overworld Map</span>
+              </div>
+              <div class="curtain-divider" aria-hidden="true">
+                <span class="curtain-knob">⟷</span>
+              </div>
+              <input class="curtain-range" type="range" min="6" max="94" value="54" aria-label="Drag to compare Guardians Overworld Map and Canyon Encounter">
             </div>
             <div class="world-body">
               <div>
@@ -307,9 +390,9 @@
           </article>
         </div>
 
-        <!-- Asymmetric Live Classroom Studio Wall -->
+        <!-- Asymmetric 12-Column Live Classroom Studio Wall -->
         <div class="studio-wall" id="play-wall">
-          <article class="wall-tile wall-tile-hero">
+          <article class="wall-tile wall-tile-hero tilt-card">
             <a class="wall-art" href="https://freeprimarysources.com/interactives/equilibrium/" target="_blank" rel="noopener" aria-label="Open Equilibrium live civics interactive">
               <img src="assets/equilibrium-thumb.webp" alt="Equilibrium checks and balances artwork" width="1024" height="640" loading="lazy">
               <span class="wall-launch-chip">Open live ↗</span>
@@ -325,7 +408,7 @@
             </div>
           </article>
 
-          <article class="wall-tile">
+          <article class="wall-tile tilt-card">
             <a class="wall-art" href="https://freeprimarysources.com/interactives/atlas-quest/" target="_blank" rel="noopener" aria-label="Open Atlas Quest live geography interactive">
               <img src="assets/atlas-quest-thumb.webp" alt="Atlas Quest world map interface" width="1024" height="640" loading="lazy">
               <span class="wall-launch-chip">Open live ↗</span>
@@ -341,7 +424,7 @@
             </div>
           </article>
 
-          <article class="wall-tile">
+          <article class="wall-tile tilt-card">
             <a class="wall-art" href="https://freeprimarysources.com/interactives/lewis-and-clark/" target="_blank" rel="noopener" aria-label="Open Lewis and Clark live history adventure">
               <img src="assets/lewis-and-clark-thumb.webp" alt="Corps of Discovery title screen" width="800" height="500" loading="lazy">
               <span class="wall-launch-chip">Open live ↗</span>
@@ -357,7 +440,7 @@
             </div>
           </article>
 
-          <article class="wall-tile">
+          <article class="wall-tile tilt-card">
             <a class="wall-art" href="https://freeprimarysources.com/interactives/hall-pass/" target="_blank" rel="noopener" aria-label="Play Hall Pass classroom escape adventure">
               <img src="assets/hall-pass-thumb.png" alt="Hall Pass classroom escape screenshot" width="800" height="500" loading="lazy">
               <span class="wall-launch-chip">Play live ↗</span>
@@ -373,7 +456,7 @@
             </div>
           </article>
 
-          <article class="wall-tile">
+          <article class="wall-tile tilt-card">
             <a class="wall-art" href="https://brackeroo.vercel.app/" target="_blank" rel="noopener" aria-label="Open Brackeroo live classroom tournament tool">
               <img src="assets/brackeroo-poster.jpg" alt="Brackeroo tournament bracket interface" width="1280" height="720" loading="lazy">
               <span class="wall-launch-chip">Open live ↗</span>
@@ -389,7 +472,7 @@
             </div>
           </article>
 
-          <article class="wall-tile">
+          <article class="wall-tile tilt-card">
             <a class="wall-art" href="https://freeprimarysources.com/interactives/survive-jamestown/" target="_blank" rel="noopener" aria-label="Play Survive Jamestown live history survival">
               <img src="assets/survive-jamestown-thumb.webp" alt="Survive Jamestown title artwork" width="800" height="500" loading="lazy">
               <span class="wall-launch-chip">Play live ↗</span>
@@ -459,12 +542,11 @@
 
         <p class="collection-count" id="collection-count" aria-live="polite">18 of 18 builds</p>
 
-        <!-- Two-Pane Split Contact Sheet -->
         <div class="contact-sheet-layout" id="contact-sheet-layout">
           <div class="archive view-directory" id="archive" aria-live="polite"></div>
 
           <aside class="live-pedestal" id="live-pedestal" aria-label="Selected build live preview">
-            <div class="pedestal-card">
+            <div class="pedestal-card tilt-surface">
               <div class="pedestal-top">
                 <span class="pedestal-num" id="pedestal-num">01 / 18</span>
                 <span class="status-badge" id="pedestal-status">Live application</span>
@@ -500,16 +582,18 @@
     </section>
 
     <!-- ================================================================
-         VIEW 5 · ABOUT & OPENWORKS (Warm Alabaster Editorial Spread → Obsidian Manifesto)
+         VIEW 5 · ABOUT & OPENWORKS (Warm Alabaster Spread + Live Lincoln Clock → Obsidian)
          ================================================================ -->
     <section class="view view-about" id="view-about" data-view="about" aria-label="About Steven Orton and OpenWorks">
-      <!-- Warm Alabaster Paper Profile -->
       <div class="alabaster-spread" id="about">
         <div class="wrap about-grid">
           <aside class="ledger-card" aria-label="Steven Orton profile summary">
             <div class="ledger-head">
               <div class="ledger-monogram" aria-hidden="true">so<em>✳</em></div>
-              <span class="ledger-coord">40.81° N · 96.70° W</span>
+              <div class="ledger-geo">
+                <span class="ledger-coord">40.81° N · 96.70° W</span>
+                <span class="ledger-clock" id="lincoln-clock">Lincoln · --:--</span>
+              </div>
             </div>
             <dl class="ledger-list">
               <div>
@@ -549,7 +633,6 @@
         </div>
       </div>
 
-      <!-- Obsidian OpenWorks Manifesto & Connect -->
       <div class="openworks-band" id="openworks">
         <div class="wrap">
           <div class="openworks-top">
@@ -566,17 +649,17 @@
           </div>
 
           <div class="principles-row">
-            <div class="principle">
+            <div class="principle spotlight-card">
               <span class="principle-num">01</span>
               <h3>Listen first.</h3>
               <p>Start with the task that already matters to the person. Understand their workflow before suggesting a tool.</p>
             </div>
-            <div class="principle">
+            <div class="principle spotlight-card">
               <span class="principle-num">02</span>
               <h3>Build together.</h3>
               <p>Make a small working version, try it in context, and use what happens to decide what comes next.</p>
             </div>
-            <div class="principle">
+            <div class="principle spotlight-card">
               <span class="principle-num">03</span>
               <h3>Leave people capable.</h3>
               <p>Explain the decisions and practice the workflow together. A useful tool is better when its owner feels confident using it.</p>
@@ -584,13 +667,13 @@
           </div>
 
           <div class="workshop-connect-grid" id="connect">
-            <div class="workshop-broadside">
+            <div class="workshop-broadside spotlight-card">
               <p class="kicker"><strong>A FIRST COMMUNITY WORKSHOP I’D LOVE TO LEAD</strong></p>
               <h3>Bring one task. Leave with a useful first build.</h3>
               <p>Start with a local service business: map one recurring task, build a simple solution alongside the owner, and practice how to use and update it.</p>
             </div>
 
-            <div class="connect-panel">
+            <div class="connect-panel spotlight-card">
               <p class="kicker"><strong>STILL CURIOUS · STILL BUILDING</strong></p>
               <h3>Let’s help more people discover what’s possible.</h3>
               <p>Educator. AI-assisted builder. A neighbor in Lincoln, Nebraska who sees possibilities and gets to work.</p>
@@ -610,9 +693,9 @@
     </section>
   </main>
 
-  <!-- Mobile-Only Docked Bottom Navigation Bar (Zero floating overlap!) -->
+  <!-- Mobile-Only Docked Bottom Navigation Bar -->
   <nav class="mobile-tabbar" aria-label="Quick section tabs">
-    <button class="mobile-tab active" type="button" data-go-view="overview" aria-current="page">Overview</button>
+    <button class="mobile-tab active" type="button" data-go-view="overview" aria-current="page">Atlas</button>
     <button class="mobile-tab" type="button" data-go-view="showcase">Showcase</button>
     <button class="mobile-tab" type="button" data-go-view="classroom">Classroom</button>
     <button class="mobile-tab" type="button" data-go-view="index">All 18</button>

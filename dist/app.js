@@ -394,12 +394,21 @@ const categoryLabels = {
   worlds: 'Interactive worlds'
 };
 
+const openworksPickIds = new Set([
+  'field-crew',
+  'hustlebuilder',
+  'freeprimarysources',
+  'nebaa-refresh',
+  'piano-studio',
+  'adventure-golf'
+]);
+
 const viewOrder = [
-  { key: 'overview', label: 'Overview', sub: 'Start & interactive deck' },
-  { key: 'showcase', label: 'Showcase', sub: '6 featured builds up close' },
-  { key: 'classroom', label: 'Classroom', sub: 'Stacksmiths, Guardians & 6 classroom tools' },
+  { key: 'overview', label: 'Interactive Atlas', sub: '3D constellation, blueprint & gravity physics' },
+  { key: 'showcase', label: 'Showcase', sub: '6 featured builds + Build Anatomy X-Ray' },
+  { key: 'classroom', label: 'Classroom', sub: 'Draggable scene sliders & 6 live classroom builds' },
   { key: 'index', label: 'All 18', sub: 'Live contact sheet & clickable directory' },
-  { key: 'about', label: 'About', sub: '16 years teaching & OpenWorks' }
+  { key: 'about', label: 'About', sub: '16 years teaching in Lincoln, NE & OpenWorks' }
 ];
 
 const showcaseIds = [
@@ -411,28 +420,14 @@ const showcaseIds = [
   'piano-studio'
 ];
 
-const audienceLenses = {
-  all: {
-    label: 'EVERYTHING',
-    note: 'Five builds spanning operations, small business, aviation, and the classroom—click any stacked plate to pull it forward.',
-    ids: ['field-crew', 'hustlebuilder', 'nebaa-refresh', 'freeprimarysources', 'stacksmiths']
-  },
-  openworks: {
-    label: 'OPENWORKS & HIRING',
-    note: 'Proof of both sides of the work: building software with AI for real operational needs and helping people understand it.',
-    ids: ['field-crew', 'hustlebuilder', 'freeprimarysources', 'nebaa-refresh', 'piano-studio']
-  },
-  business: {
-    label: 'LOCAL BUSINESSES',
-    note: 'Practical apps, redesigns, and prototypes built for crews, associations, neighborhood services, and studio owners.',
-    ids: ['field-crew', 'nebaa-refresh', 'adventure-golf', 'piano-studio', 'hustlebuilder']
-  },
-  schools: {
-    label: 'SCHOOLS & FAMILIES',
-    note: 'Weekly classroom interactives, primary-source libraries, and kid-friendly tools built from 16 years of teaching.',
-    ids: ['freeprimarysources', 'hall-pass', 'stacksmiths', 'equilibrium', 'lewis-clark']
-  }
-};
+const classroomLiveIds = [
+  'equilibrium',
+  'atlas-quest',
+  'lewis-clark',
+  'hall-pass',
+  'brackeroo',
+  'survive-jamestown'
+];
 
 const esc = value =>
   String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -445,9 +440,120 @@ const esc = value =>
 
 const pad2 = n => String(n).padStart(2, '0');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ==========================================================================
-   View Router (Overview, Showcase, Classroom, All 18, About)
+   OPT-IN TACTILE WEB AUDIO SYNTHESIZER (Muted by default!)
+   ========================================================================== */
+
+let soundEnabled = false;
+let audioCtx = null;
+const pentatonicFreqs = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+const soundBtn = document.querySelector('#sound-toggle');
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSynth(kind, idx = 0) {
+  if (!soundEnabled) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (kind === 'hover') {
+      const f = pentatonicFreqs[idx % pentatonicFreqs.length];
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else if (kind === 'click') {
+      const f = pentatonicFreqs[(idx + 2) % pentatonicFreqs.length] * 1.25;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.48, now + 0.09);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    } else if (kind === 'mode') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(196, now);
+      osc.frequency.exponentialRampToValueAtTime(392, now + 0.18);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  } catch {
+    // Ignore audio context autoplay errors
+  }
+}
+
+soundBtn?.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+  if (soundEnabled) playSynth('mode');
+});
+
+/* ==========================================================================
+   LIVE CURSOR-TRACKING HEADER COMPASS ROSE + BEARING READOUT
+   ========================================================================== */
+
+const compassNeedle = document.querySelector('#compass-needle-group');
+const headerBearing = document.querySelector('#header-bearing');
+const brandMarkEl = document.querySelector('.brand-mark');
+
+let compassAngle = 0;
+let compassTargetAngle = 0;
+let lastBearingText = '000° N';
+
+function degToCardinal(deg) {
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const norm = ((deg % 360) + 360) % 360;
+  return `${String(Math.round(norm)).padStart(3, '0')}° ${dirs[Math.round(norm / 45) % 8]}`;
+}
+
+if (compassNeedle && isFinePointer.matches && !prefersReducedMotion.matches) {
+  window.addEventListener('pointermove', e => {
+    if (!brandMarkEl) return;
+    const rect = brandMarkEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const rad = Math.atan2(e.clientY - cy, e.clientX - cx);
+    compassTargetAngle = (rad * 180) / Math.PI + 90;
+  }, { passive: true });
+
+  const tickCompass = () => {
+    let diff = ((compassTargetAngle - compassAngle + 540) % 360) - 180;
+    compassAngle += diff * 0.12;
+    compassNeedle.style.transform = `rotate(${compassAngle.toFixed(2)}deg)`;
+    const txt = degToCardinal(compassAngle);
+    if (headerBearing && txt !== lastBearingText) {
+      lastBearingText = txt;
+      headerBearing.textContent = txt;
+    }
+    requestAnimationFrame(tickCompass);
+  };
+  requestAnimationFrame(tickCompass);
+}
+
+/* ==========================================================================
+   VIEW ROUTER (Atlas, Showcase, Classroom, All 18, About)
    ========================================================================== */
 
 let currentView = 'overview';
@@ -471,7 +577,10 @@ function goToView(viewKey, updateHash = true, subAnchorId = null) {
   const valid = viewOrder.find(v => v.key === viewKey);
   if (!valid) return;
 
-  if (currentView !== viewKey) pauseStageVideo();
+  if (currentView !== viewKey) {
+    pauseStageVideo();
+    playSynth('click', viewOrder.indexOf(valid));
+  }
   currentView = viewKey;
   closeMobileNav();
 
@@ -489,6 +598,10 @@ function goToView(viewKey, updateHash = true, subAnchorId = null) {
       else btn.removeAttribute('aria-current');
     }
   });
+
+  if (viewKey === 'overview') {
+    requestAnimationFrame(() => resizeAtlasCanvas());
+  }
 
   if (updateHash && !location.hash.startsWith('#project/')) {
     const nextHash = `#${viewKey}`;
@@ -516,179 +629,824 @@ menuButton?.addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   VIEW 1 · KINETIC 5-PLATE ARTIFACT FAN DECK + 18-BUILD HORIZON RIBBON
+   VIEW 1 · LIVING 3D CONSTELLATION & MAGNETIC PHYSICS ATLAS ENGINE
    ========================================================================== */
 
-const deckContainer = document.querySelector('#artifact-deck');
-const deckDotsWrap = document.querySelector('#deck-dots');
-const deckCounter = document.querySelector('#deck-counter');
-const deckLensLabel = document.querySelector('#deck-lens-label');
-const lensNote = document.querySelector('#lens-note');
-const lensBtns = [...document.querySelectorAll('.lens-btn')];
-const deckPrevBtn = document.querySelector('#deck-prev');
-const deckNextBtn = document.querySelector('#deck-next');
+const atlasCanvas = document.querySelector('#atlas-canvas');
+const atlasCtx = atlasCanvas?.getContext('2d');
+const atlasHud = document.querySelector('#atlas-hud');
+const hudIndex = document.querySelector('#hud-index');
+const hudSector = document.querySelector('#hud-sector');
+const hudMedia = document.querySelector('#hud-media');
+const hudImg = document.querySelector('#hud-img');
+const hudStatus = document.querySelector('#hud-status');
+const hudTitle = document.querySelector('#hud-title');
+const hudSummary = document.querySelector('#hud-summary');
+const hudInspectBtn = document.querySelector('#hud-inspect-btn');
+const hudInspectLabel = document.querySelector('#hud-inspect-label');
+const hudLiveBtn = document.querySelector('#hud-live-btn');
+const hudLiveLabel = document.querySelector('#hud-live-label');
+const hudPrevBtn = document.querySelector('#hud-prev');
+const hudNextBtn = document.querySelector('#hud-next');
+const surpriseBtn = document.querySelector('#surprise-build-btn');
+const atlasModeBtns = [...document.querySelectorAll('[data-atlas-mode]')];
+const atlasFilterBtns = [...document.querySelectorAll('[data-atlas-filter]')];
+const atlasHint = document.querySelector('#atlas-hint span:last-child');
 
-let deckProjects = audienceLenses.all.ids.map(id => byId[id]).filter(Boolean);
-let deckActiveIndex = 0;
+const modeHints = {
+  orbit: 'Drag anywhere on the starfield to spin · Hover any node to aim compass · Click a node to open',
+  blueprint: 'Architectural coordinate matrix · Hover any node for drafting crosshairs · Click to inspect',
+  physics: 'Move cursor to sling nodes · Click & hold empty space for a golden gravity well · Click a node to open'
+};
 
-function renderDeck() {
-  if (!deckContainer) return;
+let atlasW = 1440;
+let atlasH = 780;
+let atlasMode = 'orbit'; // 'orbit' | 'blueprint' | 'physics'
+let atlasFilter = 'all';
+let lockedIdx = 0;
+let hoveredIdx = -1;
 
-  deckContainer.innerHTML = deckProjects
-    .map((p, idx) => {
-      const slot = (idx - deckActiveIndex + deckProjects.length) % deckProjects.length;
-      const isGh = p.url && p.url.includes('github.com/');
-      const liveText = isGh ? 'View on GitHub' : 'Open live';
-      const primaryLabel = p.video ? 'Watch 23s film' : 'Case study';
-      const primaryIcon = p.video
-        ? '<path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/>'
-        : '<path d="M4 10h12M11 5l5 5-5 5"/>';
+// 3D rotation & momentum
+let rotY = -0.35;
+let rotX = 0.22;
+let velY = 0.0022;
+let velX = 0.0;
+let targetRotY = null;
+let targetRotX = null;
 
-      return `
-        <article class="deck-plate" data-deck-idx="${idx}" data-slot="${slot}" aria-hidden="${slot !== 0}">
-          <span class="plate-peek-tab" aria-hidden="true">${pad2(idx + 1)} · ${esc(p.shortName || p.name)}</span>
-          <button class="plate-art-btn" type="button" data-project="${p.id}" data-crop="${p.cropCenter ? 'center' : 'top'}" data-fit="${p.fitContain ? 'contain' : 'cover'}" aria-label="Open ${esc(p.name)} case study" tabindex="${slot === 0 ? 0 : -1}">
-            <img src="assets/${p.image}" alt="${esc(p.caption || p.name)}">
-          </button>
-          <div class="plate-body">
-            <div>
-              <div class="plate-head">
-                <h2>${esc(p.name)}</h2>
-                <span class="status-badge">${esc(p.status)}</span>
-              </div>
-              <p class="plate-summary">${esc(p.summary)}</p>
-            </div>
-            <div class="plate-actions">
-              <button class="btn btn-primary" type="button" data-project="${p.id}" tabindex="${slot === 0 ? 0 : -1}">
-                <span>${primaryLabel}</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">${primaryIcon}</svg>
-              </button>
-              ${p.url ? `
-                <a class="btn btn-outline" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="${slot === 0 ? 0 : -1}">
-                  <span>${liveText}</span>
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13L14 6M8 6h6v6"/></svg>
-                </a>
-              ` : ''}
-            </div>
-          </div>
-        </article>`;
-    })
-    .join('');
+// Pointer state on canvas
+let isDraggingAtlas = false;
+let pointerDownTime = 0;
+let pointerStartX = 0;
+let pointerStartY = 0;
+let lastPointerX = 0;
+let lastPointerY = 0;
+let mouseX = -9999;
+let mouseY = -9999;
+let isGravityWell = false;
 
-  // Clicking any tucked card pulls it smoothly to the front
-  deckContainer.querySelectorAll('.deck-plate').forEach(plate => {
-    plate.addEventListener('click', e => {
-      const idx = Number(plate.dataset.deckIdx);
-      if (idx !== deckActiveIndex) {
-        e.preventDefault();
-        e.stopPropagation();
-        setDeckActive(idx);
-      }
-    });
-  });
+// Ambient background starfield
+const bgStars = Array.from({ length: 130 }, (_, i) => ({
+  u: (Math.sin(i * 127.1) * 43758.5453) % 1,
+  v: (Math.sin(i * 311.7) * 29481.2317) % 1,
+  r: 0.6 + (i % 4) * 0.35,
+  a: 0.14 + (i % 5) * 0.08,
+  twinkle: i * 0.7
+})).map(s => ({ ...s, u: Math.abs(s.u), v: Math.abs(s.v) }));
 
-  renderDeckDots();
-  updateDeckCounter();
+// Expanding golden sonar ripples on click / lock
+const ripples = [];
+function spawnRipple(x, y, maxR = 110) {
+  ripples.push({ x, y, r: 6, maxR, alpha: 0.9 });
 }
 
-function renderDeckDots() {
-  if (!deckDotsWrap) return;
-  deckDotsWrap.innerHTML = deckProjects
-    .map(
-      (p, idx) => `
-      <button class="deck-dot${idx === deckActiveIndex ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === deckActiveIndex}" data-deck-dot="${idx}">
-        ${pad2(idx + 1)} ${esc(p.shortName || p.name)}
-      </button>`
-    )
-    .join('');
+// 18 Build Nodes distributed on a Fibonacci 3D Sphere + 2D screen-space spring coords
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+const nodes = projects.map((p, i) => {
+  const y = 1 - (i / (projects.length - 1)) * 2;
+  const r = Math.sqrt(Math.max(0, 1 - y * y));
+  const theta = goldenAngle * i;
+  const sx = Math.cos(theta) * r;
+  const sz = Math.sin(theta) * r;
+  return {
+    idx: i,
+    project: p,
+    // Unit sphere coordinates
+    ux: sx,
+    uy: y * 0.86,
+    uz: sz,
+    // Projected / physics screen coordinates
+    x: 600,
+    y: 350,
+    vx: 0,
+    vy: 0,
+    scale: 1,
+    depth: 0,
+    bearing: Math.round(((i / projects.length) * 360 + 24) % 360)
+  };
+});
 
-  deckDotsWrap.querySelectorAll('.deck-dot').forEach(btn => {
-    btn.addEventListener('click', () => setDeckActive(Number(btn.dataset.deckDot)));
-  });
+function nodeMatchesFilter(node) {
+  if (atlasFilter === 'all') return true;
+  if (atlasFilter === 'openworks') return openworksPickIds.has(node.project.id);
+  return node.project.category === atlasFilter;
 }
 
-function updateDeckCounter() {
-  if (deckCounter) deckCounter.textContent = `${pad2(deckActiveIndex + 1)} / ${pad2(deckProjects.length)}`;
+function getAtlasCenter() {
+  if (atlasW > 1180) {
+    return { cx: atlasW * 0.54, cy: atlasH * 0.51, radius: Math.min(atlasW * 0.225, atlasH * 0.335) };
+  }
+  return { cx: atlasW * 0.5, cy: atlasH * 0.5, radius: Math.min(atlasW * 0.35, atlasH * 0.36) };
 }
 
-function setDeckActive(index) {
-  deckActiveIndex = (index + deckProjects.length) % deckProjects.length;
-  deckContainer?.querySelectorAll('.deck-plate').forEach(plate => {
-    const idx = Number(plate.dataset.deckIdx);
-    const slot = (idx - deckActiveIndex + deckProjects.length) % deckProjects.length;
-    plate.dataset.slot = String(slot);
-    plate.setAttribute('aria-hidden', String(slot !== 0));
-    plate.querySelectorAll('a, button').forEach(el => {
-      el.tabIndex = slot === 0 ? 0 : -1;
-    });
-  });
-  deckDotsWrap?.querySelectorAll('.deck-dot').forEach((btn, idx) => {
-    const active = idx === deckActiveIndex;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  updateDeckCounter();
+function resizeAtlasCanvas() {
+  if (!atlasCanvas) return;
+  const rect = atlasCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  atlasW = rect.width;
+  atlasH = rect.height;
+  atlasCanvas.width = Math.round(atlasW * dpr);
+  atlasCanvas.height = Math.round(atlasH * dpr);
+  atlasCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function setAudienceLens(lensKey) {
-  const lens = audienceLenses[lensKey];
-  if (!lens) return;
-  deckProjects = lens.ids.map(id => byId[id]).filter(Boolean);
-  deckActiveIndex = 0;
+function updateAtlasHud(idx, triggerPulse = false) {
+  const node = nodes[idx];
+  if (!node) return;
+  const p = node.project;
+  lockedIdx = idx;
 
-  if (deckLensLabel) deckLensLabel.textContent = lens.label;
-  if (lensNote) lensNote.textContent = lens.note;
+  if (hudIndex) hudIndex.textContent = `${pad2(idx + 1)} / ${projects.length}`;
+  if (hudSector) hudSector.textContent = `BEARING ${String(node.bearing).padStart(3, '0')}° · ${categoryLabels[p.category].toUpperCase()}`;
+  if (hudImg) {
+    hudImg.src = `assets/${p.image}`;
+    hudImg.alt = p.caption || p.name;
+  }
+  if (hudMedia) {
+    hudMedia.dataset.project = p.id;
+    hudMedia.dataset.crop = p.cropCenter ? 'center' : 'top';
+    hudMedia.dataset.fit = p.fitContain ? 'contain' : 'cover';
+    hudMedia.setAttribute('aria-label', `Open ${p.name} case study`);
+  }
+  if (hudStatus) hudStatus.textContent = p.status;
+  if (hudTitle) hudTitle.textContent = p.name;
+  if (hudSummary) hudSummary.textContent = p.summary;
+  if (hudInspectBtn) hudInspectBtn.dataset.project = p.id;
+  if (hudInspectLabel) hudInspectLabel.textContent = p.video ? 'Watch 23s film' : 'Inspect build';
 
-  lensBtns.forEach(btn => {
-    const active = btn.dataset.lens === lensKey;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-pressed', String(active));
+  const icon = hudInspectBtn?.querySelector('svg');
+  if (icon) {
+    icon.innerHTML = p.video
+      ? '<path d="m7 4 9 6-9 6Z" fill="currentColor" stroke="none"/>'
+      : '<path d="M4 10h12M11 5l5 5-5 5"/>';
+  }
+
+  if (hudLiveBtn && p.url) {
+    hudLiveBtn.href = p.url;
+    hudLiveBtn.hidden = false;
+    const isGh = p.url.includes('github.com/');
+    if (hudLiveLabel) hudLiveLabel.textContent = isGh ? 'View GitHub' : 'Open live';
+  }
+
+  document.querySelectorAll('.horizon-chip').forEach(chip => {
+    chip.classList.toggle('is-targeted', chip.dataset.project === p.id);
   });
 
-  if (deckContainer && !prefersReducedMotion.matches) {
-    deckContainer.classList.add('is-dealing');
-    window.setTimeout(() => {
-      renderDeck();
-      requestAnimationFrame(() => deckContainer.classList.remove('is-dealing'));
-    }, 150);
-  } else {
-    renderDeck();
+  if (triggerPulse) {
+    spawnRipple(node.x, node.y, 120);
+    atlasHud?.classList.add('is-locked');
+    window.setTimeout(() => atlasHud?.classList.remove('is-locked'), 600);
   }
 }
 
-lensBtns.forEach(btn => btn.addEventListener('click', () => setAudienceLens(btn.dataset.lens)));
-deckPrevBtn?.addEventListener('click', () => setDeckActive(deckActiveIndex - 1));
-deckNextBtn?.addEventListener('click', () => setDeckActive(deckActiveIndex + 1));
+function aimSphereToNode(idx) {
+  const n = nodes[idx];
+  if (!n) return;
+  // Compute rotation angles that bring (ux, uy, uz) cleanly toward the front (+Z)
+  targetRotY = Math.atan2(-n.ux, n.uz);
+  targetRotX = Math.asin(Math.max(-0.85, Math.min(0.85, n.uy))) * 0.55;
+  velY = 0;
+  velX = 0;
+}
 
-renderDeck();
+function getBlueprintTarget(idx) {
+  const cols = atlasW > 1180 ? 6 : atlasW > 640 ? 6 : 3;
+  const rows = Math.ceil(projects.length / cols);
+  const col = idx % cols;
+  const row = Math.floor(idx / cols);
 
-// Horizon 18-Build Quick-Launch Ribbon
+  if (atlasW > 1180) {
+    // 6x3 architectural matrix positioned cleanly ABOVE the bottom-right Telemetry HUD
+    const leftPad = Math.max(515, atlasW * 0.365);
+    const rightPad = 72;
+    const topPad = 90;
+    const maxBottomY = Math.max(270, atlasH - 458);
+    const spanX = Math.max(420, atlasW - leftPad - rightPad);
+    const spanY = Math.max(156, maxBottomY - topPad);
+    return {
+      tx: leftPad + (cols > 1 ? (col / (cols - 1)) * spanX : spanX / 2),
+      ty: topPad + (rows > 1 ? (row / (rows - 1)) * spanY : spanY / 2)
+    };
+  }
+  const padX = 56;
+  const padY = 38;
+  const spanX = Math.max(200, atlasW - padX * 2);
+  const spanY = Math.max(160, atlasH - padY * 2 - 18);
+  return {
+    tx: padX + (cols > 1 ? (col / (cols - 1)) * spanX : spanX / 2),
+    ty: padY + (rows > 1 ? (row / (rows - 1)) * spanY : spanY / 2)
+  };
+}
+
+function initPhysicsImpulse() {
+  const { cx, cy } = getAtlasCenter();
+  nodes.forEach((n, i) => {
+    const a = (i / nodes.length) * Math.PI * 2;
+    n.vx = Math.cos(a) * (4 + (i % 3) * 1.5);
+    n.vy = Math.sin(a) * (4 + ((i + 1) % 3) * 1.5);
+    if (!Number.isFinite(n.x)) {
+      n.x = cx;
+      n.y = cy;
+    }
+  });
+}
+
+function setAtlasMode(mode) {
+  atlasMode = mode;
+  atlasModeBtns.forEach(btn => {
+    const active = btn.dataset.atlasMode === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  if (atlasHint) atlasHint.textContent = modeHints[mode] || modeHints.orbit;
+  if (mode === 'physics') initPhysicsImpulse();
+  targetRotY = null;
+  targetRotX = null;
+  playSynth('mode');
+}
+
+atlasModeBtns.forEach(btn => btn.addEventListener('click', () => setAtlasMode(btn.dataset.atlasMode)));
+
+atlasFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    atlasFilter = btn.dataset.atlasFilter;
+    atlasFilterBtns.forEach(b => {
+      const active = b.dataset.atlasFilter === atlasFilter;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    const firstMatch = nodes.findIndex(n => nodeMatchesFilter(n));
+    if (firstMatch !== -1) {
+      updateAtlasHud(firstMatch, true);
+      if (atlasMode === 'orbit') aimSphereToNode(firstMatch);
+    }
+    playSynth('click', firstMatch >= 0 ? firstMatch : 0);
+  });
+});
+
+hudPrevBtn?.addEventListener('click', () => {
+  const next = (lockedIdx - 1 + nodes.length) % nodes.length;
+  updateAtlasHud(next, true);
+  if (atlasMode === 'orbit') aimSphereToNode(next);
+  playSynth('click', next);
+});
+
+hudNextBtn?.addEventListener('click', () => {
+  const next = (lockedIdx + 1) % nodes.length;
+  updateAtlasHud(next, true);
+  if (atlasMode === 'orbit') aimSphereToNode(next);
+  playSynth('click', next);
+});
+
+surpriseBtn?.addEventListener('click', () => {
+  let pick = Math.floor(Math.random() * nodes.length);
+  if (pick === lockedIdx) pick = (pick + 1) % nodes.length;
+  updateAtlasHud(pick, true);
+  if (atlasMode === 'orbit') {
+    aimSphereToNode(pick);
+    // Add celebratory spin momentum that eases into the target!
+    rotY -= Math.PI * 0.85;
+  } else if (atlasMode === 'physics') {
+    initPhysicsImpulse();
+  }
+  playSynth('mode');
+});
+
+// Canvas pointer interactions: Drag to spin 3D globe, hover to lock, click to open!
+function findHitNode(x, y) {
+  let best = -1;
+  let bestDist = 34;
+  // Prefer front-most nodes (higher depth)
+  const ordered = [...nodes].sort((a, b) => b.depth - a.depth);
+  for (const n of ordered) {
+    const d = Math.hypot(n.x - x, n.y - y);
+    if (d < bestDist) {
+      bestDist = d;
+      best = n.idx;
+    }
+  }
+  return best;
+}
+
+if (atlasCanvas) {
+  atlasCanvas.addEventListener('pointerdown', e => {
+    const rect = atlasCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    mouseX = x;
+    mouseY = y;
+    pointerStartX = x;
+    pointerStartY = y;
+    lastPointerX = x;
+    lastPointerY = y;
+    pointerDownTime = performance.now();
+    targetRotY = null;
+    targetRotX = null;
+
+    const hit = findHitNode(x, y);
+    if (atlasMode === 'physics' && hit === -1) {
+      isGravityWell = true;
+      spawnRipple(x, y, 160);
+    } else {
+      isDraggingAtlas = true;
+      atlasCanvas.classList.add('is-dragging');
+    }
+    atlasCanvas.setPointerCapture?.(e.pointerId);
+  });
+
+  atlasCanvas.addEventListener('pointermove', e => {
+    const rect = atlasCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    mouseX = x;
+    mouseY = y;
+
+    if (isDraggingAtlas && atlasMode === 'orbit') {
+      const dx = x - lastPointerX;
+      const dy = y - lastPointerY;
+      velY = dx * 0.0052;
+      velX = dy * 0.0042;
+      rotY += velY;
+      rotX = Math.max(-1.05, Math.min(1.05, rotX + velX));
+      lastPointerX = x;
+      lastPointerY = y;
+      return;
+    }
+
+    const hit = findHitNode(x, y);
+    if (hit !== hoveredIdx) {
+      hoveredIdx = hit;
+      atlasCanvas.classList.toggle('is-hovering-node', hit !== -1);
+      if (hit !== -1) {
+        updateAtlasHud(hit, false);
+        playSynth('hover', hit);
+      }
+    }
+  });
+
+  const endPointer = e => {
+    const rect = atlasCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const moved = Math.hypot(x - pointerStartX, y - pointerStartY);
+    const elapsed = performance.now() - pointerDownTime;
+
+    isDraggingAtlas = false;
+    isGravityWell = false;
+    atlasCanvas.classList.remove('is-dragging');
+
+    if (moved < 9 && elapsed < 360) {
+      const hit = findHitNode(x, y);
+      if (hit !== -1) {
+        updateAtlasHud(hit, true);
+        playSynth('click', hit);
+        // Click an already-locked star (or tap directly) to open its full case study!
+        openProject(nodes[hit].project.id);
+      } else {
+        spawnRipple(x, y, 90);
+      }
+    }
+  };
+
+  atlasCanvas.addEventListener('pointerup', endPointer);
+  atlasCanvas.addEventListener('pointercancel', () => {
+    isDraggingAtlas = false;
+    isGravityWell = false;
+    atlasCanvas.classList.remove('is-dragging');
+  });
+  atlasCanvas.addEventListener('pointerleave', () => {
+    mouseX = -9999;
+    mouseY = -9999;
+    hoveredIdx = -1;
+    atlasCanvas.classList.remove('is-hovering-node');
+  });
+}
+
+function drawAtlasFrame(now) {
+  if (atlasCtx && currentView === 'overview') {
+    const t = now * 0.001;
+    const { cx, cy, radius } = getAtlasCenter();
+    atlasCtx.clearRect(0, 0, atlasW, atlasH);
+
+    // 1. Subtle deep-space background stars
+    for (const s of bgStars) {
+      const sx = s.u * atlasW;
+      const sy = s.v * atlasH;
+      const pulse = prefersReducedMotion.matches ? 1 : 0.72 + 0.28 * Math.sin(t * 1.4 + s.twinkle);
+      atlasCtx.fillStyle = `rgba(245, 242, 235, ${(s.a * pulse).toFixed(3)})`;
+      atlasCtx.beginPath();
+      atlasCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
+      atlasCtx.fill();
+    }
+
+    // 2. Architectural Cartographer's Reticle & Azimuth Drafting Rings
+    if (atlasMode === 'orbit') {
+      atlasCtx.save();
+      atlasCtx.translate(cx, cy);
+      // Outer degree ring
+      atlasCtx.strokeStyle = 'rgba(245, 242, 235, 0.075)';
+      atlasCtx.lineWidth = 1;
+      atlasCtx.beginPath();
+      atlasCtx.arc(0, 0, radius * 1.16, 0, Math.PI * 2);
+      atlasCtx.stroke();
+
+      // Dashed amber orbital ring
+      atlasCtx.setLineDash([4, 8]);
+      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.16)';
+      atlasCtx.beginPath();
+      atlasCtx.arc(0, 0, radius * 0.84, 0, Math.PI * 2);
+      atlasCtx.stroke();
+      atlasCtx.setLineDash([]);
+
+      // Inner core ring
+      atlasCtx.strokeStyle = 'rgba(245, 242, 235, 0.09)';
+      atlasCtx.beginPath();
+      atlasCtx.arc(0, 0, radius * 0.36, 0, Math.PI * 2);
+      atlasCtx.stroke();
+
+      // Cardinal drafting ticks (N, E, S, W)
+      atlasCtx.fillStyle = 'rgba(242, 184, 75, 0.42)';
+      atlasCtx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      atlasCtx.textAlign = 'center';
+      atlasCtx.textBaseline = 'middle';
+      const tickR = radius * 1.24;
+      atlasCtx.fillText('000° N', 0, -tickR);
+      atlasCtx.fillText('180° S', 0, tickR);
+      atlasCtx.fillText('090° E', tickR + 8, 0);
+      atlasCtx.fillText('270° W', -tickR - 8, 0);
+
+      // Subtle central drafting crosshair
+      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.22)';
+      atlasCtx.beginPath();
+      atlasCtx.moveTo(-10, 0);
+      atlasCtx.lineTo(10, 0);
+      atlasCtx.moveTo(0, -10);
+      atlasCtx.lineTo(0, 10);
+      atlasCtx.stroke();
+      atlasCtx.restore();
+    } else if (atlasMode === 'blueprint') {
+      // Architectural blueprint coordinate lines
+      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.07)';
+      atlasCtx.lineWidth = 1;
+      const step = 64;
+      for (let gx = (atlasW % step) / 2; gx < atlasW; gx += step) {
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(gx, 0);
+        atlasCtx.lineTo(gx, atlasH);
+        atlasCtx.stroke();
+      }
+      for (let gy = (atlasH % step) / 2; gy < atlasH; gy += step) {
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(0, gy);
+        atlasCtx.lineTo(atlasW, gy);
+        atlasCtx.stroke();
+      }
+    } else if (atlasMode === 'physics' && isGravityWell && mouseX > 0) {
+      // Glowing golden gravity well indicator
+      const g = atlasCtx.createRadialGradient(mouseX, mouseY, 4, mouseX, mouseY, 150);
+      g.addColorStop(0, 'rgba(242, 184, 75, 0.32)');
+      g.addColorStop(1, 'rgba(242, 184, 75, 0)');
+      atlasCtx.fillStyle = g;
+      atlasCtx.beginPath();
+      atlasCtx.arc(mouseX, mouseY, 150, 0, Math.PI * 2);
+      atlasCtx.fill();
+    }
+
+    // 3. Update Node Positions by Active Mode
+    if (atlasMode === 'orbit') {
+      if (targetRotY !== null && targetRotX !== null) {
+        let dY = ((targetRotY - rotY + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        rotY += dY * 0.085;
+        rotX += (targetRotX - rotX) * 0.085;
+        if (Math.abs(dY) < 0.008 && Math.abs(targetRotX - rotX) < 0.008) {
+          targetRotY = null;
+          targetRotX = null;
+        }
+      } else if (!isDraggingAtlas && !prefersReducedMotion.matches) {
+        if (hoveredIdx === -1) {
+          velY = velY * 0.96 + 0.0021 * 0.04;
+          velX *= 0.94;
+          rotY += velY;
+          rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
+        } else {
+          velY *= 0.85;
+          velX *= 0.85;
+        }
+      }
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const fov = radius * 3.1;
+
+      for (const n of nodes) {
+        // Rotate around Y then X
+        const x1 = n.ux * cosY + n.uz * sinY;
+        const z1 = -n.ux * sinY + n.uz * cosY;
+        const y2 = n.uy * cosX - z1 * sinX;
+        const z2 = n.uy * sinX + z1 * cosX;
+
+        const persp = fov / (fov - z2 * radius);
+        const tx = cx + x1 * radius * persp;
+        const ty = cy + y2 * radius * persp;
+
+        n.x += (tx - n.x) * 0.22;
+        n.y += (ty - n.y) * 0.22;
+        n.depth = z2; // -1 (back) to +1 (front)
+        n.scale = 0.62 + (z2 + 1) * 0.34;
+      }
+    } else if (atlasMode === 'blueprint') {
+      for (const n of nodes) {
+        const { tx, ty } = getBlueprintTarget(n.idx);
+        n.x += (tx - n.x) * 0.14;
+        n.y += (ty - n.y) * 0.14;
+        n.depth = 0.7;
+        n.scale = 1.0;
+      }
+    } else if (atlasMode === 'physics') {
+      const minX = atlasW > 1180 ? 450 : 38;
+      const maxX = atlasW - 42;
+      const minY = 80;
+      const maxY = atlasH - 46;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        // Gentle centering pull
+        a.vx += (cx - a.x) * 0.0007;
+        a.vy += (cy - a.y) * 0.0007;
+
+        // Node-to-node soft repulsion so all 18 remain readable
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const minDist = atlasW > 1180 ? 92 : 62;
+          if (dist < minDist) {
+            const push = ((minDist - dist) / minDist) * 0.45;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.vx -= nx * push;
+            a.vy -= ny * push;
+            b.vx += nx * push;
+            b.vy += ny * push;
+          }
+        }
+
+        // Cursor interaction: repel on move, attract strongly on hold (Gravity Well!)
+        if (mouseX > 0 && mouseY > 0) {
+          const dx = mouseX - a.x;
+          const dy = mouseY - a.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (isGravityWell && dist < 340) {
+            const pull = 0.55;
+            a.vx += (dx / dist) * pull;
+            a.vy += (dy / dist) * pull;
+          } else if (!isGravityWell && dist < 130) {
+            const push = ((130 - dist) / 130) * 1.1;
+            a.vx -= (dx / dist) * push;
+            a.vy -= (dy / dist) * push;
+          }
+        }
+
+        a.vx *= 0.965;
+        a.vy *= 0.965;
+        a.x += a.vx;
+        a.y += a.vy;
+
+        // Soft wall bounce + live bounce off the floating Telemetry HUD card!
+        if (a.x < minX) { a.x = minX; a.vx = Math.abs(a.vx) * 0.8; }
+        if (a.x > maxX) { a.x = maxX; a.vx = -Math.abs(a.vx) * 0.8; }
+        if (a.y < minY) { a.y = minY; a.vy = Math.abs(a.vy) * 0.8; }
+        if (a.y > maxY) { a.y = maxY; a.vy = -Math.abs(a.vy) * 0.8; }
+
+        if (atlasW > 1180) {
+          const hudLeft = atlasW - 442;
+          const hudTop = atlasH - 420;
+          if (a.x > hudLeft && a.y > hudTop) {
+            const penLeft = a.x - hudLeft;
+            const penTop = a.y - hudTop;
+            if (penLeft < penTop) {
+              a.x = hudLeft;
+              a.vx = -Math.abs(a.vx) * 0.85 - 0.6;
+            } else {
+              a.y = hudTop;
+              a.vy = -Math.abs(a.vy) * 0.85 - 0.6;
+            }
+          }
+        }
+        a.depth = 0.65;
+        a.scale = 1.0;
+      }
+    }
+
+    // 4. Draw Constellation Filaments Connecting Nearby Matching Stars
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      const aMatch = nodeMatchesFilter(a);
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const bMatch = nodeMatchesFilter(b);
+        if (!aMatch || !bMatch) continue;
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        const maxLink = atlasMode === 'blueprint' ? 175 : radius * 0.78;
+        if (dist < maxLink) {
+          const sameCat = a.project.category === b.project.category;
+          const strength = (1 - dist / maxLink) * (sameCat ? 0.28 : 0.1);
+          atlasCtx.strokeStyle = sameCat
+            ? `rgba(242, 184, 75, ${strength.toFixed(3)})`
+            : `rgba(245, 242, 235, ${strength.toFixed(3)})`;
+          atlasCtx.lineWidth = sameCat ? 1.15 : 0.7;
+          atlasCtx.beginPath();
+          atlasCtx.moveTo(a.x, a.y);
+          atlasCtx.lineTo(b.x, b.y);
+          atlasCtx.stroke();
+        }
+      }
+    }
+
+    // 5. Draw Luminous Compass Bearing Laser to Active/Locked Star
+    const activeNode = nodes[hoveredIdx !== -1 ? hoveredIdx : lockedIdx];
+    if (activeNode) {
+      if (atlasMode === 'blueprint') {
+        atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.25)';
+        atlasCtx.setLineDash([3, 6]);
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(activeNode.x, 0);
+        atlasCtx.lineTo(activeNode.x, atlasH);
+        atlasCtx.moveTo(0, activeNode.y);
+        atlasCtx.lineTo(atlasW, activeNode.y);
+        atlasCtx.stroke();
+        atlasCtx.setLineDash([]);
+      } else {
+        const grad = atlasCtx.createLinearGradient(cx, cy, activeNode.x, activeNode.y);
+        grad.addColorStop(0, 'rgba(242, 184, 75, 0.08)');
+        grad.addColorStop(1, 'rgba(242, 184, 75, 0.65)');
+        atlasCtx.strokeStyle = grad;
+        atlasCtx.lineWidth = 1.4;
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(cx, cy);
+        atlasCtx.lineTo(activeNode.x, activeNode.y);
+        atlasCtx.stroke();
+      }
+    }
+
+    // 6. Draw Sonar Ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 3.2;
+      rp.alpha *= 0.93;
+      if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      atlasCtx.strokeStyle = `rgba(242, 184, 75, ${rp.alpha.toFixed(3)})`;
+      atlasCtx.lineWidth = 1.5;
+      atlasCtx.beginPath();
+      atlasCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      atlasCtx.stroke();
+    }
+
+    // 7. Depth-Sort & Render All 18 Build Beacons + Crisp Labels
+    const sorted = [...nodes].sort((a, b) => a.depth - b.depth);
+    for (const n of sorted) {
+      const match = nodeMatchesFilter(n);
+      const isFocused = n.idx === lockedIdx || n.idx === hoveredIdx;
+      const catColor =
+        n.project.category === 'business'
+          ? '#f2b84b'
+          : n.project.category === 'worlds'
+            ? '#ff9d5c'
+            : '#f5f2eb';
+
+      const alpha = match ? Math.min(1, 0.38 + (n.depth + 1) * 0.34) : 0.14;
+      const baseR = (isFocused ? 8.2 : 5.2) * n.scale;
+
+      // Halo glow for active or front-facing business/worlds nodes
+      if (isFocused) {
+        const halo = atlasCtx.createRadialGradient(n.x, n.y, 2, n.x, n.y, 28);
+        halo.addColorStop(0, 'rgba(242, 184, 75, 0.45)');
+        halo.addColorStop(1, 'rgba(242, 184, 75, 0)');
+        atlasCtx.fillStyle = halo;
+        atlasCtx.beginPath();
+        atlasCtx.arc(n.x, n.y, 28, 0, Math.PI * 2);
+        atlasCtx.fill();
+
+        // Precision target ring around locked star
+        atlasCtx.strokeStyle = '#f2b84b';
+        atlasCtx.lineWidth = 1.4;
+        atlasCtx.beginPath();
+        atlasCtx.arc(n.x, n.y, baseR + 6 + Math.sin(t * 4) * 1.5, 0, Math.PI * 2);
+        atlasCtx.stroke();
+      }
+
+      // Beacon core
+      atlasCtx.save();
+      atlasCtx.globalAlpha = alpha;
+      atlasCtx.fillStyle = isFocused ? '#ffd074' : catColor;
+      atlasCtx.beginPath();
+      atlasCtx.arc(n.x, n.y, baseR, 0, Math.PI * 2);
+      atlasCtx.fill();
+
+      // Subtle ring on matching nodes
+      if (match) {
+        atlasCtx.strokeStyle = 'rgba(8, 9, 11, 0.9)';
+        atlasCtx.lineWidth = 1.5;
+        atlasCtx.stroke();
+      }
+      atlasCtx.restore();
+
+      // Crisp legible labels for front stars, blueprint/physics nodes, or active star
+      const showLabel = isFocused || (match && (atlasMode !== 'orbit' || n.depth > -0.15));
+      if (showLabel) {
+        const label = `${pad2(n.idx + 1)} ${n.project.shortName || n.project.name}`;
+        atlasCtx.save();
+        atlasCtx.font = isFocused
+          ? '700 12px "DM Sans", system-ui, sans-serif'
+          : '500 11px "DM Sans", system-ui, sans-serif';
+        const tw = atlasCtx.measureText(label).width;
+        const boxW = tw + 12;
+        let boxX;
+        let boxY;
+
+        if (atlasMode === 'blueprint') {
+          boxX = Math.max(8, Math.min(atlasW - boxW - 8, n.x - boxW / 2));
+          boxY = n.y + baseR + 10;
+        } else {
+          const lx = n.x + baseR + 9;
+          const flipLeft = lx + boxW > atlasW - 12;
+          boxX = flipLeft ? n.x - baseR - 9 - boxW : lx - 5;
+          boxY = n.y - 10;
+        }
+
+        atlasCtx.globalAlpha = isFocused ? 0.98 : Math.min(0.88, alpha * 0.95);
+        atlasCtx.fillStyle = isFocused ? 'rgba(18, 21, 27, 0.94)' : 'rgba(8, 9, 11, 0.76)';
+        atlasCtx.beginPath();
+        atlasCtx.roundRect(boxX, boxY, boxW, 20, 999);
+        atlasCtx.fill();
+
+        if (isFocused) {
+          atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.65)';
+          atlasCtx.lineWidth = 1;
+          atlasCtx.stroke();
+        }
+
+        atlasCtx.fillStyle = isFocused ? '#ffd074' : '#f5f2eb';
+        atlasCtx.textAlign = 'left';
+        atlasCtx.textBaseline = 'middle';
+        atlasCtx.fillText(label, boxX + 6, boxY + 10.5);
+        atlasCtx.restore();
+      }
+    }
+  }
+
+  requestAnimationFrame(drawAtlasFrame);
+}
+
+window.addEventListener('resize', resizeAtlasCanvas);
+resizeAtlasCanvas();
+updateAtlasHud(0, false);
+requestAnimationFrame(drawAtlasFrame);
+
+// Horizon 18-Build Ribbon wired directly into the 3D Atlas!
 const horizonTrack = document.querySelector('#horizon-track');
 if (horizonTrack) {
   const chipsHtml = projects
     .map(
       (p, idx) => `
-      <button class="horizon-chip" type="button" data-project="${p.id}">
+      <button class="horizon-chip${idx === 0 ? ' is-targeted' : ''}" type="button" data-project="${p.id}" data-atlas-idx="${idx}">
         <em>${pad2(idx + 1)}</em>
         <span>${esc(p.name)}</span>
       </button>`
     )
     .join('');
-  // Duplicate once for seamless loop when motion is enabled
   horizonTrack.innerHTML = prefersReducedMotion.matches ? chipsHtml : chipsHtml + chipsHtml;
+
+  horizonTrack.querySelectorAll('.horizon-chip').forEach(chip => {
+    chip.addEventListener('mouseenter', () => {
+      const idx = Number(chip.dataset.atlasIdx);
+      updateAtlasHud(idx, true);
+      if (atlasMode === 'orbit') aimSphereToNode(idx);
+      playSynth('hover', idx);
+    });
+  });
 }
 
 /* ==========================================================================
-   VIEW 2 · SHOWCASE (Vertical Spine Shelf + Full-Stage Cinema Preview)
+   VIEW 2 · SHOWCASE (Vertical Spine Shelf + 3D Tilt + Build Anatomy X-Ray)
    ========================================================================== */
 
 const showcaseProjects = showcaseIds.map(id => byId[id]).filter(Boolean);
 let showcaseIdx = 0;
+let stageMode = 'preview'; // 'preview' | 'anatomy'
 
 const spineRail = document.querySelector('#spine-rail');
 const showcaseBarLabel = document.querySelector('#showcase-bar-label');
 const showcaseStatus = document.querySelector('#showcase-status');
 const showcaseViewport = document.querySelector('#showcase-viewport');
+const showcaseAnatomy = document.querySelector('#showcase-anatomy');
 const showcaseCaption = document.querySelector('#showcase-caption');
 const showcaseDossierLink = document.querySelector('#showcase-dossier-link');
 const showcaseKicker = document.querySelector('#showcase-kicker');
@@ -703,6 +1461,22 @@ const showcaseLiveText = document.querySelector('#showcase-live-text');
 const showcaseCaseBtn = document.querySelector('#showcase-case-btn');
 const showcasePrevBtn = document.querySelector('#showcase-prev');
 const showcaseNextBtn = document.querySelector('#showcase-next');
+const anatomyBtns = [...document.querySelectorAll('[data-stage-mode]')];
+
+function setStageMode(mode) {
+  stageMode = mode;
+  if (mode === 'anatomy') pauseStageVideo();
+  anatomyBtns.forEach(btn => {
+    const active = btn.dataset.stageMode === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  if (showcaseViewport) showcaseViewport.hidden = mode !== 'preview';
+  if (showcaseAnatomy) showcaseAnatomy.hidden = mode !== 'anatomy';
+  playSynth('click', mode === 'anatomy' ? 5 : 2);
+}
+
+anatomyBtns.forEach(btn => btn.addEventListener('click', () => setStageMode(btn.dataset.stageMode)));
 
 function renderSpineRail() {
   if (!spineRail) return;
@@ -723,7 +1497,10 @@ function renderSpineRail() {
     .join('');
 
   spineRail.querySelectorAll('.spine-item').forEach(btn => {
-    btn.addEventListener('click', () => setShowcaseSlide(Number(btn.dataset.spineIdx)));
+    btn.addEventListener('click', () => {
+      setShowcaseSlide(Number(btn.dataset.spineIdx));
+      playSynth('click', Number(btn.dataset.spineIdx));
+    });
   });
 }
 
@@ -767,6 +1544,31 @@ function setShowcaseSlide(index) {
     }
   }
 
+  if (showcaseAnatomy) {
+    showcaseAnatomy.innerHTML = `
+      <div class="anatomy-grid">
+        <div class="anatomy-card">
+          <span class="anatomy-step">01 · Starting Problem</span>
+          <h4>What needed fixing</h4>
+          <p>${esc(p.problem)}</p>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-step">02 · Build Approach</span>
+          <h4>Human direction + AI</h4>
+          <p>${esc(p.build)}</p>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-step">03 · Real Outcome</span>
+          <h4>What it unlocks</h4>
+          <p>${esc(p.result)}</p>
+        </div>
+      </div>
+      <div class="anatomy-foot">
+        <span><strong>Status:</strong> ${esc(p.status)}</span>
+        <span><strong>Audience:</strong> ${esc(p.audience)}</span>
+      </div>`;
+  }
+
   if (showcaseCaption) showcaseCaption.textContent = p.caption || p.summary;
   if (showcaseDossierLink) showcaseDossierLink.dataset.project = p.id;
   if (showcaseKicker) showcaseKicker.textContent = `${categoryLabels[p.category].toUpperCase()} · ${p.type.toUpperCase()}`;
@@ -804,19 +1606,26 @@ function setShowcaseSlide(index) {
   });
 }
 
-showcasePrevBtn?.addEventListener('click', () => setShowcaseSlide(showcaseIdx - 1));
-showcaseNextBtn?.addEventListener('click', () => setShowcaseSlide(showcaseIdx + 1));
+showcasePrevBtn?.addEventListener('click', () => {
+  setShowcaseSlide(showcaseIdx - 1);
+  playSynth('click', showcaseIdx);
+});
+showcaseNextBtn?.addEventListener('click', () => {
+  setShowcaseSlide(showcaseIdx + 1);
+  playSynth('click', showcaseIdx);
+});
 
 renderSpineRail();
 setShowcaseSlide(0);
 
 /* ==========================================================================
-   VIEW 3 · CLASSROOM & WORLDS (Dual-Plate Switcher + Sub-Filter)
+   VIEW 3 · CLASSROOM (Draggable Split-Curtain Sliders + Random Picker)
    ========================================================================== */
 
 const cwFilterBtns = [...document.querySelectorAll('[data-cw-filter]')];
 const worldsDuo = document.querySelector('#worlds-duo');
 const playWall = document.querySelector('#play-wall');
+const randomClassBtn = document.querySelector('#random-classroom-btn');
 
 cwFilterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -828,30 +1637,26 @@ cwFilterBtns.forEach(btn => {
     });
     if (worldsDuo) worldsDuo.hidden = mode === 'classroom';
     if (playWall) playWall.hidden = mode === 'worlds';
+    playSynth('click', 3);
   });
 });
 
-document.querySelectorAll('.plate-toggle-btn').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const target = btn.dataset.plateTarget;
-    const img = document.querySelector(`#plate-img-${target}`);
-    const wrap = document.querySelector(`[data-plate-card="${target}"]`);
-    if (img) {
-      img.src = btn.dataset.src;
-      img.alt = btn.dataset.alt || '';
-    }
-    if (wrap) {
-      wrap.classList.toggle('parchment-bg', btn.dataset.mode === 'parchment');
-    }
-    btn.closest('.plate-toggle')?.querySelectorAll('.plate-toggle-btn').forEach(b => {
-      b.classList.toggle('active', b === btn);
-    });
-  });
+document.querySelectorAll('.curtain-stage').forEach(stage => {
+  const range = stage.querySelector('.curtain-range');
+  if (!range) return;
+  const sync = () => stage.style.setProperty('--split', `${range.value}%`);
+  range.addEventListener('input', sync);
+  sync();
+});
+
+randomClassBtn?.addEventListener('click', () => {
+  const id = classroomLiveIds[Math.floor(Math.random() * classroomLiveIds.length)];
+  playSynth('mode');
+  openProject(id);
 });
 
 /* ==========================================================================
-   VIEW 4 · ALL 18 DIRECTORY (Two-Pane Sticky Live Contact Sheet + Visual Wall)
+   VIEW 4 · ALL 18 DIRECTORY (Two-Pane Live Contact Sheet + Visual Wall)
    ========================================================================== */
 
 const archiveEl = document.querySelector('#archive');
@@ -925,9 +1730,7 @@ function getFilteredProjects() {
 function renderArchive() {
   if (!archiveEl) return;
   const list = getFilteredProjects();
-  if (countLabel) {
-    countLabel.textContent = `${list.length} of ${projects.length} builds`;
-  }
+  if (countLabel) countLabel.textContent = `${list.length} of ${projects.length} builds`;
 
   contactSheetLayout?.classList.toggle('is-wall', activeLayout === 'wall');
   archiveEl.className = `archive ${activeLayout === 'wall' ? 'view-wall' : 'view-directory'}`;
@@ -968,12 +1771,13 @@ function renderArchive() {
 
   archiveEl.innerHTML = list
     .map(p => {
-      const num = pad2(projects.findIndex(item => item.id === p.id) + 1);
+      const idx = projects.findIndex(item => item.id === p.id);
+      const num = pad2(idx + 1);
       const isGh = p.url && p.url.includes('github.com/');
       const pillText = isGh ? 'GitHub ↗' : 'Open ↗';
       const selected = p.id === activePedestalId ? ' is-selected' : '';
       return `
-        <div class="dir-row${selected}" data-row-id="${p.id}">
+        <div class="dir-row${selected}" data-row-id="${p.id}" data-row-idx="${idx}">
           <span class="dir-num">${num}</span>
           <button class="dir-main" type="button" data-project="${p.id}" aria-label="Open ${esc(p.name)} case study">
             <img class="dir-thumb${p.fitContain ? ' parchment' : ''}" src="assets/${p.image}" alt="" loading="lazy">
@@ -995,7 +1799,13 @@ function renderArchive() {
 
   archiveEl.querySelectorAll('.dir-row').forEach(row => {
     const id = row.dataset.rowId;
-    row.addEventListener('mouseenter', () => updatePedestal(id));
+    const idx = Number(row.dataset.rowIdx);
+    row.addEventListener('mouseenter', () => {
+      if (activePedestalId !== id) {
+        updatePedestal(id);
+        playSynth('hover', idx);
+      }
+    });
     row.addEventListener('focusin', () => updatePedestal(id));
   });
 
@@ -1011,6 +1821,7 @@ filterBtns.forEach(btn => {
       b.setAttribute('aria-pressed', String(active));
     });
     renderArchive();
+    playSynth('click', 1);
   });
 });
 
@@ -1028,10 +1839,59 @@ layoutBtns.forEach(btn => {
       b.setAttribute('aria-pressed', String(active));
     });
     renderArchive();
+    playSynth('click', 4);
   });
 });
 
 renderArchive();
+
+/* ==========================================================================
+   POINTER-REACTIVE 3D TILT, TUNGSTEN SPOTLIGHTS & LIVE LINCOLN CLOCK
+   ========================================================================== */
+
+if (isFinePointer.matches && !prefersReducedMotion.matches) {
+  document.querySelectorAll('.tilt-surface, .tilt-card').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      const maxDeg = el.classList.contains('tilt-surface') ? 3.5 : 5;
+      el.style.setProperty('--rx', `${(-py * maxDeg).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${(px * maxDeg).toFixed(2)}deg`);
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--sx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--sy', `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+// Live Lincoln, Nebraska Clock (America/Chicago)
+const lincolnClock = document.querySelector('#lincoln-clock');
+function updateLincolnClock() {
+  if (!lincolnClock) return;
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago',
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short'
+    }).format(new Date());
+    lincolnClock.textContent = `Lincoln · ${fmt}`;
+  } catch {
+    lincolnClock.textContent = 'Lincoln, NE';
+  }
+}
+updateLincolnClock();
+window.setInterval(updateLincolnClock, 30000);
 
 /* ==========================================================================
    SMOKED OBSIDIAN CASE-STUDY MODAL
@@ -1204,7 +2064,6 @@ dialog?.addEventListener('close', () => {
   }
 });
 
-// Delegated project case-study trigger across the entire page
 document.addEventListener('click', e => {
   const trigger = e.target.closest('[data-project]');
   if (!trigger) return;
@@ -1212,6 +2071,7 @@ document.addEventListener('click', e => {
   const id = trigger.dataset.project;
   if (id && byId[id]) {
     e.preventDefault();
+    playSynth('click', projects.findIndex(p => p.id === id));
     openProject(id);
   }
 });
@@ -1224,7 +2084,6 @@ const cmdDialog = document.querySelector('#cmd-dialog');
 const cmdInput = document.querySelector('#cmd-input');
 const cmdResults = document.querySelector('#cmd-results');
 const cmdTrigger = document.querySelector('#cmd-trigger');
-const mastheadJumpBtn = document.querySelector('#masthead-jump-btn');
 const cmdCloseBtn = document.querySelector('#cmd-close');
 
 let cmdItems = [];
@@ -1339,7 +2198,6 @@ function closeCmdPalette() {
 }
 
 cmdTrigger?.addEventListener('click', openCmdPalette);
-mastheadJumpBtn?.addEventListener('click', openCmdPalette);
 cmdCloseBtn?.addEventListener('click', closeCmdPalette);
 cmdDialog?.addEventListener('click', e => {
   if (e.target === cmdDialog) closeCmdPalette();
@@ -1362,7 +2220,7 @@ cmdInput?.addEventListener('keydown', e => {
 });
 
 /* ==========================================================================
-   Copy Portfolio Link & Keyboard Shortcuts
+   COPY LINK & GLOBAL KEYBOARD CONTROLS
    ========================================================================== */
 
 const copyBtn = document.querySelector('#copy-link');
@@ -1412,14 +2270,16 @@ document.addEventListener('keydown', e => {
   if (cmdDialog?.open || typing) return;
 
   if (currentView === 'overview' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    setDeckActive(deckActiveIndex + (e.key === 'ArrowRight' ? 1 : -1));
+    const next = (lockedIdx + (e.key === 'ArrowRight' ? 1 : -1) + nodes.length) % nodes.length;
+    updateAtlasHud(next, true);
+    if (atlasMode === 'orbit') aimSphereToNode(next);
   } else if (currentView === 'showcase' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
     setShowcaseSlide(showcaseIdx + (e.key === 'ArrowRight' ? 1 : -1));
   }
 });
 
 /* ==========================================================================
-   URL Hash Sync (Supports All Clean Routes + Legacy Routes + #project/<id>)
+   URL HASH ROUTING (Clean Routes + Legacy Aliases + #project/<id>)
    ========================================================================== */
 
 function routeFromHash() {
@@ -1437,6 +2297,7 @@ function routeFromHash() {
 
   const legacyMap = {
     '': ['overview', null],
+    atlas: ['overview', null],
     overview: ['overview', null],
     cover: ['overview', null],
     home: ['overview', null],
