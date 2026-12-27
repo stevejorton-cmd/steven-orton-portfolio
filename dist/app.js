@@ -654,9 +654,9 @@ const atlasFilterBtns = [...document.querySelectorAll('[data-atlas-filter]')];
 const atlasHint = document.querySelector('#atlas-hint span:last-child');
 
 const modeHints = {
-  orbit: 'Drag to spin the 3D sphere · Scroll near sphere to zoom · Hover any star to lock · Click to open',
-  blueprint: 'Architectural coordinate matrix · Hover any node for drafting crosshairs · Click to inspect',
-  physics: 'Move cursor to sling nodes · Click & hold empty space for a luminous gravity well · Click a node to open'
+  orbit: 'Drag to spin · Scroll to zoom · Click any build to open',
+  blueprint: 'Hover a bay to cross-reference · Click any build to open',
+  physics: 'Move cursor to push · Hold empty space to pull · Click to open'
 };
 
 let atlasW = 1440;
