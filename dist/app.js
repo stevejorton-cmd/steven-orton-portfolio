@@ -832,32 +832,65 @@ function aimSphereToNode(idx) {
   velX = 0;
 }
 
-function getBlueprintTarget(idx) {
-  const cols = atlasW > 1180 ? 6 : atlasW > 640 ? 6 : 3;
-  const rows = Math.ceil(projects.length / cols);
-  const col = idx % cols;
-  const row = Math.floor(idx / cols);
-
-  if (atlasW > 1180) {
-    // 6x3 architectural matrix framed cleanly between hero copy, top toolbar, and Telemetry HUD
-    const leftPad = Math.max(568, atlasW * 0.405);
-    const rightPad = 82;
-    const topPad = 148;
-    const maxBottomY = Math.max(296, Math.min(314, atlasH - 446));
-    const spanX = Math.max(460, atlasW - leftPad - rightPad);
-    const spanY = Math.max(148, maxBottomY - topPad);
+function getBlueprintLayout() {
+  const isWide = atlasW > 1180;
+  const cols = 3;
+  const rows = Math.ceil(projects.length / cols); // 6 rows on 18 builds
+  if (isWide) {
+    // Full-height drafting plate aligned cleanly between hero copy (r≈495) and HUD column (x=atlasW-426)
+    const hudW = 386;
+    const rightMargin = 40;
+    const hudX = atlasW - rightMargin - hudW;
+    const gap = 20;
+    const copyClear = 526;
+    const plateX = Math.max(copyClear, hudX - 492);
+    const plateW = hudX - gap - plateX;
+    const plateY = 82;
+    const plateH = Math.max(520, atlasH - 100);
     return {
-      tx: leftPad + (cols > 1 ? (col / (cols - 1)) * spanX : spanX / 2),
-      ty: topPad + (rows > 1 ? (row / (rows - 1)) * spanY : spanY / 2)
+      isWide: true,
+      cols,
+      rows,
+      plateX,
+      plateY,
+      plateW,
+      plateH,
+      panelX: hudX,
+      panelY: plateY,
+      panelW: hudW,
+      panelH: Math.max(210, Math.min(266, atlasH - 520)),
+      leftX: plateX + 78,
+      rightX: plateX + plateW - 78,
+      topY: plateY + 86,
+      bottomY: plateY + plateH - 60
     };
   }
-  const padX = 56;
-  const padY = 38;
-  const spanX = Math.max(200, atlasW - padX * 2);
-  const spanY = Math.max(160, atlasH - padY * 2 - 18);
+  const mbCols = atlasW > 640 ? 6 : 3;
+  const mbRows = Math.ceil(projects.length / mbCols);
   return {
-    tx: padX + (cols > 1 ? (col / (cols - 1)) * spanX : spanX / 2),
-    ty: padY + (rows > 1 ? (row / (rows - 1)) * spanY : spanY / 2)
+    isWide: false,
+    cols: mbCols,
+    rows: mbRows,
+    plateX: 16,
+    plateY: 16,
+    plateW: Math.max(200, atlasW - 32),
+    plateH: Math.max(160, atlasH - 32),
+    leftX: 56,
+    rightX: Math.max(180, atlasW - 56),
+    topY: 42,
+    bottomY: Math.max(180, atlasH - 54)
+  };
+}
+
+function getBlueprintTarget(idx) {
+  const L = getBlueprintLayout();
+  const col = idx % L.cols;
+  const row = Math.floor(idx / L.cols);
+  const spanX = Math.max(120, L.rightX - L.leftX);
+  const spanY = Math.max(120, L.bottomY - L.topY);
+  return {
+    tx: L.leftX + (L.cols > 1 ? (col / (L.cols - 1)) * spanX : spanX / 2),
+    ty: L.topY + (L.rows > 1 ? (row / (L.rows - 1)) * spanY : spanY / 2)
   };
 }
 
@@ -1560,7 +1593,15 @@ function drawAtlasFrame(now) {
       atlasCtx.stroke();
       atlasCtx.restore();
     } else if (atlasMode === 'blueprint') {
-      // 2-tier archival drafting grid across full canvas
+      const L = getBlueprintLayout();
+      const { cols, rows, plateX, plateY, plateW, plateH } = L;
+      const activeBlueIdx = hoveredIdx !== -1 ? hoveredIdx : lockedIdx;
+      const activeCol = activeBlueIdx % cols;
+      const activeRow = Math.floor(activeBlueIdx / cols);
+      const activeProj = projects[activeBlueIdx] || projects[0];
+      const activeNodeObj = nodes[activeBlueIdx];
+
+      // 1. Subtle 2-tier archival drafting grid across full canvas
       const minor = 32;
       const major = 128;
       atlasCtx.strokeStyle = 'rgba(214, 209, 197, 0.34)';
@@ -1592,63 +1633,63 @@ function drawAtlasFrame(now) {
         atlasCtx.stroke();
       }
 
-      // Compute exact bounding plate around the 6×3 schematic matrix
-      const cols = atlasW > 1180 ? 6 : atlasW > 640 ? 6 : 3;
-      const rows = Math.ceil(projects.length / cols);
-      const t0 = getBlueprintTarget(0);
-      const tLast = getBlueprintTarget(projects.length - 1);
-      const padL = atlasW > 1180 ? 82 : 34;
-      const padR = atlasW > 1180 ? 78 : 34;
-      const padT = atlasW > 1180 ? 64 : 44;
-      const padB = atlasW > 1180 ? 54 : 38;
-      const plateX = t0.tx - padL;
-      const plateY = t0.ty - padT;
-      const plateW = tLast.tx + padR - plateX;
-      const plateH = tLast.ty + padB - plateY;
+      // Faint crosshair ticks at major intersections
+      atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.16)';
+      atlasCtx.lineWidth = 0.8;
+      for (let gx = (atlasW % major) / 2; gx < atlasW; gx += major) {
+        for (let gy = (atlasH % major) / 2; gy < atlasH; gy += major) {
+          atlasCtx.beginPath();
+          atlasCtx.moveTo(gx - 4, gy);
+          atlasCtx.lineTo(gx + 4, gy);
+          atlasCtx.moveTo(gx, gy - 4);
+          atlasCtx.lineTo(gx, gy + 4);
+          atlasCtx.stroke();
+        }
+      }
 
-      // Soft backlit glow lifting the drafting plate off Chalk paper
+      // 2. Soft backlit glow behind the full-height 3×6 Schematic Plate
       const plateGlow = atlasCtx.createRadialGradient(
         plateX + plateW * 0.5,
-        plateY + plateH * 0.5,
+        plateY + plateH * 0.45,
         40,
         plateX + plateW * 0.5,
-        plateY + plateH * 0.5,
+        plateY + plateH * 0.45,
         Math.max(plateW, plateH) * 0.72
       );
-      plateGlow.addColorStop(0, 'rgba(0, 105, 125, 0.13)');
-      plateGlow.addColorStop(0.65, 'rgba(133, 90, 0, 0.045)');
+      plateGlow.addColorStop(0, 'rgba(0, 105, 125, 0.12)');
+      plateGlow.addColorStop(0.65, 'rgba(133, 90, 0, 0.04)');
       plateGlow.addColorStop(1, 'rgba(243, 241, 236, 0)');
       atlasCtx.fillStyle = plateGlow;
       atlasCtx.beginPath();
-      atlasCtx.roundRect(plateX - 42, plateY - 34, plateW + 84, plateH + 68, 28);
+      atlasCtx.roundRect(plateX - 28, plateY - 24, plateW + 56, plateH + 48, 28);
       atlasCtx.fill();
 
-      // Translucent architectural drafting sheet
+      // 3. Full-Height Translucent Architectural Schematic Sheet
       atlasCtx.save();
-      atlasCtx.fillStyle = 'rgba(255, 255, 255, 0.54)';
+      atlasCtx.fillStyle = 'rgba(255, 255, 255, 0.58)';
       atlasCtx.beginPath();
       atlasCtx.roundRect(plateX, plateY, plateW, plateH, 16);
       atlasCtx.fill();
       atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.34)';
-      atlasCtx.lineWidth = 1.2;
+      atlasCtx.lineWidth = 1.25;
       atlasCtx.stroke();
 
-      // Inner ochre drafting rule
+      // Inner Ochre hairline frame
       atlasCtx.strokeStyle = 'rgba(133, 90, 0, 0.22)';
       atlasCtx.lineWidth = 0.85;
       atlasCtx.beginPath();
       atlasCtx.roundRect(plateX + 6, plateY + 6, plateW - 12, plateH - 12, 11);
       atlasCtx.stroke();
 
-      // Corner L-bracket registration marks (#00697D + #B8391B North-West)
-      const bk = 16;
-      const corners = [
-        [plateX - 6, plateY - 6, 1, 1, '#B8391B'],
-        [plateX + plateW + 6, plateY - 6, -1, 1, '#00697D'],
-        [plateX - 6, plateY + plateH + 6, 1, -1, '#00697D'],
-        [plateX + plateW + 6, plateY + plateH + 6, -1, -1, '#855A00']
+      // Four Corner Registration L-Brackets
+      const bk = 15;
+      const plateCorners = [
+        [plateX - 5, plateY - 5, 1, 1, '#B8391B'],
+        [plateX + plateW + 5, plateY - 5, -1, 1, '#00697D'],
+        [plateX - 5, plateY + plateH + 5, 1, -1, '#00697D'],
+        [plateX + plateW + 5, plateY + plateH + 5, -1, -1, '#855A00']
       ];
-      for (const [bx, by, dx, dy, color] of corners) {
+      for (const [bx, by, dx, dy, color] of plateCorners) {
         atlasCtx.strokeStyle = color;
         atlasCtx.lineWidth = 1.8;
         atlasCtx.beginPath();
@@ -1658,50 +1699,34 @@ function drawAtlasFrame(now) {
         atlasCtx.stroke();
       }
 
-      // Plate Header Stamp & Semantic Legend (desktop)
-      if (atlasW > 900) {
-        atlasCtx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-        atlasCtx.textAlign = 'left';
-        atlasCtx.textBaseline = 'middle';
-        atlasCtx.fillStyle = '#00697D';
-        atlasCtx.fillText('FIG. 02  ·  6×3 INDEX MATRIX  ·  18 BUILDS', plateX + 18, plateY + 20);
-
-        // Right-aligned live cluster counts legend
-        const legY = plateY + 20;
-        const items = [
-          ['WORLDS · 01', '#B8391B'],
-          ['CLASSROOM · 12', '#1B7A48'],
-          ['BUSINESS · 05', '#00697D']
-        ];
-        let legX = plateX + plateW - 18;
-        atlasCtx.textAlign = 'right';
-        for (const [lbl, col] of items) {
-          atlasCtx.fillStyle = '#454F5B';
-          atlasCtx.fillText(lbl, legX, legY);
-          const lw = atlasCtx.measureText(lbl).width;
-          atlasCtx.fillStyle = col;
-          atlasCtx.beginPath();
-          atlasCtx.arc(legX - lw - 9, legY, 3.2, 0, Math.PI * 2);
-          atlasCtx.fill();
-          legX -= lw + 26;
-        }
-      }
-
-      // Coordinate Rulers: Columns (A..F) along top & Rows (R01..R03) along left
-      const activeBlueIdx = hoveredIdx !== -1 ? hoveredIdx : lockedIdx;
-      const activeCol = activeBlueIdx % cols;
-      const activeRow = Math.floor(activeBlueIdx / cols);
-      atlasCtx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      atlasCtx.textAlign = 'center';
+      // Plate Header Stamp
+      atlasCtx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      atlasCtx.textAlign = 'left';
       atlasCtx.textBaseline = 'middle';
+      atlasCtx.fillStyle = '#00697D';
+      atlasCtx.fillText(L.isWide ? 'FIG. 02  ·  3×6 SCHEMATIC MATRIX' : 'FIG. 02  ·  INDEX MATRIX', plateX + 18, plateY + 23);
+      atlasCtx.textAlign = 'right';
+      atlasCtx.fillStyle = '#855A00';
+      atlasCtx.fillText(`${String(projects.length).padStart(2, '0')} BUILDS`, plateX + plateW - 18, plateY + 23);
 
+      // Subtle divider under header stamp
+      atlasCtx.strokeStyle = 'rgba(214, 209, 197, 0.85)';
+      atlasCtx.lineWidth = 1;
+      atlasCtx.beginPath();
+      atlasCtx.moveTo(plateX + 16, plateY + 38);
+      atlasCtx.lineTo(plateX + plateW - 16, plateY + 38);
+      atlasCtx.stroke();
+
+      // 4. Coordinate Rulers: COL A..C (top) & R01..R06 (left)
+      atlasCtx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      atlasCtx.textBaseline = 'middle';
       for (let c = 0; c < cols; c++) {
         const { tx } = getBlueprintTarget(c);
         const isAct = c === activeCol;
         const letter = String.fromCharCode(65 + c);
+        atlasCtx.textAlign = 'center';
         atlasCtx.fillStyle = isAct ? '#B8391B' : '#626C78';
-        atlasCtx.fillText(`COL ${letter}`, tx, plateY - 12);
-        // Ruler tick
+        atlasCtx.fillText(L.isWide ? `COL ${letter}` : letter, tx, plateY - 12);
         atlasCtx.strokeStyle = isAct ? '#B8391B' : 'rgba(133, 90, 0, 0.35)';
         atlasCtx.lineWidth = isAct ? 1.6 : 1;
         atlasCtx.beginPath();
@@ -1709,7 +1734,6 @@ function drawAtlasFrame(now) {
         atlasCtx.lineTo(tx, plateY + 4);
         atlasCtx.stroke();
       }
-
       for (let r = 0; r < rows; r++) {
         const { ty } = getBlueprintTarget(r * cols);
         const isAct = r === activeRow;
@@ -1724,66 +1748,257 @@ function drawAtlasFrame(now) {
         atlasCtx.stroke();
       }
 
-      // Subtle glowing schematic bay plates behind each of the 18 nodes
-      if (atlasW > 1180) {
-        for (let idx = 0; idx < projects.length; idx++) {
-          const p = projects[idx];
-          const n = nodes[idx];
-          const { tx, ty } = getBlueprintTarget(idx);
-          const col = idx % cols;
-          const row = Math.floor(idx / cols);
-          const isAct = idx === activeBlueIdx;
-          const match = n ? nodeMatchesFilter(n) : true;
-          const catCol =
-            p.category === 'business'
-              ? '#00697D'
-              : p.category === 'worlds'
-                ? '#B8391B'
-                : '#1B7A48';
-          const bayW = 122;
-          const bayH = 60;
-          const bx = tx - bayW / 2;
-          const by = ty - 22;
+      // 5. Spacious Full-Height Schematic Bay Cards (3×6 on desktop)
+      if (L.isWide) {
+          const bayW = Math.min(138, Math.floor((plateW - 56) / cols) - 6);
+          const bayH = 82;
+          for (let idx = 0; idx < projects.length; idx++) {
+            const p = projects[idx];
+            const n = nodes[idx];
+            const { tx, ty } = getBlueprintTarget(idx);
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+            const isAct = idx === activeBlueIdx;
+            const match = n ? nodeMatchesFilter(n) : true;
+            const catCol =
+              p.category === 'business'
+                ? '#00697D'
+                : p.category === 'worlds'
+                  ? '#B8391B'
+                  : '#1B7A48';
+            const bx = tx - bayW / 2;
+            const by = ty - 26;
 
+            atlasCtx.save();
+            atlasCtx.globalAlpha = match ? 1 : 0.24;
+
+            // Subtle card lift glow when active
+            if (isAct) {
+              atlasCtx.shadowColor = 'rgba(0, 105, 125, 0.22)';
+              atlasCtx.shadowBlur = 16;
+              atlasCtx.shadowOffsetY = 4;
+            }
+
+            atlasCtx.fillStyle = isAct ? '#FFFFFF' : 'rgba(255, 255, 255, 0.80)';
+            atlasCtx.beginPath();
+            atlasCtx.roundRect(bx, by, bayW, bayH, 10);
+            atlasCtx.fill();
+            atlasCtx.shadowBlur = 0;
+            atlasCtx.shadowOffsetY = 0;
+
+            atlasCtx.strokeStyle = isAct ? '#B8391B' : 'rgba(214, 209, 197, 0.96)';
+            atlasCtx.lineWidth = isAct ? 1.65 : 1;
+            atlasCtx.stroke();
+
+            // Category accent bar along top-left edge
+            atlasCtx.fillStyle = isAct ? '#B8391B' : catCol;
+            atlasCtx.beginPath();
+            atlasCtx.roundRect(bx + 10, by + 7, 20, 2.8, 999);
+            atlasCtx.fill();
+
+            // Grid coordinate stamp (e.g. A·1) in top-right of bay
+            atlasCtx.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            atlasCtx.textAlign = 'right';
+            atlasCtx.textBaseline = 'middle';
+            atlasCtx.fillStyle = isAct ? '#B8391B' : '#626C78';
+            atlasCtx.fillText(`${String.fromCharCode(65 + col)}·${row + 1}`, bx + bayW - 9, by + 10);
+
+            // Clean status micro-tag centered below the pill with generous breathing room
+            atlasCtx.font = '600 8px ui-monospace, SFMono-Regular, Menlo, monospace';
+            atlasCtx.textAlign = 'center';
+            atlasCtx.fillStyle = isAct ? '#00697D' : '#626C78';
+            const shortStat = /live/i.test(p.status)
+              ? 'LIVE'
+              : /proto/i.test(p.status)
+                ? 'PROTOTYPE'
+                : /demo/i.test(p.status)
+                  ? 'DEMO'
+                  : 'BUILD';
+            atlasCtx.fillText(shortStat, tx, by + bayH - 10);
+            atlasCtx.restore();
+          }
+
+          // 6. Upper-Right Live Architectural Title Block & Cluster Telemetry Sheet
+          // Aligned flush with the Telemetry HUD card directly underneath!
+          const px = L.panelX;
+          const py = L.panelY;
+          const pw = L.panelW;
+          const ph = L.panelH;
+
+          const bizN = projects.filter(p => p.category === 'business').length;
+          const clsN = projects.filter(p => p.category === 'learning').length;
+          const wrdN = projects.filter(p => p.category === 'worlds').length;
+          const liveN = projects.filter(p => /live/i.test(p.status)).length;
+          const protoN = projects.filter(p => /proto|demo/i.test(p.status)).length;
+
+          // Soft backing shadow
           atlasCtx.save();
-          atlasCtx.globalAlpha = match ? 1 : 0.25;
-          atlasCtx.fillStyle = isAct ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.72)';
-          atlasCtx.beginPath();
-          atlasCtx.roundRect(bx, by, bayW, bayH, 10);
-          atlasCtx.fill();
+          atlasCtx.shadowColor = 'rgba(21, 25, 30, 0.06)';
+          atlasCtx.shadowBlur = 20;
+          atlasCtx.shadowOffsetY = 8;
+          atlasCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        atlasCtx.beginPath();
+        atlasCtx.roundRect(px, py, pw, ph, 16);
+        atlasCtx.fill();
+        atlasCtx.shadowBlur = 0;
+        atlasCtx.shadowOffsetY = 0;
 
-          atlasCtx.strokeStyle = isAct ? '#B8391B' : 'rgba(214, 209, 197, 0.95)';
-          atlasCtx.lineWidth = isAct ? 1.5 : 1;
-          atlasCtx.stroke();
+        atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.34)';
+        atlasCtx.lineWidth = 1.2;
+        atlasCtx.stroke();
 
-          // Tiny category accent bar along top-left edge
-          atlasCtx.fillStyle = isAct ? '#B8391B' : catCol;
-          atlasCtx.beginPath();
-          atlasCtx.roundRect(bx + 10, by + 6, 18, 2.6, 999);
-          atlasCtx.fill();
+        // Connector bus line dropping from Title Block straight into the Telemetry HUD below
+        atlasCtx.strokeStyle = 'rgba(184, 57, 27, 0.45)';
+        atlasCtx.lineWidth = 1.4;
+        atlasCtx.setLineDash([3, 4]);
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(px + pw * 0.5, py + ph);
+        atlasCtx.lineTo(px + pw * 0.5, py + ph + 18);
+        atlasCtx.stroke();
+        atlasCtx.setLineDash([]);
 
-          // Grid coordinate stamp (e.g. A·1) in top-right of bay
-          atlasCtx.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        // Title Block Header
+        atlasCtx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        atlasCtx.textAlign = 'left';
+        atlasCtx.textBaseline = 'middle';
+        atlasCtx.fillStyle = '#00697D';
+        atlasCtx.fillText('TITLE BLOCK  ·  SHEET 02 / 03', px + 18, py + 22);
+
+        // Live active coordinate pill in top-right
+        const coordLabel = `${String.fromCharCode(65 + activeCol)}·${activeRow + 1} · ${String(activeNodeObj?.bearing ?? 24).padStart(3, '0')}°`;
+        const cw = atlasCtx.measureText(coordLabel).width + 16;
+        atlasCtx.fillStyle = '#B8391B';
+        atlasCtx.beginPath();
+        atlasCtx.roundRect(px + pw - 18 - cw, py + 12, cw, 20, 999);
+        atlasCtx.fill();
+        atlasCtx.fillStyle = '#FFFFFF';
+        atlasCtx.textAlign = 'center';
+        atlasCtx.fillText(coordLabel, px + pw - 18 - cw / 2, py + 22);
+
+        // Hairline rule
+        atlasCtx.strokeStyle = '#D6D1C5';
+        atlasCtx.lineWidth = 1;
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(px + 18, py + 40);
+        atlasCtx.lineTo(px + pw - 18, py + 40);
+        atlasCtx.stroke();
+
+        // Cluster Distribution Horizontal Bar Chart (left 64% of panel)
+        const barX = px + 18;
+        const barW = pw - 134;
+        const bars = [
+          { label: 'CLASSROOM', count: clsN, color: '#1B7A48', rgb: '27, 122, 72' },
+          { label: 'BUSINESS', count: bizN, color: '#00697D', rgb: '0, 105, 125' },
+          { label: 'WORLDS', count: wrdN, color: '#B8391B', rgb: '184, 57, 27' }
+        ];
+        bars.forEach((b, i) => {
+          const by = py + 62 + i * 38;
+          const pct = Math.round((b.count / projects.length) * 100);
+          atlasCtx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+          atlasCtx.textAlign = 'left';
+          atlasCtx.fillStyle = '#15191E';
+          atlasCtx.fillText(b.label, barX, by);
           atlasCtx.textAlign = 'right';
-          atlasCtx.textBaseline = 'middle';
-          atlasCtx.fillStyle = isAct ? '#B8391B' : '#626C78';
-          atlasCtx.fillText(`${String.fromCharCode(65 + col)}·${row + 1}`, bx + bayW - 9, by + 10);
-          atlasCtx.restore();
-        }
-      }
+          atlasCtx.fillStyle = '#626C78';
+          atlasCtx.fillText(`${String(b.count).padStart(2, '0')} · ${pct}%`, barX + barW, by);
 
-      // Faint crosshair intersection ticks at grid points
-      atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.16)';
-      atlasCtx.lineWidth = 0.8;
-      for (let gx = (atlasW % major) / 2; gx < atlasW; gx += major) {
-        for (let gy = (atlasH % major) / 2; gy < atlasH; gy += major) {
+          // Track
+          atlasCtx.fillStyle = '#EAE7DF';
           atlasCtx.beginPath();
-          atlasCtx.moveTo(gx - 4, gy);
-          atlasCtx.lineTo(gx + 4, gy);
-          atlasCtx.moveTo(gx, gy - 4);
-          atlasCtx.lineTo(gx, gy + 4);
-          atlasCtx.stroke();
+          atlasCtx.roundRect(barX, by + 11, barW, 8, 999);
+          atlasCtx.fill();
+
+          // Filled glowing bar
+          const fw = Math.max(10, (b.count / projects.length) * barW);
+          atlasCtx.fillStyle = b.color;
+          atlasCtx.beginPath();
+          atlasCtx.roundRect(barX, by + 11, fw, 8, 999);
+          atlasCtx.fill();
+        });
+
+        // Mini 3×6 Radar Locator (right 36% of panel)
+        const radX = px + pw - 96;
+        const radY = py + 54;
+        const radW = 78;
+        const radH = 104;
+        atlasCtx.fillStyle = 'rgba(243, 241, 236, 0.85)';
+        atlasCtx.strokeStyle = '#D6D1C5';
+        atlasCtx.lineWidth = 1;
+        atlasCtx.beginPath();
+        atlasCtx.roundRect(radX, radY, radW, radH, 8);
+        atlasCtx.fill();
+        atlasCtx.stroke();
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const ri = r * cols + c;
+            if (ri >= projects.length) continue;
+            const dx = radX + 16 + c * 23;
+            const dy = radY + 13 + r * 15.5;
+            const isActDot = ri === activeBlueIdx;
+            const dotCol =
+              isActDot
+                ? '#B8391B'
+                : projects[ri].category === 'business'
+                  ? '#00697D'
+                  : projects[ri].category === 'worlds'
+                    ? '#B8391B'
+                    : '#1B7A48';
+            if (isActDot) {
+              atlasCtx.strokeStyle = 'rgba(184, 57, 27, 0.55)';
+              atlasCtx.lineWidth = 1.2;
+              atlasCtx.beginPath();
+              atlasCtx.arc(dx, dy, 6.2 + Math.sin(t * 4) * 0.8, 0, Math.PI * 2);
+              atlasCtx.stroke();
+            }
+            atlasCtx.fillStyle = dotCol;
+            atlasCtx.beginPath();
+            atlasCtx.arc(dx, dy, isActDot ? 3.5 : 2.3, 0, Math.PI * 2);
+            atlasCtx.fill();
+          }
         }
+
+        // Bottom 3 Mini-Metric Tiles inside Title Block
+        const tileY = py + ph - 68;
+        const tileW = (pw - 52) / 3;
+        const tileH = 50;
+        const metrics = [
+          { num: String(liveN).padStart(2, '0'), lbl: 'LIVE SITES', col: '#1B7A48' },
+          { num: String(protoN).padStart(2, '0'), lbl: 'PROTOTYPES', col: '#855A00' },
+          { num: String(projects.length).padStart(2, '0'), lbl: 'TOTAL BUILDS', col: '#00697D' }
+        ];
+        metrics.forEach((m, i) => {
+          const tx = px + 18 + i * (tileW + 8);
+          atlasCtx.fillStyle = '#F3F1EC';
+          atlasCtx.strokeStyle = '#D6D1C5';
+          atlasCtx.lineWidth = 1;
+          atlasCtx.beginPath();
+          atlasCtx.roundRect(tx, tileY, tileW, tileH, 9);
+          atlasCtx.fill();
+          atlasCtx.stroke();
+
+          atlasCtx.font = '700 18px "Fraunces", Georgia, serif';
+          atlasCtx.textAlign = 'left';
+          atlasCtx.fillStyle = m.col;
+          atlasCtx.fillText(m.num, tx + 11, tileY + 20);
+
+          atlasCtx.font = '700 7.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          atlasCtx.fillStyle = '#626C78';
+          atlasCtx.fillText(m.lbl, tx + 11, tileY + 37);
+        });
+
+        // Horizontal signal bus trace linking active row straight to Title Block
+        const activeTarget = getBlueprintTarget(activeBlueIdx);
+        atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.40)';
+        atlasCtx.lineWidth = 1.25;
+        atlasCtx.setLineDash([4, 5]);
+        atlasCtx.beginPath();
+        atlasCtx.moveTo(plateX + plateW, activeTarget.ty);
+        atlasCtx.lineTo(px, Math.min(py + ph - 18, Math.max(py + 18, activeTarget.ty)));
+        atlasCtx.stroke();
+        atlasCtx.setLineDash([]);
+
+        atlasCtx.restore();
       }
       atlasCtx.restore();
     } else if (atlasMode === 'physics' && isGravityWell && mouseX > 0) {
@@ -1979,25 +2194,26 @@ function drawAtlasFrame(now) {
     // 5. Draw Glowing Compass Bearing Sightline to Active/Locked Star
     if (activeNode) {
       if (atlasMode === 'blueprint') {
-        // Soft luminous drafting crosshair glow
+        const L = getBlueprintLayout();
+        // Soft luminous drafting crosshair glow clipped cleanly inside schematic plate
         atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.14)';
         atlasCtx.lineWidth = 4.5;
         atlasCtx.beginPath();
-        atlasCtx.moveTo(activeNode.x, 0);
-        atlasCtx.lineTo(activeNode.x, atlasH);
-        atlasCtx.moveTo(0, activeNode.y);
-        atlasCtx.lineTo(atlasW, activeNode.y);
+        atlasCtx.moveTo(activeNode.x, L.plateY);
+        atlasCtx.lineTo(activeNode.x, L.plateY + L.plateH);
+        atlasCtx.moveTo(L.plateX, activeNode.y);
+        atlasCtx.lineTo(L.plateX + L.plateW, activeNode.y);
         atlasCtx.stroke();
 
-        // Crisp dashed Terracotta / Teal sightline
-        atlasCtx.strokeStyle = 'rgba(184, 57, 27, 0.48)';
+        // Crisp dashed Terracotta sightline inside schematic plate
+        atlasCtx.strokeStyle = 'rgba(184, 57, 27, 0.52)';
         atlasCtx.lineWidth = 1.15;
         atlasCtx.setLineDash([5, 6]);
         atlasCtx.beginPath();
-        atlasCtx.moveTo(activeNode.x, 0);
-        atlasCtx.lineTo(activeNode.x, atlasH);
-        atlasCtx.moveTo(0, activeNode.y);
-        atlasCtx.lineTo(atlasW, activeNode.y);
+        atlasCtx.moveTo(activeNode.x, L.plateY);
+        atlasCtx.lineTo(activeNode.x, L.plateY + L.plateH);
+        atlasCtx.moveTo(L.plateX, activeNode.y);
+        atlasCtx.lineTo(L.plateX + L.plateW, activeNode.y);
         atlasCtx.stroke();
         atlasCtx.setLineDash([]);
       } else {
