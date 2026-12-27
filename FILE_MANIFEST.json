@@ -288,8 +288,8 @@
     },
     {
       "path": "dist/index.html",
-      "size_bytes": 44110,
-      "sha256": "13d45348ed5cf068cdfa5ad9edd034362bc6331ef76a472b9d08f611c63e3015"
+      "size_bytes": 44119,
+      "sha256": "0cae607b287ba52f3bfb72c85d221d7b6a4200b1de72ece73459e0030288459f"
     },
     {
       "path": "dist/styles.css",
