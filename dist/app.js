@@ -1029,55 +1029,56 @@ function drawAtlasFrame(now) {
     const { cx, cy, radius } = getAtlasCenter();
     atlasCtx.clearRect(0, 0, atlasW, atlasH);
 
-    // 1. Subtle deep-space background stars
+    // 1. Subtle archival drafting specks on Chalk paper
     for (const s of bgStars) {
       const sx = s.u * atlasW;
       const sy = s.v * atlasH;
       const pulse = prefersReducedMotion.matches ? 1 : 0.72 + 0.28 * Math.sin(t * 1.4 + s.twinkle);
-      atlasCtx.fillStyle = `rgba(245, 242, 235, ${(s.a * pulse).toFixed(3)})`;
+      atlasCtx.fillStyle = `rgba(98, 108, 120, ${(s.a * 0.65 * pulse).toFixed(3)})`;
       atlasCtx.beginPath();
       atlasCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
       atlasCtx.fill();
     }
 
-    // 2. Architectural Cartographer's Reticle & Azimuth Drafting Rings
+    // 2. Architectural Cartographer's Reticle & Azimuth Drafting Rings (Chalk Ink)
     if (atlasMode === 'orbit') {
       atlasCtx.save();
       atlasCtx.translate(cx, cy);
-      // Outer degree ring
-      atlasCtx.strokeStyle = 'rgba(245, 242, 235, 0.075)';
-      atlasCtx.lineWidth = 1;
+      // Outer degree ring (#D6D1C5)
+      atlasCtx.strokeStyle = 'rgba(214, 209, 197, 0.95)';
+      atlasCtx.lineWidth = 1.2;
       atlasCtx.beginPath();
       atlasCtx.arc(0, 0, radius * 1.16, 0, Math.PI * 2);
       atlasCtx.stroke();
 
-      // Dashed amber orbital ring
+      // Dashed Petrol Teal orbital ring (#00697D)
       atlasCtx.setLineDash([4, 8]);
-      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.16)';
+      atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.34)';
       atlasCtx.beginPath();
       atlasCtx.arc(0, 0, radius * 0.84, 0, Math.PI * 2);
       atlasCtx.stroke();
       atlasCtx.setLineDash([]);
 
-      // Inner core ring
-      atlasCtx.strokeStyle = 'rgba(245, 242, 235, 0.09)';
+      // Inner Ochre core ring (#855A00)
+      atlasCtx.strokeStyle = 'rgba(133, 90, 0, 0.26)';
       atlasCtx.beginPath();
       atlasCtx.arc(0, 0, radius * 0.36, 0, Math.PI * 2);
       atlasCtx.stroke();
 
-      // Cardinal drafting ticks (N, E, S, W)
-      atlasCtx.fillStyle = 'rgba(242, 184, 75, 0.42)';
-      atlasCtx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      // Cardinal drafting ticks (North in #B8391B Terracotta, E/S/W in #855A00 Ochre)
+      atlasCtx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
       atlasCtx.textAlign = 'center';
       atlasCtx.textBaseline = 'middle';
       const tickR = radius * 1.24;
+      atlasCtx.fillStyle = '#B8391B';
       atlasCtx.fillText('000° N', 0, -tickR);
+      atlasCtx.fillStyle = '#855A00';
       atlasCtx.fillText('180° S', 0, tickR);
       atlasCtx.fillText('090° E', tickR + 8, 0);
       atlasCtx.fillText('270° W', -tickR - 8, 0);
 
-      // Subtle central drafting crosshair
-      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.22)';
+      // Central drafting crosshair (#00697D)
+      atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.45)';
       atlasCtx.beginPath();
       atlasCtx.moveTo(-10, 0);
       atlasCtx.lineTo(10, 0);
@@ -1086,8 +1087,8 @@ function drawAtlasFrame(now) {
       atlasCtx.stroke();
       atlasCtx.restore();
     } else if (atlasMode === 'blueprint') {
-      // Architectural blueprint coordinate lines
-      atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.07)';
+      // Architectural blueprint drafting lines (#D6D1C5)
+      atlasCtx.strokeStyle = 'rgba(214, 209, 197, 0.65)';
       atlasCtx.lineWidth = 1;
       const step = 64;
       for (let gx = (atlasW % step) / 2; gx < atlasW; gx += step) {
@@ -1103,10 +1104,10 @@ function drawAtlasFrame(now) {
         atlasCtx.stroke();
       }
     } else if (atlasMode === 'physics' && isGravityWell && mouseX > 0) {
-      // Glowing golden gravity well indicator
+      // Magnetic Petrol Teal gravity well indicator
       const g = atlasCtx.createRadialGradient(mouseX, mouseY, 4, mouseX, mouseY, 150);
-      g.addColorStop(0, 'rgba(242, 184, 75, 0.32)');
-      g.addColorStop(1, 'rgba(242, 184, 75, 0)');
+      g.addColorStop(0, 'rgba(0, 105, 125, 0.28)');
+      g.addColorStop(1, 'rgba(0, 105, 125, 0)');
       atlasCtx.fillStyle = g;
       atlasCtx.beginPath();
       atlasCtx.arc(mouseX, mouseY, 150, 0, Math.PI * 2);
@@ -1155,7 +1156,7 @@ function drawAtlasFrame(now) {
         n.x += (tx - n.x) * 0.22;
         n.y += (ty - n.y) * 0.22;
         n.depth = z2; // -1 (back) to +1 (front)
-        n.scale = 0.62 + (z2 + 1) * 0.34;
+        n.scale = 0.64 + (z2 + 1) * 0.32;
       }
     } else if (atlasMode === 'blueprint') {
       for (const n of nodes) {
@@ -1173,11 +1174,9 @@ function drawAtlasFrame(now) {
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
-        // Gentle centering pull
         a.vx += (cx - a.x) * 0.0007;
         a.vy += (cy - a.y) * 0.0007;
 
-        // Node-to-node soft repulsion so all 18 remain readable
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dx = b.x - a.x;
@@ -1195,7 +1194,6 @@ function drawAtlasFrame(now) {
           }
         }
 
-        // Cursor interaction: repel on move, attract strongly on hold (Gravity Well!)
         if (mouseX > 0 && mouseY > 0) {
           const dx = mouseX - a.x;
           const dy = mouseY - a.y;
@@ -1216,7 +1214,6 @@ function drawAtlasFrame(now) {
         a.x += a.vx;
         a.y += a.vy;
 
-        // Soft wall bounce + live bounce off the floating Telemetry HUD card!
         if (a.x < minX) { a.x = minX; a.vx = Math.abs(a.vx) * 0.8; }
         if (a.x > maxX) { a.x = maxX; a.vx = -Math.abs(a.vx) * 0.8; }
         if (a.y < minY) { a.y = minY; a.vy = Math.abs(a.vy) * 0.8; }
@@ -1242,7 +1239,7 @@ function drawAtlasFrame(now) {
       }
     }
 
-    // 4. Draw Constellation Filaments Connecting Nearby Matching Stars
+    // 4. Draw Constellation Filaments Connecting Nearby Matching Stars (Chalk Ink)
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       const aMatch = nodeMatchesFilter(a);
@@ -1254,11 +1251,13 @@ function drawAtlasFrame(now) {
         const maxLink = atlasMode === 'blueprint' ? 175 : radius * 0.78;
         if (dist < maxLink) {
           const sameCat = a.project.category === b.project.category;
-          const strength = (1 - dist / maxLink) * (sameCat ? 0.28 : 0.1);
+          const strength = (1 - dist / maxLink) * (sameCat ? 0.36 : 0.14);
           atlasCtx.strokeStyle = sameCat
-            ? `rgba(242, 184, 75, ${strength.toFixed(3)})`
-            : `rgba(245, 242, 235, ${strength.toFixed(3)})`;
-          atlasCtx.lineWidth = sameCat ? 1.15 : 0.7;
+            ? a.project.category === 'business'
+              ? `rgba(0, 105, 125, ${strength.toFixed(3)})`
+              : `rgba(27, 122, 72, ${strength.toFixed(3)})`
+            : `rgba(98, 108, 120, ${strength.toFixed(3)})`;
+          atlasCtx.lineWidth = sameCat ? 1.25 : 0.75;
           atlasCtx.beginPath();
           atlasCtx.moveTo(a.x, a.y);
           atlasCtx.lineTo(b.x, b.y);
@@ -1267,12 +1266,12 @@ function drawAtlasFrame(now) {
       }
     }
 
-    // 5. Draw Luminous Compass Bearing Laser to Active/Locked Star
+    // 5. Draw Compass Bearing Sightline to Active/Locked Star (#B8391B Terracotta / #00697D Teal)
     const activeNode = nodes[hoveredIdx !== -1 ? hoveredIdx : lockedIdx];
     if (activeNode) {
       if (atlasMode === 'blueprint') {
-        atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.25)';
-        atlasCtx.setLineDash([3, 6]);
+        atlasCtx.strokeStyle = 'rgba(0, 105, 125, 0.34)';
+        atlasCtx.setLineDash([4, 6]);
         atlasCtx.beginPath();
         atlasCtx.moveTo(activeNode.x, 0);
         atlasCtx.lineTo(activeNode.x, atlasH);
@@ -1282,10 +1281,10 @@ function drawAtlasFrame(now) {
         atlasCtx.setLineDash([]);
       } else {
         const grad = atlasCtx.createLinearGradient(cx, cy, activeNode.x, activeNode.y);
-        grad.addColorStop(0, 'rgba(242, 184, 75, 0.08)');
-        grad.addColorStop(1, 'rgba(242, 184, 75, 0.65)');
+        grad.addColorStop(0, 'rgba(0, 105, 125, 0.15)');
+        grad.addColorStop(1, 'rgba(184, 57, 27, 0.78)');
         atlasCtx.strokeStyle = grad;
-        atlasCtx.lineWidth = 1.4;
+        atlasCtx.lineWidth = 1.6;
         atlasCtx.beginPath();
         atlasCtx.moveTo(cx, cy);
         atlasCtx.lineTo(activeNode.x, activeNode.y);
@@ -1293,7 +1292,7 @@ function drawAtlasFrame(now) {
       }
     }
 
-    // 6. Draw Sonar Ripples
+    // 6. Draw Sonar Ripples (#00697D Petrol Teal)
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       rp.r += 3.2;
@@ -1302,41 +1301,40 @@ function drawAtlasFrame(now) {
         ripples.splice(i, 1);
         continue;
       }
-      atlasCtx.strokeStyle = `rgba(242, 184, 75, ${rp.alpha.toFixed(3)})`;
-      atlasCtx.lineWidth = 1.5;
+      atlasCtx.strokeStyle = `rgba(0, 105, 125, ${rp.alpha.toFixed(3)})`;
+      atlasCtx.lineWidth = 1.6;
       atlasCtx.beginPath();
       atlasCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
       atlasCtx.stroke();
     }
 
-    // 7. Depth-Sort & Render All 18 Build Beacons + Crisp Labels
+    // 7. Depth-Sort & Render All 18 Build Beacons + Crisp Paper Labels
     const sorted = [...nodes].sort((a, b) => a.depth - b.depth);
     for (const n of sorted) {
       const match = nodeMatchesFilter(n);
       const isFocused = n.idx === lockedIdx || n.idx === hoveredIdx;
       const catColor =
         n.project.category === 'business'
-          ? '#f2b84b'
+          ? '#00697D'
           : n.project.category === 'worlds'
-            ? '#ff9d5c'
-            : '#f5f2eb';
+            ? '#B8391B'
+            : '#1B7A48';
 
-      const alpha = match ? Math.min(1, 0.38 + (n.depth + 1) * 0.34) : 0.14;
-      const baseR = (isFocused ? 8.2 : 5.2) * n.scale;
+      const alpha = match ? Math.min(1, 0.42 + (n.depth + 1) * 0.34) : 0.16;
+      const baseR = (isFocused ? 8.4 : 5.4) * n.scale;
 
-      // Halo glow for active or front-facing business/worlds nodes
       if (isFocused) {
         const halo = atlasCtx.createRadialGradient(n.x, n.y, 2, n.x, n.y, 28);
-        halo.addColorStop(0, 'rgba(242, 184, 75, 0.45)');
-        halo.addColorStop(1, 'rgba(242, 184, 75, 0)');
+        halo.addColorStop(0, 'rgba(0, 105, 125, 0.28)');
+        halo.addColorStop(1, 'rgba(0, 105, 125, 0)');
         atlasCtx.fillStyle = halo;
         atlasCtx.beginPath();
         atlasCtx.arc(n.x, n.y, 28, 0, Math.PI * 2);
         atlasCtx.fill();
 
-        // Precision target ring around locked star
-        atlasCtx.strokeStyle = '#f2b84b';
-        atlasCtx.lineWidth = 1.4;
+        // Terracotta precision target ring around locked star
+        atlasCtx.strokeStyle = '#B8391B';
+        atlasCtx.lineWidth = 1.6;
         atlasCtx.beginPath();
         atlasCtx.arc(n.x, n.y, baseR + 6 + Math.sin(t * 4) * 1.5, 0, Math.PI * 2);
         atlasCtx.stroke();
@@ -1345,29 +1343,27 @@ function drawAtlasFrame(now) {
       // Beacon core
       atlasCtx.save();
       atlasCtx.globalAlpha = alpha;
-      atlasCtx.fillStyle = isFocused ? '#ffd074' : catColor;
+      atlasCtx.fillStyle = isFocused ? '#B8391B' : catColor;
       atlasCtx.beginPath();
       atlasCtx.arc(n.x, n.y, baseR, 0, Math.PI * 2);
       atlasCtx.fill();
 
-      // Subtle ring on matching nodes
       if (match) {
-        atlasCtx.strokeStyle = 'rgba(8, 9, 11, 0.9)';
-        atlasCtx.lineWidth = 1.5;
+        atlasCtx.strokeStyle = '#FFFFFF';
+        atlasCtx.lineWidth = 1.8;
         atlasCtx.stroke();
       }
       atlasCtx.restore();
 
-      // Crisp legible labels for front stars, blueprint/physics nodes, or active star
       const showLabel = isFocused || (match && (atlasMode !== 'orbit' || n.depth > -0.15));
       if (showLabel) {
         const label = `${pad2(n.idx + 1)} ${n.project.shortName || n.project.name}`;
         atlasCtx.save();
         atlasCtx.font = isFocused
           ? '700 12px "DM Sans", system-ui, sans-serif'
-          : '500 11px "DM Sans", system-ui, sans-serif';
+          : '600 11px "DM Sans", system-ui, sans-serif';
         const tw = atlasCtx.measureText(label).width;
-        const boxW = tw + 12;
+        const boxW = tw + 14;
         let boxX;
         let boxY;
 
@@ -1381,22 +1377,20 @@ function drawAtlasFrame(now) {
           boxY = n.y - 10;
         }
 
-        atlasCtx.globalAlpha = isFocused ? 0.98 : Math.min(0.88, alpha * 0.95);
-        atlasCtx.fillStyle = isFocused ? 'rgba(18, 21, 27, 0.94)' : 'rgba(8, 9, 11, 0.76)';
+        atlasCtx.globalAlpha = isFocused ? 0.99 : Math.min(0.92, alpha * 0.96);
+        atlasCtx.fillStyle = isFocused ? '#00697D' : 'rgba(255, 255, 255, 0.92)';
         atlasCtx.beginPath();
-        atlasCtx.roundRect(boxX, boxY, boxW, 20, 999);
+        atlasCtx.roundRect(boxX, boxY, boxW, 21, 999);
         atlasCtx.fill();
 
-        if (isFocused) {
-          atlasCtx.strokeStyle = 'rgba(242, 184, 75, 0.65)';
-          atlasCtx.lineWidth = 1;
-          atlasCtx.stroke();
-        }
+        atlasCtx.strokeStyle = isFocused ? '#00697D' : '#D6D1C5';
+        atlasCtx.lineWidth = 1;
+        atlasCtx.stroke();
 
-        atlasCtx.fillStyle = isFocused ? '#ffd074' : '#f5f2eb';
+        atlasCtx.fillStyle = isFocused ? '#FFFFFF' : '#15191E';
         atlasCtx.textAlign = 'left';
         atlasCtx.textBaseline = 'middle';
-        atlasCtx.fillText(label, boxX + 6, boxY + 10.5);
+        atlasCtx.fillText(label, boxX + 7, boxY + 11);
         atlasCtx.restore();
       }
     }

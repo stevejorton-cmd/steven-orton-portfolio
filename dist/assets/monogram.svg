@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- Outer architectural drafting rings -->
-  <circle cx="32" cy="32" r="24" stroke="#f5f2eb" stroke-opacity="0.22" stroke-width="1.25"/>
-  <circle cx="32" cy="32" r="16.5" stroke="#f5f2eb" stroke-opacity="0.1" stroke-width="1"/>
-  <!-- 4 tapered intercardinal drafting rays (NE, SE, SW, NW) -->
-  <path d="M47.2 16.8L35.4 31.2L32 32L32.8 28.6L47.2 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
-  <path d="M47.2 47.2L32.8 35.4L32 32L35.4 32.8L47.2 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
-  <path d="M16.8 47.2L28.6 32.8L32 32L31.2 35.4L16.8 47.2Z" fill="#f2b84b" fill-opacity="0.62"/>
-  <path d="M16.8 16.8L31.2 28.6L32 32L28.6 31.2L16.8 16.8Z" fill="#f2b84b" fill-opacity="0.82"/>
-  <!-- Faceted cardinal compass needles: North in luminous Signal Amber -->
-  <path d="M32 4.5L36.2 27.8L32 32V4.5Z" fill="#ffd074"/>
-  <path d="M32 4.5L27.8 27.8L32 32V4.5Z" fill="#f2b84b"/>
-  <!-- East, South, West in faceted Warm Platinum -->
-  <path d="M59.5 32L36.2 36.2L32 32H59.5Z" fill="#c7c3ba"/>
-  <path d="M59.5 32L36.2 27.8L32 32H59.5Z" fill="#f5f2eb"/>
-  <path d="M32 59.5L27.8 36.2L32 32V59.5Z" fill="#c7c3ba"/>
-  <path d="M32 59.5L36.2 36.2L32 32V59.5Z" fill="#f5f2eb"/>
-  <path d="M4.5 32L27.8 27.8L32 32H4.5Z" fill="#c7c3ba"/>
-  <path d="M4.5 32L27.8 36.2L32 32H4.5Z" fill="#f5f2eb"/>
-  <!-- Hollow obsidian jewel pivot -->
-  <circle cx="32" cy="32" r="3.8" fill="#08090b" stroke="#f2b84b" stroke-width="1.8"/>
+  <!-- Outer archival Chalk drafting rings -->
+  <circle cx="32" cy="32" r="24" stroke="#D6D1C5" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="16.5" stroke="#626C78" stroke-opacity="0.32" stroke-width="1"/>
+  <!-- 4 tapered intercardinal drafting rays in Burnished Ochre (#855A00) -->
+  <path d="M47.2 16.8L35.4 31.2L32 32L32.8 28.6L47.2 16.8Z" fill="#855A00" fill-opacity="0.9"/>
+  <path d="M47.2 47.2L32.8 35.4L32 32L35.4 32.8L47.2 47.2Z" fill="#855A00" fill-opacity="0.68"/>
+  <path d="M16.8 47.2L28.6 32.8L32 32L31.2 35.4L16.8 47.2Z" fill="#855A00" fill-opacity="0.68"/>
+  <path d="M16.8 16.8L31.2 28.6L32 32L28.6 31.2L16.8 16.8Z" fill="#855A00" fill-opacity="0.9"/>
+  <!-- Faceted cardinal needles: North in Burnt Terracotta (#B8391B) -->
+  <path d="M32 4.5L36.2 27.8L32 32V4.5Z" fill="#B8391B"/>
+  <path d="M32 4.5L27.8 27.8L32 32V4.5Z" fill="#8F2A12"/>
+  <!-- East, South, West in faceted Deep Petrol Teal (#00697D) & Slate Ink (#15191E) -->
+  <path d="M59.5 32L36.2 36.2L32 32H59.5Z" fill="#15191E"/>
+  <path d="M59.5 32L36.2 27.8L32 32H59.5Z" fill="#00697D"/>
+  <path d="M32 59.5L27.8 36.2L32 32V59.5Z" fill="#15191E"/>
+  <path d="M32 59.5L36.2 36.2L32 32V59.5Z" fill="#00697D"/>
+  <path d="M4.5 32L27.8 27.8L32 32H4.5Z" fill="#15191E"/>
+  <path d="M4.5 32L27.8 36.2L32 32H4.5Z" fill="#00697D"/>
+  <!-- Chalk jewel pivot -->
+  <circle cx="32" cy="32" r="3.8" fill="#F3F1EC" stroke="#15191E" stroke-width="1.8"/>
 </svg>

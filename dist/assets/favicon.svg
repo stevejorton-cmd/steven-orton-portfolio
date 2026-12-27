@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#12151b" stroke="#f2b84b" stroke-opacity="0.4" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="20" stroke="#f5f2eb" stroke-opacity="0.22" stroke-width="1.4"/>
-  <!-- Diagonal rays -->
-  <path d="M45 19L35 31L32 32L33 29L45 19Z" fill="#f2b84b" fill-opacity="0.8"/>
-  <path d="M45 45L33 35L32 32L35 33L45 45Z" fill="#f2b84b" fill-opacity="0.65"/>
-  <path d="M19 45L29 33L32 32L31 35L19 45Z" fill="#f2b84b" fill-opacity="0.65"/>
-  <path d="M19 19L31 29L32 32L29 31L19 19Z" fill="#f2b84b" fill-opacity="0.8"/>
-  <!-- Cardinal points (bold for crisp 16px browser tab legibility) -->
-  <path d="M32 7L36.8 27.2L32 32L27.2 27.2L32 7Z" fill="#f2b84b"/>
-  <path d="M57 32L36.8 36.8L32 32L36.8 27.2L57 32Z" fill="#f5f2eb"/>
-  <path d="M32 57L27.2 36.8L32 32L36.8 36.8L32 57Z" fill="#f5f2eb"/>
-  <path d="M7 32L27.2 27.2L32 32L27.2 36.8L7 32Z" fill="#f5f2eb"/>
-  <circle cx="32" cy="32" r="3.6" fill="#12151b" stroke="#f2b84b" stroke-width="1.8"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#F3F1EC" stroke="#D6D1C5" stroke-width="2"/>
+  <circle cx="32" cy="32" r="20" stroke="#D6D1C5" stroke-width="1.5"/>
+  <path d="M45 19L35 31L32 32L33 29L45 19Z" fill="#855A00"/>
+  <path d="M45 45L33 35L32 32L35 33L45 45Z" fill="#855A00" fill-opacity="0.75"/>
+  <path d="M19 45L29 33L32 32L31 35L19 45Z" fill="#855A00" fill-opacity="0.75"/>
+  <path d="M19 19L31 29L32 32L29 31L19 19Z" fill="#855A00"/>
+  <path d="M32 7L36.8 27.2L32 32L27.2 27.2L32 7Z" fill="#B8391B"/>
+  <path d="M57 32L36.8 36.8L32 32L36.8 27.2L57 32Z" fill="#00697D"/>
+  <path d="M32 57L27.2 36.8L32 32L36.8 36.8L32 57Z" fill="#15191E"/>
+  <path d="M7 32L27.2 27.2L32 32L27.2 36.8L7 32Z" fill="#00697D"/>
+  <circle cx="32" cy="32" r="3.6" fill="#FFFFFF" stroke="#15191E" stroke-width="1.8"/>
 </svg>

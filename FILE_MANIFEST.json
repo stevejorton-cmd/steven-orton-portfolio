@@ -8,8 +8,8 @@
     },
     {
       "path": "AGENT_INSTRUCTIONS.md",
-      "size_bytes": 3710,
-      "sha256": "186ad23118a06b626e47e70561f7b6dd59b1d04804e76682046080c27b291553"
+      "size_bytes": 3882,
+      "sha256": "d6480095bd376f6c44787a94b3f31efbc85f6f768098da3b4fdd423cb041555e"
     },
     {
       "path": "HANDOFF.md",
@@ -33,8 +33,8 @@
     },
     {
       "path": "dist/app.js",
-      "size_bytes": 95237,
-      "sha256": "60ddeeda70093479963343a7de85b8b9a0d0c16cb06558e38595f7d6fbb58ad1"
+      "size_bytes": 95053,
+      "sha256": "3e373dfd8dccbb11f4389dae363e9fd1213f4c0b03718126b8181e93682f42ee"
     },
     {
       "path": "dist/assets/adventure-golf-center-owner-review.png",
@@ -123,8 +123,8 @@
     },
     {
       "path": "dist/assets/favicon.svg",
-      "size_bytes": 1099,
-      "sha256": "655bb73c7304b65d34628aeede9931b9da85184ddffffa6ec19d955232543b2a"
+      "size_bytes": 919,
+      "sha256": "02802f959c07230e29d3274d411ae0d4efeb21cb3e659c66ae6cf17f83541676"
     },
     {
       "path": "dist/assets/field-crew-captions.vtt",
@@ -243,8 +243,8 @@
     },
     {
       "path": "dist/assets/monogram.svg",
-      "size_bytes": 1517,
-      "sha256": "0a036755288288608eae3ceb8ef1ce4f9530b8eda6f25cc9fe1cdd8a17b90928"
+      "size_bytes": 1528,
+      "sha256": "f9ba0c25556881abbb1c2baa0e8a62dc7cee7e3ff83077f3e5bde754e63479ef"
     },
     {
       "path": "dist/assets/nebaa-ultra-preview.webp",
@@ -288,13 +288,13 @@
     },
     {
       "path": "dist/index.html",
-      "size_bytes": 44103,
-      "sha256": "53e9f09e45db10ea3006c216f0af9edc7613a4f1d7a05a133827411d54c8a2f7"
+      "size_bytes": 44095,
+      "sha256": "eb4c031e32f9cc80d78b1a4ecece7237a40ca6393fc5872619bfe67a9a86c375"
     },
     {
       "path": "dist/styles.css",
-      "size_bytes": 69829,
-      "sha256": "c1e067622f9663a1a7d30667b2ceffa009d53c827b4afbfd2188a4bbbdcb461d"
+      "size_bytes": 71056,
+      "sha256": "af55e2f43821e3d8a8f3b5a7e03af6dda01d132efc700f6133d665196c630df4"
     }
   ]
 }
